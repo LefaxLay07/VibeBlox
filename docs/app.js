@@ -155,10 +155,58 @@ async function loadThreads() {
     if (!t || issue.pull_request) continue;
     const old = threads.get(issue.number) || {};
     threads.set(issue.number, Object.assign(old, {number: issue.number, name: t.name, general: t.general,
-      updated: issue.updated_at}));
+      icon: t.icon || '', updated: issue.updated_at}));
     names[issue.number] = t.name;
   }
   await VB.store.set('threads', names);
+}
+
+/* The game's icon (icons/… of the repository, put there by VibeBlox from the game's Roblox page), kept as a data
+   address so that the list shows it without network too. */
+const icons = read('vb-icons', {});
+const iconsLoading = new Set();
+
+function avatar(t, el) {
+  el.className = 'avatar' + (t.general ? ' general' : '');
+  el.style.background = '';
+  el.replaceChildren();
+  if (t.general) { el.textContent = '📱'; return el; }
+  const url = t.icon && icons[t.icon];
+  if (url) {
+    const img = document.createElement('img');
+    img.alt = '';
+    img.src = url;
+    el.classList.add('has-icon');
+    el.append(img);
+    return el;
+  }
+  el.textContent = (t.name.trim()[0] || '?').toUpperCase();
+  el.style.background = color(t.name);
+  if (t.icon) loadIcon(t.icon);
+  return el;
+}
+
+async function loadIcon(path) {
+  if (!/^icons\/[A-Za-z0-9._-]{1,120}$/.test(path) || icons[path] || iconsLoading.has(path) || !cfg) return;
+  iconsLoading.add(path);
+  try {
+    const r = await gh(`/repos/${cfg.repo}/contents/${path}`, {raw: true});
+    if (r.data.size > 300000) return;
+    const url = await new Promise((ok, ko) => {
+      const f = new FileReader();
+      f.onload = () => ok(String(f.result));
+      f.onerror = () => ko(f.error);
+      f.readAsDataURL(r.data);
+    });
+    const ext = path.split('.').pop();
+    if (!['png', 'jpg', 'webp', 'gif'].includes(ext) || !url.includes(';base64,')) return;
+    icons[path] = `data:image/${ext === 'jpg' ? 'jpeg' : ext};base64,${url.split(';base64,')[1]}`;
+    // Only the icons of the conversations that still exist are kept.
+    const used = new Set([...threads.values()].map((t) => t.icon).filter(Boolean));
+    for (const k of Object.keys(icons)) if (!used.has(k)) delete icons[k];
+    try { write('vb-icons', icons); } catch (e) { /* full: shown this time only */ }
+    if (current) renderChatHead(); else renderHome();
+  } catch (e) { /* letter until next time */ } finally { iconsLoading.delete(path); }
 }
 
 async function loadLatest() {
@@ -218,10 +266,7 @@ function renderHome() {
   list.replaceChildren(...items.map((t) => {
     const li = document.createElement('li');
     if (t.unread) li.className = 'unread';
-    const av = document.createElement('div');
-    av.className = 'avatar' + (t.general ? ' general' : '');
-    av.textContent = t.general ? '📱' : (t.name.trim()[0] || '?').toUpperCase();
-    if (!t.general) av.style.background = color(t.name);
+    const av = avatar(t, document.createElement('div'));
     const info = document.createElement('div');
     info.className = 'info';
     const top = document.createElement('div');
@@ -249,7 +294,7 @@ function renderHome() {
   }));
   $('#empty').hidden = items.length > 0;
   // Kept for a start without network (the list shows what was last seen).
-  write('vb-threads', items.map((t) => ({number: t.number, name: t.name, general: t.general, updated: t.updated,
+  write('vb-threads', items.map((t) => ({number: t.number, name: t.name, general: t.general, icon: t.icon || '', updated: t.updated,
     last: t.last ? {id: t.last.id, body: t.last.body, created_at: t.last.created_at, user: t.last.user,
       performed_via_github_app: t.last.performed_via_github_app} : null, unread: t.unread || 0})));
   const total = items.reduce((s, t) => s + (t.unread || 0), 0);
@@ -312,30 +357,58 @@ function answeredAfter(t, c) {
   return (t.comments || []).find((x) => x.id > c.id && !VB.isBot(x) && !VB.isMarker(x));
 }
 
+function renderChatHead() {
+  const t = threads.get(current);
+  if (!t) return;
+  avatar(t, $('#chat-icon'));
+  $('#chat-name').textContent = t.name;
+  $('#chat-sub').textContent = t.general ? 'Tous les projets · réponses ici' : 'Le chef et son équipe';
+}
+
+function nearBottom(box) {
+  return box.scrollHeight - box.scrollTop - box.clientHeight < 120;
+}
+
+let unseenBelow = 0;
+let shownCount = 0;
+
 function renderChat(stick) {
   const t = threads.get(current);
   if (!t) return;
   const box = $('#messages');
-  const nearBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 120;
-  $('#chat-name').textContent = t.name;
-  $('#chat-sub').textContent = t.general ? 'Messages généraux de VibeBlox' : 'Le chef et son équipe';
+  const wasNear = nearBottom(box);
+  const keep = box.scrollTop;
+  renderChatHead();
   const nodes = [];
   let day = '';
-  for (const c of t.comments || []) {
+  let prev = null;
+  const list = t.comments || [];
+  for (const c of list) {
     const d = new Date(c.created_at).toDateString();
     if (d !== day) {
       day = d;
+      prev = null;
       const s = document.createElement('div');
       s.className = 'day';
       s.textContent = new Date(c.created_at).toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long'});
       nodes.push(s);
     }
-    nodes.push(message(t, c));
+    nodes.push(message(t, c, prev));
+    prev = c;
   }
   for (const p of pendingSends.filter((p) => p.issue === current)) nodes.push(sendingBubble(p));
   box.replaceChildren(...nodes);
   loadPhotos(box);
-  if (stick || nearBottom) box.scrollTop = box.scrollHeight;
+  const added = Math.max(0, list.length - shownCount);
+  if (stick || wasNear) {
+    box.scrollTop = box.scrollHeight;
+    unseenBelow = 0;
+  } else {
+    box.scrollTop = keep;
+    if (shownCount) unseenBelow += added;
+  }
+  shownCount = list.length;
+  drawToBottom();
   const ask = pendingAsk(t);
   $('#text').placeholder = !ask ? (t.general ? 'Une tâche pour le chef du projet en cours…' : 'Une nouvelle tâche pour le chef…')
     : ask.m.kind === 'failed' ? 'Écris « renvoyer », ou un nouveau message…'
@@ -353,7 +426,19 @@ function renderChat(stick) {
   }
 }
 
-function message(t, c) {
+function drawToBottom() {
+  const b = $('#to-bottom');
+  if (!b) return;
+  const box = $('#messages');
+  b.hidden = nearBottom(box);
+  if (b.hidden) unseenBelow = 0;
+  const n = b.querySelector('.count');
+  n.textContent = unseenBelow;
+  n.hidden = !unseenBelow;
+  $('#chat').style.setProperty('--composer-h', $('.composer').offsetHeight + 'px');
+}
+
+function message(t, c, prev) {
   const div = document.createElement('div');
   if (VB.isMarker(c)) {
     div.className = 'system';
@@ -366,9 +451,20 @@ function message(t, c) {
   const h = VB.head(m);
   div.className = 'msg ' + (bot ? 'bot' : 'me') + (m && m.summary ? ' summary' : '') +
     (m && ['question', 'form', 'stuck', 'failed'].includes(m.kind) ? ' ask' : '');
+  // Two messages in a row from the same side, close in time, read as one group.
+  if (prev && !VB.isMarker(prev) && VB.isBot(prev) === bot && new Date(c.created_at) - new Date(prev.created_at) < 300000) {
+    div.classList.add('follow');
+  }
   if (h) {
     const head = document.createElement('div');
     head.className = 'head';
+    if (h.who) {
+      const dot = document.createElement('span');
+      dot.className = 'dot';
+      dot.textContent = (h.who.trim()[0] || '?').toUpperCase();
+      dot.style.background = color(h.who);
+      head.append(dot);
+    }
     head.append(h.icon + ' ');
     if (h.who) {
       const b = document.createElement('b');
@@ -383,6 +479,13 @@ function message(t, c) {
       head.append(' ');
     }
     head.append(h.what);
+    // In « Général », each answer says which project it comes from.
+    if (t.general && m && m.project) {
+      const where = document.createElement('span');
+      where.className = 'where';
+      where.textContent = m.project;
+      head.append(where);
+    }
     div.append(head);
   }
   const text = document.createElement('div');
@@ -502,13 +605,21 @@ function image(url, alt) {
   return /^https?:\/\//.test(raw) ? `<a href="${url}" target="_blank" rel="noopener noreferrer">🖼 ${alt || 'image'}</a>` : '';
 }
 
+const IMAGE_LINE = /^\s*!\[([^\]]*)\]\(([^)\s]+)\)\s*$/;
+
 function markdown(text) {
   const out = [];
   const lines = String(text || '').replace(/\r/g, '').split('\n');
   let list = null;
   let para = [];
   const flush = () => {
-    if (para.length) out.push(`<p>${para.map(inline).join('<br>')}</p>`);
+    // Several images one under the other (those of a synthesis): a grid of thumbnails with their name.
+    if (para.length > 1 && para.every((l) => IMAGE_LINE.test(l))) {
+      out.push('<div class="gallery">' + para.map((l) => {
+        const [, alt, url] = l.match(IMAGE_LINE);
+        return `<figure>${image(escape(url), escape(alt))}<figcaption>${escape(alt)}</figcaption></figure>`;
+      }).join('') + '</div>');
+    } else if (para.length) out.push(`<p>${para.map(inline).join('<br>')}</p>`);
     para = [];
   };
   const close = () => { if (list) { out.push(`</${list}>`); list = null; } };
@@ -804,6 +915,7 @@ function toast(text) {
 }
 
 async function openThread(number) {
+  if (current !== number) { shownCount = 0; unseenBelow = 0; }
   current = number;
   show('chat');
   history.replaceState(null, '', location.pathname + (standalone() ? '' : location.hash));
@@ -908,8 +1020,28 @@ document.addEventListener('DOMContentLoaded', () => {
     await VB.store.del('notified');
     location.replace(location.pathname);
   };
+  // The app fills exactly what is visible, keyboard open or not (iPhone: the visual viewport shrinks, not the page).
+  const fit = () => {
+    const h = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+    document.documentElement.style.setProperty('--app-h', Math.round(h) + 'px');
+    if (window.visualViewport && window.scrollY) window.scrollTo(0, 0);
+    if (current) drawToBottom();
+  };
+  if (window.visualViewport) { visualViewport.addEventListener('resize', fit); visualViewport.addEventListener('scroll', fit); }
+  window.addEventListener('resize', fit);
+  fit();
+  const box = $('#messages');
+  box.addEventListener('scroll', () => { if (nearBottom(box)) unseenBelow = 0; drawToBottom(); }, {passive: true});
+  $('#to-bottom').onclick = () => { box.scrollTo({top: box.scrollHeight, behavior: 'smooth'}); unseenBelow = 0; };
   const text = $('#text');
-  text.addEventListener('input', () => { text.style.height = 'auto'; text.style.height = Math.min(140, text.scrollHeight) + 'px'; });
+  const ready = () => { $('#send').disabled = !text.value.trim() && !pendingPhoto; };
+  text.addEventListener('input', () => {
+    text.style.height = 'auto';
+    text.style.height = Math.min(140, text.scrollHeight) + 'px';
+    ready();
+    drawToBottom();
+  });
+  ready();
   const go = () => {
     const value = text.value;
     const photo = pendingPhoto;
@@ -918,6 +1050,7 @@ document.addEventListener('DOMContentLoaded', () => {
     text.style.height = 'auto';
     pendingPhoto = null;
     $('#photo-preview').hidden = true;
+    ready();
     send(value, photo);
   };
   $('#send').onclick = go;
@@ -934,9 +1067,10 @@ document.addEventListener('DOMContentLoaded', () => {
     img.src = pendingPhoto.preview;
     const drop = document.createElement('button');
     drop.textContent = 'Retirer';
-    drop.onclick = () => { pendingPhoto = null; box.hidden = true; };
+    drop.onclick = () => { pendingPhoto = null; box.hidden = true; ready(); };
     box.replaceChildren(img, 'Photo jointe au message', drop);
     box.hidden = false;
+    ready();
   };
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') { refresh().then(schedule); if (current) closeNotifications(current); }
