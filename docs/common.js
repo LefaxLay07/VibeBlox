@@ -96,10 +96,17 @@
     return {icon, who: m.agent || '', chef: !!m.chef, what: m.title || ''};
   }
 
+  /* A project's conversation: its game's name and icon (icons/… of the repository) come from the issue's description,
+     written by VibeBlox from the game's Roblox page. */
   function thread(issue) {
     const t = String((issue && issue.title) || '');
     const m = t.match(/^💬 (.+) · VibeBlox$/u);
-    if (m) return {name: m[1], general: false};
+    if (m) {
+      const info = meta(issue.body) || {};
+      const icon = /^icons\/[A-Za-z0-9._-]{1,120}$/.test(String(info.icon || '')) ? info.icon : '';
+      const game = String(info.game || '').trim().slice(0, 60);
+      return {name: game || m[1], folder: m[1], icon, general: false};
+    }
     if (t === '📱 VibeBlox') return {name: 'Général', general: true};
     return null;
   }
