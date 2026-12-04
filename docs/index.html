@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; connect-src 'self' https: http://127.0.0.1:* http://localhost:*; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#131210">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="VibeBlox">
+<title>VibeBlox</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon-64.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="app.css">
+<script src="common.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<div id="app">
+  <section id="pair" class="view" hidden>
+    <img class="logo" src="icon-192.png" alt="">
+    <h1>VibeBlox</h1>
+    <p class="lead">Ton équipe d’agents sur ton téléphone.</p>
+    <ol class="steps">
+      <li>Sur ton PC, ouvre VibeBlox › <b>Paramètres</b> › <b>Téléphone</b>.</li>
+      <li>Touche <b>Afficher le QR code</b>.</li>
+      <li>Scanne-le avec l’appareil photo de ce téléphone.</li>
+    </ol>
+    <details class="manual">
+      <summary>Ou colle le lien copié depuis VibeBlox</summary>
+      <textarea id="pair-link" rows="3" placeholder="https://…#r=…" autocomplete="off" spellcheck="false"></textarea>
+      <button id="pair-go" class="primary">Relier</button>
+    </details>
+    <p id="pair-error" class="error" hidden></p>
+  </section>
+
+  <section id="home" class="view" hidden>
+    <header class="bar">
+      <img class="mark" src="icon-192.png" alt="">
+      <h1>VibeBlox</h1>
+      <span id="net" class="net" hidden>hors ligne</span>
+      <button id="open-settings" class="icon" aria-label="Réglages">⚙︎</button>
+    </header>
+    <div id="banners"></div>
+    <ul id="threads" class="threads"></ul>
+    <p id="empty" class="empty" hidden>Aucune conversation pour l’instant. Ouvre un projet dans VibeBlox sur ton PC : sa conversation apparaît ici.</p>
+  </section>
+
+  <section id="chat" class="view" hidden>
+    <header class="bar">
+      <button id="back" class="icon" aria-label="Retour">‹</button>
+      <div class="title"><h1 id="chat-name"></h1><span id="chat-sub"></span></div>
+      <button id="refresh" class="icon" aria-label="Actualiser">↻</button>
+    </header>
+    <div id="messages" class="messages"></div>
+    <footer class="composer">
+      <div id="quick" class="quick"></div>
+      <div id="photo-preview" class="photo-preview" hidden></div>
+      <div class="row">
+        <label class="icon photo" aria-label="Joindre une photo">📷<input id="photo" type="file" accept="image/*" hidden></label>
+        <textarea id="text" rows="1" placeholder="Une nouvelle tâche pour le chef…"></textarea>
+        <button id="send" class="send" aria-label="Envoyer">➤</button>
+      </div>
+    </footer>
+  </section>
+</div>
+
+<div id="sheet" class="sheet" hidden>
+  <div class="sheet-box">
+    <h2>Réglages</h2>
+    <div class="setting">
+      <div><b>Notifications</b><span id="notif-state"></span></div>
+      <button id="notif-toggle"></button>
+    </div>
+    <div class="setting">
+      <div><b>Ce téléphone</b><span id="device-name"></span></div>
+    </div>
+    <div class="setting">
+      <div><b>Dépôt privé</b><span id="repo-name"></span></div>
+    </div>
+    <div class="setting">
+      <div><b>Copier mon accès</b><span>Pour relier l’appli installée si elle te le demande. Ne l’envoie à personne.</span></div>
+      <button id="copy-access">Copier</button>
+    </div>
+    <div class="setting danger">
+      <div><b>Délier ce téléphone</b><span>L’appli oublie ton accès ; VibeBlox ne lui envoie plus rien.</span></div>
+      <button id="unpair">Délier</button>
+    </div>
+    <button id="close-settings" class="primary wide">Fermer</button>
+  </div>
+</div>
+
+<div id="viewer" class="viewer" hidden><img alt=""></div>
+<div id="toast" class="toast" hidden></div>
+</body>
+</html>
