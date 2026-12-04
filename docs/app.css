@@ -7,7 +7,14 @@
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body, #app { margin: 0; height: 100%; background: var(--bg); color: var(--text);
   font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-body { overscroll-behavior-y: none; }
+/* An app, not a page: the page itself never moves (no pull to refresh, no bounce at the top or the bottom); only
+   the list and the messages scroll, inside, and stop at their ends. */
+html, body { position: fixed; inset: 0; overflow: hidden; overscroll-behavior: none; touch-action: manipulation; }
+#app { height: var(--app-h, 100%); overflow: hidden; }
+.view { height: 100%; min-height: 0; }
+#home, #pair { overflow-y: auto; overscroll-behavior: none; -webkit-overflow-scrolling: touch; }
+.bar, .threads li, .quick, button, .day, .avatar, .msg .head { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+img { -webkit-touch-callout: none; -webkit-user-drag: none; }
 [hidden] { display: none !important; }
 button { font: inherit; color: var(--text); background: var(--panel2); border: 1px solid var(--line); border-radius: 12px;
   padding: 9px 14px; cursor: pointer; }
@@ -18,7 +25,7 @@ button:disabled { opacity: .5; }
 .wide { width: 100%; margin-top: 14px; }
 .error { color: var(--red); }
 
-.view { min-height: 100%; display: flex; flex-direction: column; }
+.view { display: flex; flex-direction: column; }
 .bar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 8px;
   padding: calc(var(--safe-top) + 8px) 10px 8px; background: rgba(19, 18, 16, .92); backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
@@ -64,9 +71,28 @@ textarea:focus { border-color: var(--orange); }
   min-width: 20px; height: 20px; padding: 0 6px; display: inline-grid; place-items: center; }
 .empty { color: var(--muted); text-align: center; padding: 40px 30px; }
 
-#chat { height: 100%; height: 100dvh; min-height: 0; }
+#chat { position: relative; }
 .messages { flex: 1; min-height: 0; overflow-y: auto; padding: 12px 10px 8px; display: flex; flex-direction: column; gap: 10px;
-  -webkit-overflow-scrolling: touch; }
+  -webkit-overflow-scrolling: touch; overscroll-behavior: none; }
+.avatar img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; display: block; }
+.avatar.has-icon { background: var(--panel2); overflow: hidden; }
+.bar .avatar { width: 34px; height: 34px; border-radius: 10px; font-size: 15px; }
+.msg .head .dot { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; color: #1a120c;
+  font-size: 11px; font-weight: 700; margin-right: 6px; vertical-align: -4px; }
+.msg .head .where { font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 0 6px; margin-left: 4px; }
+.msg.follow { margin-top: -6px; }
+.msg.bot.follow { border-top-left-radius: 6px; }
+.msg.me.follow { border-top-right-radius: 6px; }
+.msg.bot { box-shadow: 0 1px 0 rgba(0, 0, 0, .25); }
+.msg.me .md p { white-space: pre-wrap; }
+.composer .send:disabled { opacity: .35; transform: none; }
+.gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 6px 0; }
+.gallery figure { margin: 0; min-width: 0; }
+.gallery img { width: 100%; height: 120px; max-height: none; min-height: 0; object-fit: cover; margin: 0; }
+.gallery figcaption { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+.to-bottom { position: absolute; right: 14px; bottom: calc(var(--composer-h, 120px) + 10px); z-index: 6; width: 40px; height: 40px;
+  border-radius: 50%; padding: 0; background: var(--panel2); font-size: 18px; box-shadow: 0 4px 14px rgba(0, 0, 0, .4); }
+.to-bottom .count { position: absolute; top: -6px; right: -6px; }
 .day { align-self: center; color: var(--muted); font-size: 12px; background: var(--panel); border-radius: 99px; padding: 2px 10px; }
 .msg { max-width: 88%; border-radius: 16px; padding: 9px 12px; background: var(--panel); border: 1px solid var(--line);
   overflow-wrap: anywhere; }
