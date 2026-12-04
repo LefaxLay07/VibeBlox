@@ -52,10 +52,12 @@
   <section id="chat" class="view" hidden>
     <header class="bar">
       <button id="back" class="icon" aria-label="Retour">‹</button>
+      <div id="chat-icon" class="avatar"></div>
       <div class="title"><h1 id="chat-name"></h1><span id="chat-sub"></span></div>
       <button id="refresh" class="icon" aria-label="Actualiser">↻</button>
     </header>
     <div id="messages" class="messages"></div>
+    <button id="to-bottom" class="to-bottom" aria-label="Aller aux derniers messages" hidden>↓<span class="count" hidden></span></button>
     <footer class="composer">
       <div id="quick" class="quick"></div>
       <div id="photo-preview" class="photo-preview" hidden></div>
