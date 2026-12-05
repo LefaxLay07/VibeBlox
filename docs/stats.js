@@ -1,5 +1,7 @@
 /* The « Statistiques » screen of the VibeBlox phone app: every game together (like Tous mes jeux on the PC) and each
    game on its own (like Mon jeu), from the statistics issue that VibeBlox keeps up to date (VB.stats in common.js).
+   Two pages: « En direct » (players now, servers, the hour minute by minute, what happens) and « Toutes les stats »
+   (every section of Mon jeu over 24 h, 7 or 30 days).
    Uses app.js: cfg, cached, show, avatar, color, toast, read, write. */
 'use strict';
 
@@ -10,6 +12,7 @@ const SPAN_BEFORE = {'1': 'la veille', '7': 'la semaine d’avant', '30': 'le mo
 let statsIssue = 0;             // number of the statistics issue (found in the list of issues)
 let statsData = read('vb-stats', null);
 let statsSpan = read('vb-stats-span', '7');
+let statsView = read('vb-stats-view', 'live');   // 'live' (En direct) or 'all' (Toutes les stats)
 let statsGame = null;           // id of the game shown on its own, null = every game
 let statsTimer = 0;
 let statsOpen = false;
@@ -86,6 +89,7 @@ function clock(t) {
 
 function dayLabel(t, bucket) {
   const d = new Date(t * 1000);
+  if (bucket < 3600) return clock(t);
   return bucket < 86400 ? String(d.getHours()).padStart(2, '0') + ' h'
     : d.toLocaleDateString('fr-FR', {weekday: 'short', day: 'numeric'});
 }
@@ -181,55 +185,143 @@ function chart(id, series, releases, unit) {
   box.addEventListener('click', pick);
   box.addEventListener('touchmove', (ev) => { pick(ev); }, {passive: true});
   const tapped = statsTap && statsTap.chart === id ? statsTap.index : -1;
-  const said = tapped >= 0
-    ? `${dayLabel(series.start + tapped * series.bucket, series.bucket)} : ${num(values[tapped])} ${unit}`
-    : `max ${num(max)} ${unit} · touche une barre`;
+  // Minutes since arriving (the first session) or times of day.
+  const at = (i) => series.minutes ? (i >= n - 1 ? i + '+ min' : i + ' min') : dayLabel(series.start + i * series.bucket, series.bucket);
+  const said = tapped >= 0 ? `${at(tapped)} : ${num(values[tapped])} ${unit}` : `max ${num(max)} ${unit} · touche une barre`;
   return h('div', {class: 'chart'}, h('div', {class: 'plot'}, box, ...labels),
-    h('div', {class: 'axis'}, h('span', {}, dayLabel(series.start, series.bucket)), h('span', {class: 'said'}, said),
-      h('span', {}, dayLabel(series.start + (n - 1) * series.bucket, series.bucket))));
+    h('div', {class: 'axis'}, h('span', {}, at(0)), h('span', {class: 'said'}, said), h('span', {}, at(n - 1))));
+}
+
+/* ---------- Pieces shared by the screens ---------- */
+
+/* Players in the game now: Roblox's own count when the game has a universe (exact), else the servers' heartbeats. */
+function heroNow(online, servers, note, source) {
+  return h('div', {class: 'hero' + (online ? ' live' : '')}, h('span', {class: 'pulse'}),
+    h('div', {}, h('b', {}, num(online)), h('span', {}, online === 1 ? ' joueur en jeu maintenant' : ' joueurs en jeu maintenant'),
+      source ? h('small', {class: 'source'}, source) : null),
+    h('span', {class: 'servers'}, servers, note ? h('br') : null, note || null));
+}
+
+function sourceText(now) {
+  return now.source === 'roblox' ? 'compté par Roblox' : 'd’après les serveurs du jeu';
+}
+
+/* Horizontal bars: [{label, value, note}], the longest bar for the biggest value. */
+function barList(rows, unit) {
+  if (!rows.length) return h('p', {class: 'quiet'}, 'Rien sur cette période.');
+  const max = Math.max(...rows.map((r) => r.value || 0), 1);
+  return h('ul', {class: 'hbars'}, ...rows.map((r) => {
+    const fill = h('span', {class: 'fill'});
+    fill.style.width = Math.max(2, (r.value || 0) / max * 100) + '%';
+    return h('li', {}, h('div', {class: 'row'}, h('span', {class: 'name'}, r.label),
+      h('span', {class: 'n'}, r.text != null ? r.text : num(r.value) + (unit ? ' ' + unit : ''))),
+    h('div', {class: 'track'}, fill), r.note ? h('span', {class: 'sub'}, r.note) : null);
+  }));
+}
+
+function table(heads, rows) {
+  return h('div', {class: 'scroll-x'}, h('table', {class: 'grid'}, h('thead', {}, h('tr', {}, ...heads.map((x) => h('th', {}, x)))),
+    h('tbody', {}, ...rows.map((r) => h('tr', {}, ...r.map((c) => h('td', {}, c == null ? '—' : c)))))));
+}
+
+function stars(list) {
+  const total = (list || []).reduce((a, b) => a + (b || 0), 0);
+  if (!total) return null;
+  return barList([5, 4, 3, 2, 1].map((n) => ({label: '★'.repeat(n), value: list[n - 1] || 0})), 'avis');
+}
+
+function decimal(v) { return v == null ? '—' : String(v).replace('.', ','); }
+
+/* Players minute by minute over the last hour (from the servers' heartbeats). */
+function minuteChart(id, now) {
+  const curve = now.curve || [];
+  if (!curve.some((v) => v)) return h('p', {class: 'quiet'}, 'Pas de serveur entendu dans la dernière heure.');
+  return chart(id, {start: now.start, bucket: now.bucket || 60, players: curve}, null, 'joueurs');
+}
+
+/* New lines of a live feed light up once (the feed is read again every 10 s). */
+const feedSeen = new Set();
+let feedPrimed = false;
+
+function feedList(items, withGame) {
+  if (!items.length) return h('p', {class: 'quiet'}, 'Rien dans la dernière heure.');
+  const fresh = [];
+  const list = h('ul', {class: 'feed live'}, ...items.map(({e, g}) => {
+    const key = `${g ? g.id : ''}|${e.t}|${e.n}|${e.u}`;
+    const isNew = feedPrimed && !feedSeen.has(key);
+    fresh.push(key);
+    const [icon, text] = describe(e);
+    const who = e.p || (e.u > 0 ? '#' + e.u : e.u < 0 ? 'Joueur test (Studio)' : '');
+    return h('li', {class: isNew ? 'new' : null}, h('span', {class: 't'}, clock(e.t)), h('span', {class: 'i'}, icon),
+      h('span', {class: 'd'}, withGame && g ? h('span', {class: 'game'}, g.name + ' · ') : null, who ? h('b', {}, who + ' ') : null, text));
+  }));
+  for (const k of fresh) feedSeen.add(k);
+  feedPrimed = true;
+  return list;
+}
+
+function alertsFor(span, game) {
+  return ((statsData.alerts || {})[span] || []).filter((a) => !game || a.game === game.id);
+}
+
+function alertRows(alerts, withGame) {
+  return alerts.map((a) => {
+    const g = gameOf(a.game);
+    return h('div', {class: 'alert ' + (a.severity || ''), onclick: withGame && g ? () => openGame(g.id) : null},
+      h('span', {class: 'icon'}, a.icon || '⚠️'),
+      h('div', {}, h('b', {}, a.title), withGame && g ? h('span', {class: 'game'}, g.name) : null, a.detail ? h('p', {}, a.detail) : null));
+  });
 }
 
 /* ---------- Every game ---------- */
 
-function overviewScreen() {
+function overviewLive() {
+  const d = statsData;
+  const games = [...(d.games || [])].sort((a, b) => ((b.now || {}).online || 0) - ((a.now || {}).online || 0));
+  const out = [];
+  const online = (d.now || {}).online || 0;
+  const roblox = games.some((g) => (g.now || {}).source === 'roblox');
+  out.push(heroNow(online, `${num((d.now || {}).servers || 0)} serveur(s)`, null, roblox ? 'compté par Roblox' : null));
+  out.push(card('En jeu maintenant', h('ul', {class: 'games'}, ...games.map((g) => {
+    const now = g.now || {};
+    return h('li', {onclick: () => openGame(g.id)}, gameAvatar(g),
+      h('div', {class: 'info'}, h('b', {}, g.name),
+        h('span', {class: now.online ? 'online' : 'quiet'}, now.online ? `● ${num(now.online)} en jeu · ${num(now.servers)} serveur(s)`
+          : 'Dernier joueur ' + ago(g.last))),
+      h('div', {class: 'figures'}, h('b', {}, num(now.hour || 0)), h('span', {}, 'sur l’heure')),
+      h('span', {class: 'chev'}, '›'));
+  }))));
+  const feed = games.flatMap((g) => ((g.now || {}).feed || []).map((e) => ({e, g}))).sort((a, b) => b.e.t - a.e.t).slice(0, 30);
+  out.push(card('Ce qui se passe', feedList(feed, true)));
+  return out;
+}
+
+function overviewAll() {
   const d = statsData;
   const span = statsSpan;
   const t = (d.totals || {})[span] || {};
   const out = [];
-  const online = (d.now || {}).online || 0;
-  out.push(h('div', {class: 'hero' + (online ? ' live' : '')}, h('span', {class: 'pulse'}),
-    h('div', {}, h('b', {}, num(online)), h('span', {}, online === 1 ? ' joueur en jeu maintenant' : ' joueurs en jeu maintenant')),
-    h('span', {class: 'servers'}, `${num((d.now || {}).servers || 0)} serveur(s)`)));
   const dl = t.deltas || {};
   out.push(h('div', {class: 'tiles'},
     tile('Joueurs', num(t.players), SPAN_NAMES[span], delta(dl.players)),
     tile('Visites', num(t.visits), null, delta(dl.visits)),
     tile('Nouveaux', num(t.new), t.players ? pct(100 * t.new / t.players) + ' des joueurs' : null),
     tile('Session moyenne', lasting(t.avg), null, delta(dl.avg)),
-    tile('Robux', num(t.robux), `≈ ${num(t.net)} pour toi`, delta(dl.robux)),
-    tile('Note', t.rating != null ? String(t.rating).replace('.', ',') + ' ★' : '—', `${num(t.reviews)} avis`),
-    t.errors ? tile('Erreurs', num(t.errors), 'sur les serveurs en ligne') : null));
+    tile('Temps de jeu', decimal(t.hours) + ' h', 'tous les jeux'),
+    tile('Robux', num(t.robux), `≈ ${num(t.net)} pour toi · ${num(t.payers)} payeur(s)`, delta(dl.robux)),
+    tile('Note', t.rating != null ? decimal(t.rating) + ' ★' : '—', `${num(t.reviews)} avis`),
+    tile('Erreurs', num(t.errors), 'sur les serveurs en ligne')));
   out.push(card('Joueurs · tous les jeux', chart('all', t.series, null, 'joueurs')));
-  const alerts = ((d.alerts || {})[span] || []);
-  if (alerts.length) {
-    out.push(card('Ce qui ne marche pas', ...alerts.slice(0, 6).map((a) => {
-      const g = gameOf(a.game);
-      return h('div', {class: 'alert ' + (a.severity || ''), onclick: g ? () => openGame(g.id) : null},
-        h('span', {class: 'icon'}, a.icon || '⚠️'),
-        h('div', {}, h('b', {}, a.title), h('span', {class: 'game'}, g ? g.name : ''), a.detail ? h('p', {}, a.detail) : null));
-    })));
-  }
-  const games = [...(d.games || [])].sort((a, b) => (b.now.online - a.now.online) ||
-    (((b.spans[span] || {}).players || 0) - ((a.spans[span] || {}).players || 0)));
-  out.push(card('Tes jeux', h('ul', {class: 'games'}, ...games.map((g) => {
+  const alerts = alertsFor(span);
+  if (alerts.length) out.push(card('Ce qui ne marche pas', ...alertRows(alerts.slice(0, 8), true)));
+  const games = [...(d.games || [])].sort((a, b) => (((b.spans[span] || {}).players || 0) - ((a.spans[span] || {}).players || 0)));
+  out.push(card('Tes jeux', table(['Jeu', 'Joueurs', 'Session', 'Partis < 1 min', 'J1', 'Robux', 'Note'], games.map((g) => {
     const s = g.spans[span] || {};
-    return h('li', {onclick: () => openGame(g.id)}, gameAvatar(g),
-      h('div', {class: 'info'}, h('b', {}, g.name),
-        h('span', {class: g.now.online ? 'online' : 'quiet'}, g.now.online ? `● ${num(g.now.online)} en jeu` : 'Dernier joueur ' + ago(g.last))),
-      h('div', {class: 'figures'}, h('b', {}, num(s.players)), h('span', {}, 'joueurs'), delta((s.deltas || {}).players)));
+    const name = h('a', {class: 'link', onclick: () => openGame(g.id)}, g.name);
+    return [name, num(s.players), lasting(s.avg), pct(s.bounce), pct(s.d1), num(s.robux), s.rating != null ? decimal(s.rating) + ' ★' : '—'];
   }))));
   const reviews = d.reviews || [];
-  if (reviews.length) out.push(card('Derniers avis', ...reviews.slice(0, 6).map(reviewRow)));
+  if (reviews.length) out.push(card('Derniers avis', ...reviews.slice(0, 10).map(reviewRow)));
   if ((d.missing || []).length) {
     out.push(card('Jeux sans statistiques', h('p', {class: 'quiet'}, (d.missing || []).map((m) => m.name).join(', ') +
       '. Installe le module dans Mon jeu › Réglages sur le PC.')));
@@ -239,9 +331,9 @@ function overviewScreen() {
 
 function reviewRow(r) {
   const g = gameOf(r.game);
-  const stars = r.rating ? '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating) : '';
+  const marks = r.rating ? '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating) : '';
   return h('div', {class: 'review' + (r.rating && r.rating <= 2 ? ' bad' : '')},
-    h('div', {class: 'top'}, h('span', {class: 'stars'}, stars), h('span', {class: 'who'},
+    h('div', {class: 'top'}, h('span', {class: 'stars'}, marks), h('span', {class: 'who'},
       [r.player, g && !statsGame ? g.name : null, r.version != null ? 'v' + r.version : null].filter(Boolean).join(' · ')),
       h('span', {class: 'when'}, ago(r.t))),
     r.text ? h('p', {}, r.text) : null);
@@ -249,55 +341,135 @@ function reviewRow(r) {
 
 /* ---------- One game ---------- */
 
-function gameScreen(g) {
+function gameLive(g) {
+  const now = g.now || {};
+  const out = [];
+  const late = !g.open && now.ref && Date.now() / 1000 - now.ref > 90
+    ? `serveurs relus ${ago(now.ref)} (projet fermé sur le PC)` : null;
+  out.push(heroNow(now.online || 0, `${num(now.servers || 0)} serveur(s) · ${num(now.hour || 0)} sur l’heure` + signalText(g, now),
+    late, sourceText(now)));
+  if (now.source === 'roblox' && now.ours != null && Math.abs((now.ours || 0) - (now.online || 0)) >= 2) {
+    out.push(h('p', {class: 'hint'}, `Les serveurs du jeu en annoncent ${num(now.ours)} : certains n’envoient pas encore leur signal ` +
+      '(ancienne version publiée) ou arrivent en retard. Le nombre du haut est celui de Roblox.'));
+  }
+  out.push(card('Joueurs · la dernière heure', minuteChart('minutes-' + g.id, now)));
+  const list = now.list || [];
+  if (list.length) {
+    out.push(card('Serveurs', table(['Joueurs', 'FPS', 'Mémoire', 'Version', 'Signal'], list.map((s) => [
+      num(s.players), s.fps != null ? decimal(s.fps) : '—', s.mem != null ? num(s.mem) + ' Mo' : '—', s.v != null ? 'v' + s.v : '—',
+      s.state === 'weak' ? `◐ ${s.age} s` : `● ${s.age} s`]))));
+  }
+  if ((now.events || []).length) {
+    out.push(card('Ce que font les joueurs · la dernière heure', barList(now.events.map((e) => ({label: String(e.name).replace(/_/g, ' '),
+      value: e.count})), 'fois')));
+  }
+  out.push(card('En direct', feedList((now.feed || []).map((e) => ({e, g})), false)));
+  return out;
+}
+
+function gameAll(g) {
   const span = statsSpan;
   const s = g.spans[span];
   const out = [];
-  const now = g.now || {};
-  out.push(h('div', {class: 'hero' + (now.online ? ' live' : '')}, h('span', {class: 'pulse'}),
-    h('div', {}, h('b', {}, num(now.online || 0)), h('span', {}, ' en jeu maintenant')),
-    h('span', {class: 'servers'}, `${num(now.servers || 0)} serveur(s) · ${num(now.hour || 0)} sur l’heure` + signalText(g, now))));
   if (!s) {
-    out.push(card(null, h('p', {class: 'quiet'}, 'Pas de chiffres pour cette période (trop de jeux à envoyer : choisis 24 h ou 7 jours).')));
+    out.push(card(null, h('p', {class: 'quiet'}, 'Pas de chiffres pour cette période.')));
     return out;
   }
+  const more = s.more || {};
   const dl = s.deltas || {};
   out.push(h('div', {class: 'tiles'},
     tile('Joueurs', num(s.players), SPAN_NAMES[span], delta(dl.players)),
     tile('Visites', num(s.visits), null, delta(dl.visits)),
     tile('Nouveaux', num(s.new), `${num(s.returning)} revenus`),
-    tile('Session moyenne', lasting(s.avg), `${String(s.hours).replace('.', ',')} h en tout`, delta(dl.avg)),
+    tile('Session moyenne', lasting(s.avg), `${decimal(s.hours)} h en tout`, delta(dl.avg)),
     tile('Partis en < 1 min', pct(s.bounce), 'nouveaux joueurs'),
     tile('Revenus J1 · J7', `${pct(s.d1)} · ${pct(s.d7)}`, 'le lendemain, la semaine'),
     tile('Robux', num(s.robux), `≈ ${num(s.net)} pour toi · ${num(s.payers)} payeur(s)`, delta(dl.robux)),
-    tile('Note', s.rating != null ? String(s.rating).replace('.', ',') + ' ★' : '—', `${num(s.reviews)} avis`),
-    tile('FPS serveurs', s.fps != null ? String(s.fps).replace('.', ',') : '—', s.live ? `${s.live} en ligne` : null),
+    tile('Note', s.rating != null ? decimal(s.rating) + ' ★' : '—', `${num(s.reviews)} avis`),
+    tile('FPS serveurs', s.fps != null ? decimal(s.fps) : '—', s.live ? `${s.live} en ligne` : null),
     tile('Erreurs', num(s.errors || (s.top_errors || []).reduce((sum, e) => sum + (e.count || 0), 0)), 'scripts des serveurs')));
   out.push(card('Joueurs', chart('players-' + g.id, s.series, s.releases, 'joueurs')));
   if ((s.series.robux || []).some((v) => v)) {
     out.push(card('Robux', chart('robux-' + g.id, {start: s.series.start, bucket: s.series.bucket, players: s.series.robux}, null, 'Robux')));
   }
-  const feed = now.feed || [];
-  out.push(card('En direct', feed.length ? h('ul', {class: 'feed'}, ...feed.map((e) => {
-    const [icon, text] = describe(e);
-    const who = e.p || (e.u > 0 ? '#' + e.u : e.u < 0 ? 'Joueur test (Studio)' : '');
-    return h('li', {}, h('span', {class: 't'}, clock(e.t)), h('span', {class: 'i'}, icon),
-      h('span', {class: 'd'}, who ? h('b', {}, who + ' ') : null, text));
-  })) : h('p', {class: 'quiet'}, 'Rien dans la dernière heure.')));
-  const alerts = ((statsData.alerts || {})[span] || []).filter((a) => a.game === g.id);
+  const alerts = alertsFor(span, g);
   if (alerts.length || (s.top_errors || []).length) {
-    out.push(card('Ce qui ne marche pas', ...alerts.map((a) => h('div', {class: 'alert ' + (a.severity || '')},
-      h('span', {class: 'icon'}, a.icon || '⚠️'), h('div', {}, h('b', {}, a.title), a.detail ? h('p', {}, a.detail) : null))),
-    ...(s.top_errors || []).map((e) => h('div', {class: 'alert'}, h('span', {class: 'icon'}, '🐞'),
-      h('div', {}, h('b', {}, e.msg), h('p', {}, `${e.script} · ${num(e.count)} serveur(s)`))))));
+    out.push(card('Ce qui ne marche pas', ...alertRows(alerts, false),
+      ...(s.top_errors || []).map((e) => h('div', {class: 'alert'}, h('span', {class: 'icon'}, '🐞'),
+        h('div', {}, h('b', {}, e.msg), h('p', {}, `${e.script} · ${num(e.count)} serveur(s)`))))));
   }
-  if ((s.items || []).length) {
-    out.push(card('Ce qui se vend', h('ul', {class: 'items'}, ...s.items.map((i) => h('li', {},
-      h('span', {class: 'i'}, i.kind === 'pass' ? '🎟' : '🛒'), h('span', {class: 'name'}, i.name),
-      h('span', {class: 'n'}, `${num(i.count)} × · ${num(i.robux)} R$`))))));
+  if ((more.journey || []).length) {
+    out.push(card('Le parcours des joueurs', barList(more.journey.map((j) => ({label: j.label, value: j.count,
+      text: `${num(j.count)} · ${pct(j.rate)}`})))));
+  }
+  const first = more.first;
+  if (first) {
+    const leave = first.leave_minute || [];
+    out.push(card('La première fois',
+      h('div', {class: 'tiles'}, tile('Nouveaux joueurs', num(first.players)), tile('Première session', lasting(first.median), 'médiane'),
+        tile('Partis en < 1 min', pct(first.bounce), 'nouveaux'), tile('Déjà venus, partis < 1 min', pct(first.bounce_returning))),
+      leave.some((v) => v) ? h('div', {class: 'sub-chart'}, h('h3', {}, 'Minute du départ (première session)'),
+        chart('leave-' + g.id, {start: 0, bucket: 60, players: leave, minutes: true}, null, 'joueurs')) : null,
+      (first.last_actions || []).length ? h('div', {}, h('h3', {}, 'Dernière action avant de partir'),
+        barList(first.last_actions.map((a) => ({label: a.label, value: a.count, text: `${num(a.count)} · ${pct(a.share)}`})))) : null,
+      ...(first.funnels || []).map((f) => h('div', {}, h('h3', {}, 'Étapes · ' + f.name),
+        barList(f.steps.map((st) => ({label: st.label, value: st.users, text: `${num(st.users)} · ${pct(st.rate)}`})))))));
+  }
+  const ret = more.retention;
+  if (ret) {
+    out.push(card('Le retour',
+      h('div', {class: 'tiles three'}, tile('J1', pct(ret.d1), 'le lendemain'), tile('J7', pct(ret.d7), 'une semaine après'),
+        tile('J30', pct(ret.d30), 'un mois après')),
+      (ret.cohorts || []).length ? table(['Premier jour', 'Joueurs', 'J1', 'J7', 'J30'],
+        ret.cohorts.map((c) => [c.day, num(c.players), pct(c.d1), pct(c.d7), pct(c.d30)])) : null));
+  }
+  const loop = more.loop;
+  if (loop) {
+    out.push(card('La boucle',
+      h('div', {class: 'tiles'}, tile('Sessions par joueur', decimal(loop.sessions), 'sur la période'),
+        tile('Morts par session', decimal(loop.deaths), 'en moyenne')),
+      (loop.actions || []).length ? h('div', {}, h('h3', {}, 'Actions des joueurs'),
+        barList(loop.actions.map((a) => ({label: String(a.name).replace(/_/g, ' '), value: a.count,
+          text: `${num(a.count)} · ${decimal(a.per_session)} / session`})))) : null,
+      (loop.next || []).length ? h('div', {}, h('h3', {}, 'Ce qui suit quoi'),
+        h('ul', {class: 'items'}, ...loop.next.map((n) => h('li', {}, h('span', {class: 'name'}, `${n.from} → ${n.to}`),
+          h('span', {class: 'n'}, num(n.count) + ' fois'))))) : null));
+  }
+  const money = more.money;
+  if (money) {
+    const premium = money.premium || {};
+    out.push(card('L’argent',
+      h('div', {class: 'tiles'}, tile('Robux dépensés', num(money.robux), `≈ ${num(money.net)} pour toi`),
+        tile('Payeurs', num(money.payers), `${pct(money.conversion)} des joueurs`),
+        tile('Par payeur', num(money.arppu) + ' R$', `${decimal(money.per_player)} R$ par joueur`),
+        tile('Premier achat', money.first_buy_minutes != null ? lasting(money.first_buy_minutes * 60) : '—', 'après la première arrivée'),
+        tile('Temps Premium', pct(premium.share_time), `${decimal(premium.hours)} h · ${num(premium.players)} joueur(s)`),
+        tile('Achats', num(money.purchases), 'passes et produits')),
+      (money.items || []).length ? h('div', {}, h('h3', {}, 'Ce qui se vend'),
+        h('ul', {class: 'items'}, ...money.items.map((i) => h('li', {}, h('span', {class: 'i'}, i.kind === 'pass' ? '🎟' : '🛒'),
+          h('span', {class: 'name'}, i.name), h('span', {class: 'n'}, `${num(i.count)} × ${num(i.price)} R$ · ${num(i.robux)} R$`))))) : null,
+      (money.recent || []).length ? h('div', {}, h('h3', {}, 'Derniers achats'),
+        h('ul', {class: 'items'}, ...money.recent.map((r) => h('li', {}, h('span', {class: 't'}, ago(r.t)),
+          h('span', {class: 'name'}, `${r.p ? r.p + ' · ' : ''}${r.name}`), h('span', {class: 'n'}, num(r.robux) + ' R$'))))) : null,
+      h('p', {class: 'hint'}, 'Prix payés par les joueurs (Roblox garde 30 %). Les gains Premium (Premium Payouts) ne sont pas lisibles par le jeu : seul le temps des joueurs Premium est compté.')));
+  }
+  const m = more.machine;
+  if (m) {
+    out.push(card('La machine',
+      h('div', {class: 'tiles'}, tile('FPS moyen', decimal(m.fps), m.fps_min != null ? 'au plus bas : ' + decimal(m.fps_min) : null),
+        tile('Mémoire', m.mem != null ? num(m.mem) + ' Mo' : '—', m.mem_max != null ? 'au plus : ' + num(m.mem_max) + ' Mo' : null),
+        tile('Erreurs', num(m.errors), 'scripts des serveurs')),
+      ...(m.top_errors || []).map((e) => h('div', {class: 'alert'}, h('span', {class: 'icon'}, '🐞'),
+        h('div', {}, h('b', {}, e.msg), h('p', {}, `${e.script} · ${num(e.count)} fois`))))));
+  }
+  if ((more.versions || []).length) {
+    out.push(card('Les mises à jour', table(['Version', 'Joueurs', 'Session', 'Partis < 1 min', 'Revenus', 'R$ / joueur', 'Erreurs'],
+      more.versions.map((v) => [v.version === '?' ? 'inconnue' : 'v' + v.version, num(v.players), lasting(v.avg), pct(v.bounce),
+        pct(v.came_back), decimal(v.robux_per_player), num(v.errors)]))));
   }
   const reviews = (statsData.reviews || []).filter((r) => r.game === g.id);
-  if (reviews.length) out.push(card('Avis des joueurs', ...reviews.slice(0, 8).map(reviewRow)));
+  const dist = stars(more.stars || s.stars);
+  if (reviews.length || dist) out.push(card('Avis des joueurs', dist, ...reviews.slice(0, 8).map(reviewRow)));
   return out;
 }
 
@@ -314,9 +486,11 @@ function renderStats() {
   if (g) icon.replaceWith(Object.assign(gameAvatar(g), {id: 'stats-icon'}));
   $('#stats-sub').textContent = statsData ? `Mis à jour ${ago(statsData.at)}` + (statsLoading ? ' · …' : '') : (statsLoading ? 'Lecture…' : '');
   for (const b of document.querySelectorAll('#periods button')) b.classList.toggle('on', b.dataset.span === statsSpan);
+  for (const b of document.querySelectorAll('#views button')) b.classList.toggle('on', b.dataset.view === statsView);
+  $('#periods').hidden = statsView === 'live';
   // Drawn again only when something shown changed (a reading with nothing new keeps the page as it is).
-  const key = JSON.stringify([statsData ? statsData.at : 0, statsData ? statsData.period_at : 0, statsSpan, statsGame, statsTap,
-    !statsData && statsLoading]);
+  const key = JSON.stringify([statsData ? statsData.at : 0, statsData ? statsData.period_at : 0, statsSpan, statsView, statsGame,
+    statsTap, !statsData && statsLoading]);
   if (key === statsKey && body.childElementCount) return;
   statsKey = key;
   const keep = body.scrollTop;
@@ -326,8 +500,11 @@ function renderStats() {
       '« Statistiques de tes jeux dans l’appli » activé. Les chiffres arrivent en moins d’une minute.')));
     return;
   }
-  body.replaceChildren(...(g ? gameScreen(g) : overviewScreen()),
-    h('p', {class: 'foot'}, `Comparé avec ${SPAN_BEFORE[statsSpan]}. Les tests dans Studio sont exclus quand le projet le demande (Mon jeu › Réglages).`));
+  const live = statsView === 'live';
+  body.replaceChildren(...(g ? (live ? gameLive(g) : gameAll(g)) : (live ? overviewLive() : overviewAll())),
+    h('p', {class: 'foot'}, live
+      ? 'Joueurs en jeu : le nombre de Roblox quand le jeu est publié. Le reste vient des serveurs du jeu, relus par VibeBlox sur le PC.'
+      : `Comparé avec ${SPAN_BEFORE[statsSpan]}. Les tests dans Studio sont exclus quand le projet le demande (Mon jeu › Réglages).`));
   body.scrollTop = keep;
 }
 
@@ -400,6 +577,15 @@ document.addEventListener('DOMContentLoaded', () => {
   $('#stats-entry').onclick = () => openStats();
   for (const b of document.querySelectorAll('#periods button')) {
     b.onclick = () => { statsSpan = b.dataset.span; write('vb-stats-span', statsSpan); statsTap = null; renderStats(); };
+  }
+  for (const b of document.querySelectorAll('#views button')) {
+    b.onclick = () => {
+      statsView = b.dataset.view;
+      write('vb-stats-view', statsView);
+      statsTap = null;
+      $('#stats-body').scrollTop = 0;
+      renderStats();
+    };
   }
   document.addEventListener('visibilitychange', () => {
     if (!statsOpen) return;
