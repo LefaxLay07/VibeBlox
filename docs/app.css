@@ -168,7 +168,16 @@ textarea:focus { border-color: var(--orange); }
 .stats-entry .chev, .games .chev { color: var(--muted); font-size: 22px; }
 .online { color: var(--green) !important; }
 #stats { position: relative; }
+.views { display: flex; gap: 4px; margin: 8px 12px 0; padding: 3px; border-radius: 12px; background: var(--panel);
+  border: 1px solid var(--line); }
+.views button { flex: 1; padding: 7px 0; border: 0; border-radius: 9px; font-size: 14px; color: var(--muted); background: none;
+  display: flex; align-items: center; justify-content: center; gap: 7px; }
+.views button.on { background: #2e2822; color: var(--text); font-weight: 600; }
+.views .dot { width: 8px; height: 8px; border-radius: 50%; background: #5d564d; }
+.views button.on .dot { background: #7fd67a; animation: blink 1.6s infinite; }
+@keyframes blink { 50% { opacity: .35; } }
 .periods { display: flex; gap: 6px; padding: 8px 12px; border-bottom: 1px solid var(--line); background: var(--bg); }
+.periods[hidden] { display: none; }
 .periods button { flex: 1; padding: 6px 0; border-radius: 99px; font-size: 14px; color: var(--muted); }
 .periods button.on { background: var(--orange2); border-color: var(--orange2); color: #1a120c; font-weight: 600; }
 .stats-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: none; -webkit-overflow-scrolling: touch;
@@ -179,6 +188,31 @@ textarea:focus { border-color: var(--orange); }
 .hero div { flex: 1; }
 .hero div span { color: var(--muted); }
 .hero .servers { color: var(--muted); font-size: 12px; text-align: right; }
+.hero .source { display: block; color: var(--muted); font-size: 11px; margin-top: 3px; }
+.hint { color: var(--muted); font-size: 12px; margin: 0; line-height: 1.4; }
+.card h3 { font-size: 13px; color: var(--muted); font-weight: 600; margin: 14px 0 6px; }
+.card .tiles { margin-bottom: 4px; }
+.card .tile { background: #221e1a; }
+.tiles.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.hbars { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.hbars .row { display: flex; gap: 8px; font-size: 13px; }
+.hbars .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hbars .n { color: var(--muted); white-space: nowrap; font-size: 12px; }
+.hbars .track { height: 6px; border-radius: 3px; background: #2c2722; margin-top: 3px; overflow: hidden; }
+.hbars .fill { display: block; height: 100%; border-radius: 3px; background: var(--orange); }
+.hbars .sub { color: var(--muted); font-size: 11px; }
+.scroll-x { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 -4px; }
+table.grid { border-collapse: collapse; width: 100%; font-size: 12px; white-space: nowrap; }
+table.grid th { color: var(--muted); font-weight: 600; text-align: right; padding: 4px 6px; border-bottom: 1px solid var(--line); }
+table.grid td { text-align: right; padding: 6px; border-top: 1px solid #2c2722; font-variant-numeric: tabular-nums; }
+table.grid th:first-child, table.grid td:first-child { text-align: left; }
+table.grid .link { color: var(--orange); cursor: pointer; }
+.feed.live li.new { animation: arrive 1.4s ease-out; }
+@keyframes arrive { 0% { background: rgba(127, 214, 122, .25); transform: translateY(-6px); opacity: 0; }
+  30% { opacity: 1; transform: none; } 100% { background: transparent; } }
+.feed .game { color: var(--orange); }
+.items .t { color: var(--muted); font-size: 12px; flex: none; }
+@media (prefers-reduced-motion: reduce) { .feed.live li.new, .views button.on .dot { animation: none; } }
 .hero .pulse { flex: none; width: 12px; height: 12px; border-radius: 50%; background: #5d564d; }
 .hero.live { border-color: #4d6b48; background: #1b2519; }
 .hero.live .pulse { background: #7fd67a; box-shadow: 0 0 0 0 rgba(127, 214, 122, .6); animation: pulse 1.6s infinite; }
