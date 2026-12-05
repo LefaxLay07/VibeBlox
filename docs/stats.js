@@ -20,6 +20,9 @@ let statsTap = null;            // the bar of a chart the finger is on: {chart, 
 let statsLoading = false;
 let statsKey = '';
 let statsBody = '';             // the description last read, not unpacked twice
+let statsTouch = false;         // a finger is on the page
+let statsScrolled = 0;          // when the page last moved (a fling goes on after the finger leaves)
+let statsLater = 0;
 
 /* The statistics issue, from the list of issues (app.js loadThreads) or read on its own. */
 async function takeStats(issue) {
@@ -31,7 +34,7 @@ async function takeStats(issue) {
   statsData = data;
   try { write('vb-stats', data); } catch (e) { /* full: kept for this visit */ }
   renderStatsEntry();
-  renderStats();
+  renderStats(true);
 }
 
 /* ---------- Small helpers ---------- */
@@ -475,8 +478,11 @@ function gameAll(g) {
 
 /* ---------- Screen ---------- */
 
-function renderStats() {
+// `auto`: drawn again because new figures came, not because of a tap. Then it waits for the finger and the fling
+// to stop, as redrawing under a moving page makes it jump.
+function renderStats(auto = false) {
   if (!statsOpen) return;
+  clearTimeout(statsLater);
   const body = $('#stats-body');
   const g = statsGame ? gameOf(statsGame) : null;
   if (statsGame && !g) statsGame = null;
@@ -492,8 +498,10 @@ function renderStats() {
   const key = JSON.stringify([statsData ? statsData.at : 0, statsData ? statsData.period_at : 0, statsSpan, statsView, statsGame,
     statsTap, !statsData && statsLoading]);
   if (key === statsKey && body.childElementCount) return;
+  if (auto && (statsTouch || Date.now() - statsScrolled < 400)) { statsLater = setTimeout(() => renderStats(true), 450); return; }
   statsKey = key;
   const keep = body.scrollTop;
+  const sideways = [...body.querySelectorAll('.scroll-x')].map((n) => n.scrollLeft);
   if (!statsData) {
     body.replaceChildren(h('div', {class: 'empty'}, h('p', {}, statsLoading ? 'Lecture des statistiques…' :
       'Pas encore de statistiques. Sur ton PC, VibeBlox doit être ouvert, avec l’appli reliée (Paramètres › Téléphone) et ' +
@@ -506,6 +514,7 @@ function renderStats() {
       ? 'Joueurs en jeu : le nombre de Roblox quand le jeu est publié. Le reste vient des serveurs du jeu, relus par VibeBlox sur le PC.'
       : `Comparé avec ${SPAN_BEFORE[statsSpan]}. Les tests dans Studio sont exclus quand le projet le demande (Mon jeu › Réglages).`));
   body.scrollTop = keep;
+  [...body.querySelectorAll('.scroll-x')].forEach((n, i) => { if (sideways[i]) n.scrollLeft = sideways[i]; });
 }
 
 function renderStatsEntry() {
@@ -536,7 +545,7 @@ async function loadStats() {
     if (!(e instanceof Refused) && navigator.onLine !== false) console.warn(e);
   } finally {
     statsLoading = false;
-    renderStats();
+    renderStats(true);
     renderStatsEntry();
   }
 }
@@ -574,6 +583,10 @@ function closeStats() {
 document.addEventListener('DOMContentLoaded', () => {
   $('#stats-back').onclick = closeStats;
   $('#stats-refresh').onclick = () => loadStats();
+  const body = $('#stats-body');
+  body.addEventListener('touchstart', () => { statsTouch = true; }, {passive: true});
+  for (const end of ['touchend', 'touchcancel']) body.addEventListener(end, () => { statsTouch = false; statsScrolled = Date.now(); }, {passive: true});
+  body.addEventListener('scroll', () => { statsScrolled = Date.now(); }, {passive: true, capture: true});
   $('#stats-entry').onclick = () => openStats();
   for (const b of document.querySelectorAll('#periods button')) {
     b.onclick = () => { statsSpan = b.dataset.span; write('vb-stats-span', statsSpan); statsTap = null; renderStats(); };
