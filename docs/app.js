@@ -151,6 +151,7 @@ async function loadThreads() {
   const issues = await cached(`/repos/${cfg.repo}/issues?state=open&sort=updated&direction=desc&per_page=100`) || [];
   const names = {};
   for (const issue of issues) {
+    if (VB.isStats(issue)) { await takeStats(issue); continue; }
     const t = VB.thread(issue);
     if (!t || issue.pull_request) continue;
     const old = threads.get(issue.number) || {};
@@ -202,10 +203,12 @@ async function loadIcon(path) {
     if (!['png', 'jpg', 'webp', 'gif'].includes(ext) || !url.includes(';base64,')) return;
     icons[path] = `data:image/${ext === 'jpg' ? 'jpeg' : ext};base64,${url.split(';base64,')[1]}`;
     // Only the icons of the conversations that still exist are kept.
-    const used = new Set([...threads.values()].map((t) => t.icon).filter(Boolean));
+    const used = new Set([...threads.values()].map((t) => t.icon)
+      .concat(statsData ? [...(statsData.games || []), ...(statsData.missing || [])].map((g) => g.icon) : []).filter(Boolean));
     for (const k of Object.keys(icons)) if (!used.has(k)) delete icons[k];
     try { write('vb-icons', icons); } catch (e) { /* full: shown this time only */ }
     if (current) renderChatHead(); else renderHome();
+    renderStats();
   } catch (e) { /* letter until next time */ } finally { iconsLoading.delete(path); }
 }
 
@@ -293,6 +296,7 @@ function renderHome() {
     return li;
   }));
   $('#empty').hidden = items.length > 0;
+  renderStatsEntry();
   // Kept for a start without network (the list shows what was last seen).
   write('vb-threads', items.map((t) => ({number: t.number, name: t.name, general: t.general, icon: t.icon || '', updated: t.updated,
     last: t.last ? {id: t.last.id, body: t.last.body, created_at: t.last.created_at, user: t.last.user,
