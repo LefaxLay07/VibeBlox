@@ -208,7 +208,7 @@ async function loadIcon(path) {
     for (const k of Object.keys(icons)) if (!used.has(k)) delete icons[k];
     try { write('vb-icons', icons); } catch (e) { /* full: shown this time only */ }
     if (current) renderChatHead(); else renderHome();
-    renderStats();
+    renderStats(true);
   } catch (e) { /* letter until next time */ } finally { iconsLoading.delete(path); }
 }
 
