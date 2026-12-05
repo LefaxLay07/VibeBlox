@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="app.css">
 <script src="common.js" defer></script>
 <script src="app.js" defer></script>
+<script src="stats.js" defer></script>
 </head>
 <body>
 <div id="app">
@@ -45,8 +46,22 @@
       <button id="open-settings" class="icon" aria-label="Réglages">⚙︎</button>
     </header>
     <div id="banners"></div>
+    <button id="stats-entry" class="stats-entry" hidden></button>
     <ul id="threads" class="threads"></ul>
     <p id="empty" class="empty" hidden>Aucune conversation pour l’instant. Ouvre un projet dans VibeBlox sur ton PC : sa conversation apparaît ici.</p>
+  </section>
+
+  <section id="stats" class="view" hidden>
+    <header class="bar">
+      <button id="stats-back" class="icon" aria-label="Retour">‹</button>
+      <div id="stats-icon" class="avatar" hidden></div>
+      <div class="title"><h1 id="stats-title">Statistiques</h1><span id="stats-sub"></span></div>
+      <button id="stats-refresh" class="icon" aria-label="Actualiser">↻</button>
+    </header>
+    <div id="periods" class="periods" role="tablist">
+      <button data-span="1">24 h</button><button data-span="7">7 jours</button><button data-span="30">30 jours</button>
+    </div>
+    <div id="stats-body" class="stats-body"></div>
   </section>
 
   <section id="chat" class="view" hidden>
