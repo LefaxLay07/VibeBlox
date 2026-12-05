@@ -491,6 +491,14 @@ function message(t, c, prev) {
   const text = document.createElement('div');
   text.className = 'md';
   text.innerHTML = markdown(VB.body(c));
+  if (bot && VB.body(c).length > 80) {
+    // A long answer: copied whole (its text, and the formatted version), without selecting it with the finger.
+    const copy = document.createElement('button');
+    copy.className = 'copy msg-copy';
+    copy.textContent = '⧉ Copier';
+    copy.onclick = (e) => { e.stopPropagation(); copyOut(VB.body(c).trim(), formatted(text), copy); };
+    div.append(copy);
+  }
   div.append(text);
   if (m && m.kind === 'form' && Array.isArray(m.choices) && m.choices.length) div.append(choices(t, c, m));
   else if (m && m.reply && !answeredAfter(t, c)) {
@@ -629,7 +637,7 @@ function markdown(text) {
       flush(); close();
       const code = [];
       for (i++; i < lines.length && !/^```/.test(lines[i]); i++) code.push(lines[i]);
-      out.push(`<pre><code>${escape(code.join('\n'))}</code></pre>`);
+      out.push(`<div class="codebox"><button type="button" class="copy">⧉ Copier</button><pre><code>${escape(code.join('\n'))}</code></pre></div>`);
       continue;
     }
     const heading = line.match(/^#{1,6}\s+(.*)/);
@@ -663,6 +671,36 @@ async function loadPhotos(root) {
       img.src = url;
     } catch (e) { img.alt = 'photo indisponible'; }
   }
+}
+
+/* ---------- Copy ---------- */
+
+async function copyOut(plain, html, button) {
+  let ok = false;
+  try {
+    if (html && window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
+      await navigator.clipboard.write([new ClipboardItem({'text/plain': new Blob([plain], {type: 'text/plain'}),
+        'text/html': new Blob([html], {type: 'text/html'})})]);
+    } else {
+      await navigator.clipboard.writeText(plain);
+    }
+    ok = true;
+  } catch (e) {
+    try { await navigator.clipboard.writeText(plain); ok = true; } catch (err) { ok = false; }
+  }
+  if (!ok) { toast('Copie impossible sur ce téléphone.'); return; }
+  if (navigator.vibrate) navigator.vibrate(15);
+  button.textContent = '✓ Copié';
+  button.classList.add('done');
+  setTimeout(() => { button.textContent = '⧉ Copier'; button.classList.remove('done'); }, 1800);
+}
+
+/* The formatted copy: the message as shown, without its buttons and pictures. */
+function formatted(node) {
+  const clone = node.cloneNode(true);
+  for (const n of clone.querySelectorAll('button, img, .gallery')) n.remove();
+  for (const n of clone.querySelectorAll('.codebox')) n.replaceWith(...n.childNodes);
+  return '<meta charset="utf-8">' + clone.innerHTML;
 }
 
 /* ---------- Writing ---------- */
@@ -1031,6 +1069,10 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('resize', fit);
   fit();
   const box = $('#messages');
+  box.addEventListener('click', (e) => {
+    const b = e.target.closest('.codebox > .copy');
+    if (b) copyOut(b.parentElement.querySelector('pre').textContent, null, b);
+  });
   box.addEventListener('scroll', () => { if (nearBottom(box)) unseenBelow = 0; drawToBottom(); }, {passive: true});
   $('#to-bottom').onclick = () => { box.scrollTo({top: box.scrollHeight, behavior: 'smooth'}); unseenBelow = 0; };
   const text = $('#text');
