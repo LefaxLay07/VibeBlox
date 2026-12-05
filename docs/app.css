@@ -151,3 +151,10 @@ textarea:focus { border-color: var(--orange); }
 .toast { position: fixed; left: 50%; bottom: calc(var(--safe-bottom) + 90px); transform: translateX(-50%); z-index: 40;
   background: var(--panel2); border: 1px solid var(--line); border-radius: 99px; padding: 8px 16px; font-size: 14px;
   max-width: 90%; text-align: center; }
+/* Copy: a block of text, or a whole long answer */
+.codebox { position: relative; margin: 6px 0; }
+.codebox pre { margin: 0; padding-top: 34px; }
+.copy { font-size: 12px; padding: 4px 10px; border-radius: 99px; color: var(--muted); background: var(--panel2); }
+.copy.done { color: var(--green); border-color: #4d6b48; }
+.codebox > .copy { position: absolute; top: 5px; right: 5px; }
+.msg-copy { float: right; margin: -2px -4px 4px 8px; }
