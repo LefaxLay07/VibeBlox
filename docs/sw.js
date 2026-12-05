@@ -2,8 +2,8 @@
    PC, without data) into notifications by reading the newest messages of the private repository with the token. */
 importScripts('common.js');
 
-const CACHE = 'vibeblox-app-1';
-const SHELL = ['./', 'index.html', 'app.css', 'app.js', 'common.js', 'manifest.webmanifest', 'icon-192.png',
+const CACHE = 'vibeblox-app-2';
+const SHELL = ['./', 'index.html', 'app.css', 'app.js', 'stats.js', 'common.js', 'manifest.webmanifest', 'icon-192.png',
   'icon-512.png', 'badge-96.png', 'apple-touch-icon.png', 'favicon-64.png'];
 
 self.addEventListener('install', (event) => {
