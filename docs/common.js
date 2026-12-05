@@ -111,6 +111,30 @@
     return null;
   }
 
+  /* The statistics of every game: one issue whose description VibeBlox keeps up to date, the numbers packed in a hidden
+     part (<!-- vbstats base64 of gzip of JSON -->). */
+  const STATS_TITLE = '📊 Statistiques · VibeBlox';
+  const STATS_MARK = '<!-- vbstats ';
+
+  function isStats(issue) {
+    return String((issue && issue.title) || '') === STATS_TITLE;
+  }
+
+  async function stats(issue) {
+    const b = String((issue && issue.body) || '');
+    const i = b.lastIndexOf(STATS_MARK);
+    if (i < 0) return null;
+    const j = b.indexOf(' -->', i);
+    const packed = b.slice(i + STATS_MARK.length, j < 0 ? undefined : j).trim();
+    if (!/^[A-Za-z0-9+/=]+$/.test(packed)) return null;
+    const bin = atob(packed);
+    const bytes = new Uint8Array(bin.length);
+    for (let k = 0; k < bin.length; k++) bytes[k] = bin.charCodeAt(k);
+    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+    const data = JSON.parse(await new Response(stream).text());
+    return data && typeof data === 'object' ? data : null;
+  }
+
   function issueOf(c) {
     const n = parseInt(String((c && c.issue_url) || '').replace(/\/+$/, '').split('/').pop(), 10);
     return Number.isFinite(n) ? n : 0;
@@ -149,5 +173,6 @@
     return {title, body: text || 'Nouveau message', issue: issueOf(c), id: c.id};
   }
 
-  g.VB = {ICONS, META, PUSH_ON, PUSH_OFF, store, meta, isBot, isMarker, clean, body, head, thread, issueOf, plain, notification};
+  g.VB = {ICONS, META, PUSH_ON, PUSH_OFF, STATS_TITLE, store, meta, isBot, isMarker, clean, body, head, thread, isStats, stats, issueOf,
+    plain, notification};
 })(typeof self !== 'undefined' ? self : this);
