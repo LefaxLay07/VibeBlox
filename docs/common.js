@@ -3,7 +3,7 @@
 (function (g) {
   'use strict';
   const ICONS = {done: '✅', question: '❓', form: '❓', waiting: '⏳', stuck: '⚠️', failed: '❌', review: '⭐',
-    game_error: '🐞', game_drop: '📉', goal: '🎯', test: '🔔'};
+    game_error: '🐞', game_drop: '📉', goal: '🎯', weekly: '📅', discord: '📣', test: '🔔'};
   const META = '<!-- vb ';
   const PUSH_ON = '<!-- vibeblox-push ';
   const PUSH_OFF = '<!-- vibeblox-push-off ';
