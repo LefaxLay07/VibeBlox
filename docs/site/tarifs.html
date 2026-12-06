@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add('js')</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tarifs · VibeBlox</title>
+<meta name="description" content="Les formules de VibeBlox : essai gratuit de 14 jours, puis un accès permanent payé une fois (Créateur, Studio, Groupe) ou un abonnement mensuel sans engagement.">
+<meta name="theme-color" content="#131210">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="pricing">
+<main id="main">
+
+<header class="page-head">
+  <div class="wrap">
+    <span class="eyebrow reveal">Tarifs</span>
+    <h1 class="reveal d1">Paie une fois. <span class="grad">Garde ton équipe pour toujours.</span></h1>
+    <p class="lead reveal d2">Commence par 14 jours d’essai avec toutes les fonctions. Ensuite, choisis un accès permanent, ou un abonnement au mois si tu préfères commencer petit. Tu paies le logiciel, pas l’IA.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap" style="margin-bottom:40px">
+    <div class="noai reveal">
+      <div class="i">🔌</div>
+      <div><h3>VibeBlox ne fournit aucune IA.</h3>
+        <p>Il fait travailler ensemble <b>les IA que tu as déjà, avec tes propres abonnements</b> : Claude Code avec ton abonnement Claude, Codex avec ton abonnement ChatGPT, ou une IA locale gratuite qui tourne sur ton PC. <b>Les prix de VibeBlox ne comprennent aucun abonnement IA</b>, et VibeBlox ne prend rien sur tes jetons.</p>
+        <div class="apps"><span class="chip">Claude Code · ton abonnement Claude</span><span class="chip">Codex · ton abonnement ChatGPT</span><span class="chip">IA locale · gratuite</span></div></div>
+    </div>
+  </div>
+  <div class="wrap" style="text-align:center">
+    <div class="billing" data-billing role="group" aria-label="Type de paiement">
+      <span class="knob"></span>
+      <button data-mode="once">Accès permanent<span class="save">le plus avantageux</span></button>
+      <button data-mode="monthly">Au mois</button>
+    </div>
+  </div>
+  <div class="wrap"><div class="plans" data-plans></div></div>
+</section>
+
+<section class="block tight">
+  <div class="wrap">
+    <div class="split">
+      <div class="card spot reveal" style="padding:30px">
+        <div style="font-size:30px;margin-bottom:10px">🤖</div>
+        <h3>Ton abonnement IA reste le tien</h3>
+        <p class="muted">VibeBlox ne revend pas d’IA et ne prend aucune marge sur tes jetons. Tu branches Claude Code (abonnement Claude), Codex (abonnement ChatGPT) ou l’IA locale gratuite, et VibeBlox les fait travailler en équipe. Les anneaux en haut de la fenêtre te montrent ce qu’il te reste.</p>
+      </div>
+      <div class="card spot reveal d1" style="padding:30px">
+        <div style="font-size:30px;margin-bottom:10px">♾️</div>
+        <h3>« Accès permanent », ça veut dire quoi ?</h3>
+        <p class="muted">Tu paies une fois, ta licence n’expire jamais et les mises à jour sont incluses, installées en un clic depuis Paramètres. Tes projets, tes agents et tes réglages ne sont jamais dans le dossier de l’application : ils restent à toi, même si tu désinstalles.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block tight">
+  <div class="wrap">
+    <div class="head center reveal">
+      <span class="eyebrow">Comparer</span>
+      <h2>Comparer les formules</h2>
+      <p>L’essai contient tout, pour que tu puisses décider sur ton vrai projet.</p>
+    </div>
+    <div data-compare class="reveal"></div>
+  </div>
+</section>
+
+<!-- ============ Avis ============ -->
+<section class="block tight" id="avis">
+  <div class="wrap">
+    <div class="head center reveal">
+      <span class="eyebrow">Avis</span>
+      <h2>Ce qu’en disent <span class="grad">les créateurs</span></h2>
+      <p>Des développeurs seuls, des petites équipes et des groupes Roblox qui travaillent avec VibeBlox.</p>
+    </div>
+    <div data-reviews></div>
+  </div>
+</section>
+
+<section class="block tight" id="faq">
+  <div class="wrap">
+    <div class="head center reveal">
+      <span class="eyebrow">Questions fréquentes</span>
+      <h2>Avant de te lancer</h2>
+    </div>
+    <div class="faq reveal">
+      <details open><summary>VibeBlox fournit-il une IA ?</summary>
+        <p>Non. VibeBlox ne vend, ne fournit et ne revend aucune IA : il fait travailler ensemble celles que tu as déjà. Claude Code et Codex utilisent ton propre abonnement Claude ou ChatGPT, que tu paies directement à Anthropic ou à OpenAI. Non pour l’IA locale, installée en un clic depuis Paramètres, qui tourne gratuitement sur ta carte graphique (moins puissante, très bien pour les petites tâches). Tu peux mélanger les trois dans la même équipe.</p></details>
+      <details><summary>Sur quel ordinateur VibeBlox fonctionne-t-il ?</summary>
+        <p>Sur Windows 10 et 11 (64 bits), là où tourne Roblox Studio. L’installation ne demande pas de droits administrateur ni Python : tout est embarqué. Paramètres › Outils installe ce qui manque (Git, Node.js, Rojo, Blender) avec un bouton.</p></details>
+      <details><summary>Les agents peuvent-ils casser mon jeu ?</summary>
+        <p>Ton projet est suivi par Git : l’onglet Versions montre son historique et permet de revenir en arrière. Les agents travaillent dans Studio en arrière-plan, un à la fois, et testent avant de rendre compte. Tu choisis aussi s’ils doivent te demander l’autorisation avant d’agir.</p></details>
+      <details><summary>Est-ce que mon code est envoyé quelque part ?</summary>
+        <p>VibeBlox tourne sur ton PC. Le code n’est envoyé qu’au service d’IA que tu choisis (Anthropic pour Claude, OpenAI pour Codex), comme quand tu les utilises seuls. Avec l’IA locale, rien ne sort de ton ordinateur. La synchro d’équipe passe par ton propre dépôt GitHub.</p></details>
+      <details><summary>Que se passe-t-il à la fin de l’essai ?</summary>
+        <p>Rien n’est supprimé. Tu choisis une formule dans Paramètres et tout continue là où tu t’étais arrêté : projets, agents, conversations, réglages.</p></details>
+      <details><summary>Je travaille avec des amis : quelle formule ?</summary>
+        <p>Studio couvre 3 PC avec la synchro d’équipe, Tous mes jeux et les annonces Discord. Pour un groupe Roblox avec plus de monde ou plusieurs serveurs Discord, prends Groupe. Chaque PC garde ses propres agents et son propre abonnement IA.</p></details>
+      <details><summary>Puis-je passer d’une formule à l’autre ?</summary>
+        <p>Oui. Tu paies seulement la différence pour passer à une formule permanente plus grande. Un abonnement mensuel s’arrête quand tu veux, et ce que tu as déjà payé peut compter pour l’accès permanent.</p></details>
+      <details><summary>Est-ce un produit officiel Roblox ?</summary>
+        <p>Non. VibeBlox est un outil indépendant qui travaille avec Roblox Studio, Rojo et les services publics de Roblox (Open Cloud). Il n’est pas affilié à Roblox Corporation.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="block tight">
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <span class="eyebrow">14 jours offerts</span>
+      <h2>Essaie sur ton vrai jeu. <span class="grad">Décide après.</span></h2>
+      <p>Pas de carte bancaire. Toutes les fonctions. Tes réglages restent si tu continues.</p>
+      <a class="btn primary big" href="telecharger.html">Télécharger VibeBlox</a>
+    </div>
+  </div>
+</section>
+
+</main>
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+<script src="js/plans.js"></script>
+<script src="js/reviews.js"></script>
+</body>
+</html>

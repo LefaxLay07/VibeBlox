@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add('js')</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fonctionnalités · VibeBlox</title>
+<meta name="description" content="Agents IA, chef qui délègue, QG en 3D, Atelier, Bibliothèque, tests dans Roblox Studio, statistiques Mon jeu, annonces Discord, appli téléphone, dictée vocale : tout ce que fait VibeBlox.">
+<meta name="theme-color" content="#131210">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>
+.sheet{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:18px;font-size:13px}
+.sheet .avbig{border-radius:16px;background:radial-gradient(circle at 50% 70%,#2c2622,#171513);display:grid;place-items:end center;padding-bottom:14px;position:relative;height:210px}
+.mini-av{position:relative;width:62px;height:150px}
+.mini-av .h{position:absolute;left:15px;top:0;width:32px;height:30px;border-radius:10px;background:var(--skin,#f5cd30)}
+.mini-av .h::before,.mini-av .h::after{content:"";position:absolute;top:10px;width:4px;height:7px;border-radius:2px;background:#141414}
+.mini-av .h::before{left:9px}.mini-av .h::after{right:9px}
+.mini-av .t{position:absolute;left:6px;top:32px;width:50px;height:46px;border-radius:7px;background:var(--shirt,#d97757)}
+.mini-av .a{position:absolute;top:32px;width:13px;height:48px;border-radius:6px;background:var(--shirt,#d97757)}
+.mini-av .a.l{left:-8px;transform:rotate(8deg)}.mini-av .a.r{right:-8px;transform:rotate(-8deg)}
+.mini-av .g{position:absolute;top:80px;width:24px;height:58px;border-radius:6px;background:var(--pants,#27292c)}
+.mini-av .g.l{left:6px}.mini-av .g.r{right:6px}
+.mini-av .cap{position:absolute;left:12px;top:-6px;width:38px;height:13px;border-radius:10px 10px 3px 3px;background:var(--hat,#c4281c)}
+.field{display:flex;justify-content:space-between;gap:10px;padding:7px 10px;border-radius:10px;background:rgba(10,9,8,.55);border:1px solid var(--glass-line);margin-bottom:6px}
+.field span{color:var(--faint)}
+.swatches{display:flex;gap:5px}.swatches i{width:18px;height:18px;border-radius:6px;cursor:pointer;border:2px solid transparent}
+.swatches i.on{border-color:#fff}
+.devices{display:flex;gap:6px;margin-bottom:10px}
+.devices span{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--glass-line);color:var(--muted);cursor:pointer}
+.devices span.on{background:rgba(255,255,255,.08);color:var(--text)}
+.uiprev{border-radius:12px;background:linear-gradient(#5aa6e6,#a9d6f5 60%,#4b974b 60%);position:relative;height:220px;transition:width .4s,height .4s;margin:0 auto;overflow:hidden;border:1px solid var(--line)}
+.uiprev .shop{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76%;background:#1d1a17;border-radius:14px;border:3px solid #f5cd30;padding:10px;color:#fff;box-shadow:0 8px 0 rgba(0,0,0,.25)}
+.uiprev .shop b{font:700 15px var(--display);display:block;text-align:center;margin-bottom:8px}
+.uiprev .cards{display:flex;gap:6px}
+.uiprev .cards i{flex:1;height:54px;border-radius:9px;font-style:normal;display:grid;place-items:center;font-size:22px;transition:transform .2s}
+.uiprev .cards i:hover{transform:scale(1.08)}
+.journal{font-family:Consolas,monospace;font-size:12.5px;line-height:1.9;background:var(--term);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.journal .lab{display:inline-block;min-width:76px;text-align:center;font-size:10.5px;padding:0 6px;border-radius:6px;margin-right:8px;font-weight:700}
+.journal .lab.s{background:rgba(114,217,223,.15);color:var(--cyan)}.journal .lab.c{background:rgba(189,175,227,.15);color:var(--lilac)}
+.journal .lab.u{background:rgba(240,155,115,.15);color:var(--orange)}.journal .lab.d{background:rgba(161,201,155,.15);color:var(--green)}
+.journal .tm{color:var(--faint);margin-right:8px}
+.journal div{opacity:0;transform:translateX(-8px);transition:.4s}
+.drawn .journal div,.journal.drawn div{opacity:1;transform:none}
+.comfort{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.comfort .card{padding:24px}
+.comfort .card p{color:var(--muted);font-size:15px;margin:0}
+.comfort .e{font-size:26px;margin-bottom:10px}
+@media (max-width:900px){.comfort{grid-template-columns:1fr}.sheet{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="features">
+<main id="main">
+
+<header class="page-head">
+  <div class="wrap">
+    <span class="eyebrow reveal">Fonctionnalités</span>
+    <h1 class="reveal d1">Tout ce qu’il faut pour <span class="grad">sortir un jeu Roblox.</span></h1>
+    <p class="lead reveal d2">VibeBlox est une application Windows qui transforme des programmes d’IA en vraie équipe de développement : chacun son rôle, son bureau, ses outils, et un chef pour les coordonner.</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="subnav" aria-label="Fonctionnalités">
+    <a href="#agents">Agents</a><a href="#qg">QG 3D</a><a href="#atelier">Atelier</a><a href="#bibliotheque">Bibliothèque</a><a href="#studio">Studio</a>
+    <a href="#monjeu">Mon jeu</a><a href="#discord">Discord</a><a href="#telephone">Téléphone</a><a href="#dictee">Dictée</a><a href="#equipe">Équipe</a><a href="#confort">Et aussi</a>
+  </nav>
+
+  <!-- Agents -->
+  <section class="feature" id="agents">
+    <div class="copy reveal">
+      <span class="eyebrow">Agents et chef</span>
+      <h2>Une vraie équipe, <span class="grad">pas un chat.</span></h2>
+      <p>Chaque agent est un programme d’IA que tu as déjà (Claude Code, Codex ou OpenCode, avec ton propre abonnement : VibeBlox ne fournit pas d’IA) avec son panneau, sa conversation et son vrai terminal. Le chef reçoit tes demandes, les découpe et les confie au bon pôle : le code aux agents Claude, le graphisme aux agents Codex.</p>
+      <ul class="checks">
+        <li>Conversation lisible <span>: messages, actions regroupées, images, questions à cocher</span></li>
+        <li>Modèle et effort choisis par agent <span>, changés sans perdre la conversation</span></li>
+        <li>Comptes rendus repliés <span>et une seule synthèse « Ce qui a été fait »</span></li>
+        <li>Mode agent unique <span>quand tu veux économiser tes jetons</span></li>
+        <li>Jetons comptés <span>par agent et par demande</span></li>
+      </ul>
+    </div>
+    <div class="reveal d1"><div data-mock="agents chef" data-active="chef"></div></div>
+  </section>
+
+  <!-- QG -->
+  <section class="feature flip" id="qg">
+    <div class="copy reveal">
+      <span class="eyebrow">QG 3D</span>
+      <h2>Ton open space, <span class="grad">en briques.</span></h2>
+      <p>Les agents travaillent à leurs bureaux, rangés par pôle, avec des avatars que tu habilles. D’un coup d’œil, tu sais qui travaille, qui réfléchit et qui attend son tour dans Studio. La barre Mission en bas envoie une tâche au chef ou à un agent par son prénom.</p>
+      <ul class="checks">
+        <li>Fiche d’agent <span>: prénom, rôle, consignes, peau, tenue, accessoire, ou 🎲 au hasard</span></li>
+        <li>Pôles <span>gameplay, graphisme, modélisation… et recrutement automatique</span></li>
+        <li>Écrans muraux <span>avec les joueurs en ligne et l’activité de la journée</span></li>
+      </ul>
+    </div>
+    <div class="reveal d1">
+      <div class="window">
+        <div class="win-title"><img src="assets/favicon.png" alt=""> QG · Fiche d’agent<span class="ctl"><i>—</i><i>▢</i><i>✕</i></span></div>
+        <div class="sheet" data-sheet>
+          <div class="avbig"><div class="mini-av" style="--skin:#eac4a3;--shirt:#0d69ac;--pants:#27292c;--hat:#d97757"><span class="cap"></span><span class="a l"></span><span class="a r"></span><span class="t"></span><span class="h"></span><span class="g l"></span><span class="g r"></span></div>
+            <span class="chip" style="position:absolute;top:10px;left:10px"><span class="ph working"></span> au travail</span></div>
+          <div>
+            <div class="field"><span>Prénom</span><b data-f="name">Gabin</b></div>
+            <div class="field"><span>Rôle</span><b data-f="role">Scripteur gameplay</b></div>
+            <div class="field"><span>Peau</span><span class="swatches" data-k="skin"><i style="background:#f5cd30"></i><i class="on" style="background:#eac4a3"></i><i style="background:#b07b56"></i><i style="background:#7c5236"></i></span></div>
+            <div class="field"><span>Haut</span><span class="swatches" data-k="shirt"><i class="on" style="background:#0d69ac"></i><i style="background:#c4281c"></i><i style="background:#4b974b"></i><i style="background:#8c7ae6"></i></span></div>
+            <div class="field"><span>Accessoire</span><span class="swatches" data-k="hat"><i class="on" style="background:#d97757"></i><i style="background:#27292c"></i><i style="background:#f2f3f3"></i><i style="background:#18a9a7"></i></span></div>
+            <div style="display:flex;gap:8px;margin-top:10px"><button class="btn small" data-shuffle>🎲 Aléatoire</button><span class="btn small primary">💾 Enregistrer</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Atelier -->
+  <section class="feature" id="atelier">
+    <div class="copy reveal">
+      <span class="eyebrow">Atelier</span>
+      <h2>Décris. Réponds. <span class="grad">C’est fabriqué.</span></h2>
+      <p>Choisis ce que tu veux créer, écris ton idée : l’IA te pose 2 à 5 questions avec des choix (style, taille, textures déjà dans ton projet). Son agent dédié fabrique tout lui-même, sans déranger l’équipe, et tu suis chaque étape.</p>
+      <ul class="checks">
+        <li>Modèles faits dans Blender <span>à partir de photos de référence, droits, texturés, un seul fichier</span></li>
+        <li>Interfaces en éléments séparés <span>pour être assemblées proprement dans le jeu</span></li>
+        <li>Clic droit sur un modèle <span>: l’animer, lui ajouter des sons, changer ses textures, en faire un objet complet</span></li>
+        <li>Envoyer dans Studio <span>en un clic quand c’est prêt</span></li>
+      </ul>
+    </div>
+    <div class="reveal d1"><div data-mock="screen:atelier"></div></div>
+  </section>
+
+  <!-- Bibliothèque -->
+  <section class="feature flip" id="bibliotheque">
+    <div class="copy reveal">
+      <span class="eyebrow">Bibliothèque</span>
+      <h2>Tu vois tout <span class="grad">avant le jeu.</span></h2>
+      <p>Objets complets, images, modèles 3D, animations, sons, interfaces et vidéos des tests : chaque création des agents arrive ici, avec une pastille « +N » pour les nouveautés. Le labo d’interfaces simule PC, téléphone, tablette et console avec les règles de mise en page de Roblox.</p>
+      <ul class="checks">
+        <li>Visionneuse 3D <span>avec rotation, échelle en studs, animations et objets tenus en main</span></li>
+        <li>Capture des interfaces du jeu <span>pendant un test Play, survol et clic compris</span></li>
+        <li>« ↻ Refaire » <span>remplace au lieu d’empiler des copies</span></li>
+      </ul>
+    </div>
+    <div class="reveal d1">
+      <div class="window"><div class="win-body" style="height:auto;padding:16px">
+        <div class="devices" data-devices><span class="on" data-w="100%" data-h="220px">🖥 PC</span><span data-w="46%" data-h="300px">📱 Téléphone</span><span data-w="74%" data-h="250px">📟 Tablette</span><span data-w="100%" data-h="200px">🎮 Console</span></div>
+        <div class="uiprev" style="width:100%"><div class="shop"><b>🥚 Boutique d’œufs</b><div class="cards"><i style="background:#4b974b">🥚</i><i style="background:#0d69ac">💎</i><i style="background:#c8541a">👑</i></div></div></div>
+        <div style="display:flex;justify-content:space-between;margin-top:10px;font-size:12px;color:var(--muted)"><span>shop.ui.json · ✓ Validée par Hugo</span><span style="color:var(--green)">0 problème</span></div>
+        <div style="margin-top:14px" data-mock="screen:library"></div>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- Studio -->
+  <section class="feature" id="studio">
+    <div class="copy reveal">
+      <span class="eyebrow">Roblox Studio</span>
+      <h2>Testé comme <span class="grad">par un vrai joueur.</span></h2>
+      <p>Rojo envoie les fichiers à Studio, et le plugin VibeBlox laisse les agents lire la place, exécuter du code, lancer Play, cliquer, taper, marcher et filmer. Tout se passe en arrière-plan : ta souris et ton clavier restent à toi, même Studio réduit.</p>
+      <ul class="checks">
+        <li>Un seul agent à la fois <span>dans Studio, les autres attendent leur tour</span></li>
+        <li>Vidéos des tests <span>avec un chapitre par étape, dans la Bibliothèque</span></li>
+        <li>Vérification des maps <span>: rien de superposé, rien qui flotte, apparitions dégagées</span></li>
+        <li>Types Luau vérifiés <span>avant chaque test</span></li>
+      </ul>
+    </div>
+    <div class="reveal d1"><div data-mock="screen:studio"></div></div>
+  </section>
+
+  <!-- Mon jeu -->
+  <section class="feature flip" id="monjeu">
+    <div class="copy reveal">
+      <span class="eyebrow">Mon jeu &amp; Tous mes jeux</span>
+      <h2>Tes chiffres, <span class="grad">et leur explication.</span></h2>
+      <p>Un module ajouté à ton jeu en un clic mesure ce qui compte : joueurs en direct, CCU, première session, retour J1/J7/J30, argent gagné, appareils, pays, avis. Tous mes jeux réunit tout et signale ce qui ne marche pas.</p>
+      <ul class="checks">
+        <li>« Pourquoi ? » sur chaque chiffre <span>: le chef fouille les données et le code</span></li>
+        <li>Objectifs partagés <span>avec ton équipe, notifiés quand ils sont atteints</span></li>
+        <li>Bilan de la semaine <span>écrit par le chef chaque lundi</span></li>
+        <li>Concurrents suivis <span>et meilleures heures pour publier</span></li>
+      </ul>
+    </div>
+    <div class="reveal d1"><div data-mock="screen:game" class="drawable"></div></div>
+  </section>
+
+  <!-- Discord -->
+  <section class="feature" id="discord">
+    <div class="copy reveal">
+      <span class="eyebrow">Discord</span>
+      <h2>Ta communauté prévenue, <span class="grad">ton équipe aux commandes.</span></h2>
+      <p>Nouvelle version publiée, record de joueurs, objectif atteint : l’agent Discord de ton projet rédige l’annonce dans la langue de tes joueurs, avec tes images. Ton équipe l’accepte, la programme, demande une modification ou la refuse. Rien ne part sans validation.</p>
+      <ul class="checks">
+        <li>Ton propre bot <span>, sur tous tes serveurs, pour tous tes jeux</span></li>
+        <li>Images placées dans le texte <span>et liens vers tes salons</span></li>
+        <li>Aucune mention par défaut <span>: @everyone seulement si tu le choisis</span></li>
+      </ul>
+    </div>
+    <div class="reveal d1">
+      <div class="card" style="padding:16px">
+        <div class="dframe">
+          <div class="who"><img src="assets/icone.png" alt=""><b>VibeBlox</b><span class="botb">BOT</span><span style="color:#949ba4;font-size:12px">Aujourd’hui à 18:00</span></div>
+          <div class="box">
+            <span class="ment">@Joueurs</span>
+            <h4>🥚 Mise à jour 14 : la boutique d’œufs !</h4>
+            <div>Trois raretés à collectionner, dont un œuf <b>légendaire</b> qui ne sort qu’une fois sur vingt.</div>
+            <div class="gal"><i></i><i></i></div>
+            <div>Rendez-vous dans <span class="ment">#mises-à-jour</span> pour la liste complète.</div>
+            <div style="color:#949ba4;font-size:12px;margin-top:10px">Throw to Dig</div>
+          </div>
+        </div>
+        <div class="review"><span class="y">✓ Accepter et envoyer</span><span>🕒 Programmer</span><span>✏️ Demander une modification</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Téléphone -->
+  <section class="feature flip" id="telephone">
+    <div class="copy reveal">
+      <span class="eyebrow">Appli téléphone</span>
+      <h2>Le QG <span class="grad">dans ta poche.</span></h2>
+      <p>Une application à ajouter à l’écran d’accueil, reliée à ton PC par ton propre compte GitHub : tu reçois la synthèse du chef avec ses images, tu réponds à ses questions à choix, tu envoies une nouvelle tâche ou une photo, et tu suis tes jeux en direct.</p>
+      <ul class="checks">
+        <li>Notifications <span>de fin, de question, d’alerte de jeu</span></li>
+        <li>Statistiques en direct <span>: joueurs en jeu, CCU, objectifs, avis</span></li>
+        <li>Aucun serveur à héberger <span>: tout passe par ton dépôt privé</span></li>
+      </ul>
+    </div>
+    <div class="reveal d1">
+      <div class="phone"><div class="scr">
+        <div class="top"><img src="assets/icone.png" alt=""><b>VibeBlox</b><span style="margin-left:auto;color:var(--green);font-size:11px">● 214 en jeu</span></div>
+        <div style="padding-top:10px"><div class="push"><b>✅ Margaux : ce qui a été fait</b><div class="muted" style="font-size:11.5px">Throw to Dig · Boutique en place, test Play OK</div></div></div>
+        <div class="list">
+          <div class="conv"><span class="ic" style="background:linear-gradient(135deg,#c8541a,#f5cd30)">📊</span><div><b>Statistiques</b><small>2 jeux · 214 joueurs en jeu</small></div></div>
+          <div class="conv"><span class="ic" style="background:linear-gradient(135deg,#c8541a,#f5cd30)">T</span><div><b>Throw to Dig</b><small>Margaux : Synthèse prête</small></div><span class="n">2</span></div>
+          <div class="conv"><span class="ic" style="background:linear-gradient(135deg,#18a9a7,#8fc6ee)">C</span><div><b>Gem Rush Tycoon</b><small>❓ Prix du pass VIP ?</small></div><span class="n">1</span></div>
+          <div class="conv"><span class="ic" style="background:#3a3530">📱</span><div><b>Général</b><small>Toi : ajoute un mode nuit</small></div></div>
+        </div>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- Dictée -->
+  <section class="feature" id="dictee">
+    <div class="copy reveal">
+      <span class="eyebrow">Dictée vocale</span>
+      <h2>Maintiens Ctrl + Espace. <span class="grad">Parle.</span></h2>
+      <p>La dictée tourne sur ton PC et comprend le français mélangé aux mots anglais de Roblox. Elle écrit au fil de tes pauses, met la ponctuation et les majuscules au bon endroit, dans n’importe quelle zone de texte de VibeBlox.</p>
+      <ul class="checks">
+        <li>Rien n’est envoyé en ligne <span>: le modèle tourne sur ta carte graphique</span></li>
+        <li>Tes corrections retenues <span>pour les noms de ton jeu</span></li>
+      </ul>
+    </div>
+    <div class="reveal d1" style="text-align:center">
+      <div class="card" style="padding:30px">
+        <span class="pill"><span class="dotc"></span><span class="bars"><i style="--h:30;--d:1"></i><i style="--h:60;--d:2"></i><i style="--h:90;--d:3"></i><i style="--h:50;--d:4"></i><i style="--h:100;--d:5"></i><i style="--h:70;--d:6"></i><i style="--h:40;--d:7"></i><i style="--h:85;--d:8"></i><i style="--h:55;--d:9"></i><i style="--h:35;--d:10"></i><i style="--h:65;--d:11"></i></span><span class="dotc"></span></span>
+        <div class="typed" style="text-align:left" data-typed="Ajoute un RemoteEvent pour acheter des pelles dans la boutique, puis vérifie le DataStore. Quand le joueur ouvre le coffre, joue un son de victoire."></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Équipe -->
+  <section class="feature flip" id="equipe">
+    <div class="copy reveal">
+      <span class="eyebrow">Travailler à plusieurs</span>
+      <h2>Toute l’équipe, <span class="grad">toujours synchronisée.</span></h2>
+      <p>Relie ton projet à un dépôt GitHub : toutes les 10 secondes, VibeBlox enregistre ton travail, récupère celui de tes coéquipiers et envoie le tien. Le journal en direct de la page Projet montre tout, et Team Create est pris en charge.</p>
+      <ul class="checks">
+        <li>Conflits signalés <span>, jamais écrasés en silence</span></li>
+        <li>Objectifs, bilans et annonces <span>partagés avec l’équipe</span></li>
+        <li>Une file par lecteur <span>pour que chacun voie les statistiques en direct</span></li>
+      </ul>
+    </div>
+    <div class="reveal d1">
+      <div class="journal drawable">
+        <div style="transition-delay:.1s"><span class="tm">21:04:12</span><span class="lab s">START</span>rojo serve · port 34872</div>
+        <div style="transition-delay:.4s"><span class="tm">21:04:15</span><span class="lab s">STUDIO</span>Throw to Dig connecté</div>
+        <div style="transition-delay:.7s"><span class="tm">21:09:40</span><span class="lab c">COMMIT</span>Gabin · EggService.luau</div>
+        <div style="transition-delay:1s"><span class="tm">21:09:41</span><span class="lab u">ENVOI ↑</span>3 fichiers · à jour</div>
+        <div style="transition-delay:1.3s"><span class="tm">21:12:03</span><span class="lab d">REÇU ↓</span>Paul · shop.ui.json, egg.blend</div>
+        <div style="transition-delay:1.6s"><span class="tm">21:12:03</span><span class="lab d">À JOUR</span>main · a41f9c2</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Et aussi -->
+<section class="block tight" id="confort" style="scroll-margin-top:150px">
+  <div class="wrap">
+    <div class="head center reveal">
+      <span class="eyebrow">Et aussi</span>
+      <h2>Les petits détails <span class="grad">qui changent tout.</span></h2>
+    </div>
+    <div class="comfort">
+      <div class="card spot reveal"><div class="e">🔔</div><h3>Notifications utiles</h3><p>Seul le chef te prévient, avec ta demande d’origine et ce qui a été fait. Réponds depuis la carte.</p></div>
+      <div class="card spot reveal d1"><div class="e">⭕</div><h3>Jauges d’abonnement</h3><p>Deux anneaux en haut de la fenêtre : ce qu’il te reste chez Claude et chez ChatGPT.</p></div>
+      <div class="card spot reveal d2"><div class="e">🗺️</div><h3>Graphify</h3><p>Une carte du code du projet, pour que les agents s’y retrouvent sans tout relire.</p></div>
+      <div class="card spot reveal"><div class="e">📝</div><h3>Notes en dossiers</h3><p>La mémoire du jeu, lue et écrite par toi et par les agents.</p></div>
+      <div class="card spot reveal d1"><div class="e">🛟</div><h3>Reprise après plantage</h3><p>VibeBlox se relance tout seul, rouvre tes projets et relance les agents sur leur tâche.</p></div>
+      <div class="card spot reveal d2"><div class="e">⬆️</div><h3>Mises à jour en un clic</h3><p>Téléchargées, vérifiées, installées, puis tout se rouvre comme avant.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block tight">
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <h2>Prêt à monter ton équipe ?</h2>
+      <p>14 jours d’essai, toutes les fonctions, sans carte bancaire.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn primary big" href="telecharger.html">Télécharger</a><a class="btn big" href="tarifs.html">Voir les tarifs</a></div>
+    </div>
+  </div>
+</section>
+
+</main>
+<script src="js/data.js"></script>
+<script src="js/mock.js"></script>
+<script src="js/site.js"></script>
+<script>
+// Sub-navigation follows the section being read.
+(function () {
+  const links = [...document.querySelectorAll('.subnav a')];
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    links.forEach(a => {
+      const on = a.getAttribute('href') === '#' + e.target.id;
+      a.classList.toggle('on', on);
+      if (on) a.scrollIntoView({block: 'nearest', inline: 'center'});
+    });
+  }), {rootMargin: '-40% 0px -55% 0px'});
+  document.querySelectorAll('.feature[id],#confort').forEach(s => io.observe(s));
+
+  // Agent sheet: swatches and the random button.
+  const sheet = document.querySelector('[data-sheet]'), av = sheet.querySelector('.mini-av');
+  const NAMES = [['Gabin', 'Scripteur gameplay'], ['Léa', 'Modeleuse 3D'], ['Hugo', 'Graphiste UI'], ['Iris', 'Animations'], ['Oscar', 'Testeur'], ['Nina', 'Sons et musique']];
+  const pick = (k, el) => { el.parentElement.querySelectorAll('i').forEach(i => i.classList.toggle('on', i === el)); av.style.setProperty('--' + k, el.style.background); };
+  sheet.querySelectorAll('.swatches i').forEach(i => i.addEventListener('click', () => pick(i.parentElement.dataset.k, i)));
+  sheet.querySelector('[data-shuffle]').addEventListener('click', () => {
+    sheet.querySelectorAll('.swatches').forEach(s => { const all = s.querySelectorAll('i'); pick(s.dataset.k, all[Math.floor(Math.random() * all.length)]); });
+    const [n, r] = NAMES[Math.floor(Math.random() * NAMES.length)];
+    sheet.querySelector('[data-f=name]').textContent = n; sheet.querySelector('[data-f=role]').textContent = r;
+  });
+
+  // Interface lab: device switch.
+  const prev = document.querySelector('.uiprev');
+  document.querySelectorAll('[data-devices] span').forEach(s => s.addEventListener('click', () => {
+    s.parentElement.querySelectorAll('span').forEach(x => x.classList.toggle('on', x === s));
+    prev.style.width = s.dataset.w; prev.style.height = s.dataset.h;
+  }));
+
+  // Dictation: the sentence writes itself, phrase by phrase, when visible.
+  const box = document.querySelector('[data-typed]'), text = box.dataset.typed;
+  let started = false;
+  const run = async () => {
+    for (;;) {
+      box.innerHTML = '<span class="caret"></span>';
+      let out = '';
+      for (const part of text.split(/(?<=[,.]) /)) {
+        for (const w of part.split(' ')) { out += (out ? ' ' : '') + w; box.innerHTML = out + '<span class="caret"></span>'; await new Promise(r => setTimeout(r, 90 + Math.random() * 120)); }
+        await new Promise(r => setTimeout(r, 700));
+      }
+      await new Promise(r => setTimeout(r, 3500));
+    }
+  };
+  new IntersectionObserver(es => { if (es[0].isIntersecting && !started) { started = true; run(); } }).observe(box);
+})();
+</script>
+</body>
+</html>
