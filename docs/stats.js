@@ -189,7 +189,8 @@ function chart(id, series, releases, unit) {
   box.addEventListener('touchmove', (ev) => { pick(ev); }, {passive: true});
   const tapped = statsTap && statsTap.chart === id ? statsTap.index : -1;
   // Minutes since arriving (the first session) or times of day.
-  const at = (i) => series.minutes ? (i >= n - 1 ? i + '+ min' : i + ' min') : dayLabel(series.start + i * series.bucket, series.bucket);
+  const at = (i) => series.minutes ? (i >= n - 1 ? i + '+ min' : i + ' min') : series.hours ? i + ' h'
+    : dayLabel(series.start + i * series.bucket, series.bucket);
   const said = tapped >= 0 ? `${at(tapped)} : ${num(values[tapped])} ${unit}` : `max ${num(max)} ${unit} · touche une barre`;
   return h('div', {class: 'chart'}, h('div', {class: 'plot'}, box, ...labels),
     h('div', {class: 'axis'}, h('span', {}, at(0)), h('span', {class: 'said'}, said), h('span', {}, at(n - 1))));
@@ -234,6 +235,82 @@ function stars(list) {
 }
 
 function decimal(v) { return v == null ? '—' : String(v).replace('.', ','); }
+
+/* ---------- Who plays (devices, countries, languages, hours) and the goals of Mon jeu ---------- */
+const DEVICES = {telephone: '📱 Téléphone', tablette: '📱 Tablette', pc: '💻 PC', console: '🎮 Console', vr: '🥽 Casque VR', '?': 'Inconnu'};
+let regionNames = null, languageNames = null;
+try { regionNames = new Intl.DisplayNames(['fr'], {type: 'region'}); languageNames = new Intl.DisplayNames(['fr'], {type: 'language'}); }
+catch (e) { /* old browser: codes as they are */ }
+function country(code) {
+  if (!code || code === '?') return 'Inconnu';
+  if (code === 'Autres') return 'Autres';
+  const flag = /^[A-Z]{2}$/.test(code) ? String.fromCodePoint(...[...code].map((c) => 0x1F1E6 + c.charCodeAt(0) - 65)) + ' ' : '';
+  let name = code;
+  try { name = regionNames ? regionNames.of(code) : code; } catch (e) { /* unknown code */ }
+  return flag + name;
+}
+function language(code) {
+  if (!code || code === '?') return 'Inconnue';
+  if (code === 'Autres') return 'Autres';
+  try { return languageNames ? languageNames.of(code.replace('_', '-')) : code; } catch (e) { return code; }
+}
+function hourText(hour) { return hour == null ? '—' : hour + ' h'; }
+
+function whoPlays(g, a) {
+  if (!a || !((a.devices || []).length || (a.countries || []).length || (a.profile || []).some((v) => v))) return null;
+  const row = (label) => (r) => ({label: label(r.key), value: r.players,
+    text: `${num(r.players)} · ${pct(r.share)}`, note: `partis < 1 min : ${pct(r.bounce)}${r.d1 != null ? ' · J1 ' + pct(r.d1) : ''}`});
+  const parts = [];
+  if (a.peak) {
+    parts.push(h('div', {class: 'tiles'}, tile('Heure de pointe', hourText(a.peak.hour), `${decimal(a.peak.players)} joueurs en moyenne`),
+      tile('Heure creuse', a.low ? hourText(a.low.hour) : '—', 'heure du PC')));
+  }
+  if ((a.devices || []).length) parts.push(h('div', {}, h('h3', {}, 'Appareils'), barList(a.devices.map(row((k) => DEVICES[k] || k)))));
+  if ((a.countries || []).length) parts.push(h('div', {}, h('h3', {}, 'Pays'), barList(a.countries.map(row(country)))));
+  if ((a.languages || []).length) {
+    parts.push(h('div', {}, h('h3', {}, 'Langues'), barList(a.languages.map((r) => ({label: language(r.key), value: r.players,
+      text: `${num(r.players)} · ${pct(r.share)}`})))));
+  }
+  const profile = (a.profile || []).map((v) => v || 0);
+  if (profile.some((v) => v)) {
+    parts.push(h('div', {class: 'sub-chart'}, h('h3', {}, 'Joueurs présents selon l’heure (heure du PC)'),
+      chart('hours-' + g.id, {start: 0, bucket: 3600, players: profile, hours: true}, null, 'joueurs en moyenne')));
+  }
+  if (a.covered != null && a.covered < 100) {
+    parts.push(h('p', {class: 'hint'}, `Appareil connu pour ${pct(a.covered)} des visites : réinstalle le module dans Mon jeu sur le PC puis republie le jeu pour les autres.`));
+  }
+  return card('Les joueurs', ...parts);
+}
+
+function goalsCard(g) {
+  const list = g.goals || [];
+  if (!list.length) return null;
+  return card('Objectifs', h('ul', {class: 'goals'}, ...list.map((o) => {
+    const fill = h('span', {class: 'fill'});
+    fill.style.width = Math.max(2, Math.min(100, o.progress || 0)) + '%';
+    return h('li', {class: o.met ? 'met' : ''},
+      h('div', {class: 'row'}, h('span', {class: 'name'}, (o.met ? '✅ ' : '🎯 ') + o.text),
+        h('span', {class: 'n'}, o.progress == null ? '—' : Math.round(o.progress) + ' %')),
+      h('div', {class: 'track'}, fill),
+      h('span', {class: 'sub'}, o.detail ? o.detail[0].toUpperCase() + o.detail.slice(1) : `Maintenant : ${o.shown} · objectif : ${o.target}${o.period ? ' · ' + o.period : ''}`));
+  })));
+}
+
+function ccuCard(g, s) {
+  const c = s.ccu;
+  if (!c || !(c.peak || []).some((v) => v)) return null;
+  return card('Joueurs en même temps (CCU)', chart('ccu-' + g.id, {start: c.start, bucket: c.bucket, players: c.peak}, s.releases, 'au plus'),
+    h('p', {class: 'hint'}, `Pic : ${num(s.ccu_peak)}${s.ccu_peak_at ? ' (' + dayLabel(s.ccu_peak_at, 86400) + ' à ' + clock(s.ccu_peak_at) + ')' : ''} · moyenne : ${decimal(s.ccu_avg)}. Compté d’après les sessions du jeu.`));
+}
+
+function bestHours(best) {
+  if (!best) return null;
+  const lines = [`Pointe vers ${hourText(best.peak_hour)} (${decimal(best.peak_players)} joueurs en moyenne, tous les jeux).`,
+    `Publie une mise à jour vers ${hourText(best.publish_hour)}, juste avant.`,
+    best.day_name ? `Jour le plus chargé : ${best.day_name}.` : null,
+    best.quiet_day_name ? `Le plus calme pour redémarrer les serveurs : ${best.quiet_day_name} vers ${hourText(best.low_hour)}.` : null];
+  return card('Meilleures heures pour publier', ...lines.filter(Boolean).map((l) => h('p', {}, l)));
+}
 
 /* Players minute by minute over the last hour (from the servers' heartbeats). */
 function minuteChart(id, now) {
@@ -315,6 +392,8 @@ function overviewAll() {
     tile('Note', t.rating != null ? decimal(t.rating) + ' ★' : '—', `${num(t.reviews)} avis`),
     tile('Erreurs', num(t.errors), 'sur les serveurs en ligne')));
   out.push(card('Joueurs · tous les jeux', chart('all', t.series, null, 'joueurs')));
+  const best = bestHours(t.best);
+  if (best) out.push(best);
   const alerts = alertsFor(span);
   if (alerts.length) out.push(card('Ce qui ne marche pas', ...alertRows(alerts.slice(0, 8), true)));
   const games = [...(d.games || [])].sort((a, b) => (((b.spans[span] || {}).players || 0) - ((a.spans[span] || {}).players || 0)));
@@ -385,13 +464,18 @@ function gameAll(g) {
     tile('Visites', num(s.visits), null, delta(dl.visits)),
     tile('Nouveaux', num(s.new), `${num(s.returning)} revenus`),
     tile('Session moyenne', lasting(s.avg), `${decimal(s.hours)} h en tout`, delta(dl.avg)),
+    tile('En même temps', num(s.ccu_peak), `pic · moyenne ${decimal(s.ccu_avg)}`, delta(dl.ccu_peak)),
     tile('Partis en < 1 min', pct(s.bounce), 'nouveaux joueurs'),
     tile('Revenus J1 · J7', `${pct(s.d1)} · ${pct(s.d7)}`, 'le lendemain, la semaine'),
     tile('Robux', num(s.robux), `≈ ${num(s.net)} pour toi · ${num(s.payers)} payeur(s)`, delta(dl.robux)),
     tile('Note', s.rating != null ? decimal(s.rating) + ' ★' : '—', `${num(s.reviews)} avis`),
     tile('FPS serveurs', s.fps != null ? decimal(s.fps) : '—', s.live ? `${s.live} en ligne` : null),
     tile('Erreurs', num(s.errors || (s.top_errors || []).reduce((sum, e) => sum + (e.count || 0), 0)), 'scripts des serveurs')));
+  const goals = goalsCard(g);
+  if (goals) out.push(goals);
   out.push(card('Joueurs', chart('players-' + g.id, s.series, s.releases, 'joueurs')));
+  const ccu = ccuCard(g, s);
+  if (ccu) out.push(ccu);
   if ((s.series.robux || []).some((v) => v)) {
     out.push(card('Robux', chart('robux-' + g.id, {start: s.series.start, bucket: s.series.bucket, players: s.series.robux}, null, 'Robux')));
   }
@@ -418,6 +502,8 @@ function gameAll(g) {
       ...(first.funnels || []).map((f) => h('div', {}, h('h3', {}, 'Étapes · ' + f.name),
         barList(f.steps.map((st) => ({label: st.label, value: st.users, text: `${num(st.users)} · ${pct(st.rate)}`})))))));
   }
+  const who = whoPlays(g, more.audience);
+  if (who) out.push(who);
   const ret = more.retention;
   if (ret) {
     out.push(card('Le retour',
