@@ -3,7 +3,7 @@
 (function (g) {
   'use strict';
   const ICONS = {done: '✅', question: '❓', form: '❓', waiting: '⏳', stuck: '⚠️', failed: '❌', review: '⭐',
-    game_error: '🐞', game_drop: '📉', test: '🔔'};
+    game_error: '🐞', game_drop: '📉', goal: '🎯', test: '🔔'};
   const META = '<!-- vb ';
   const PUSH_ON = '<!-- vibeblox-push ';
   const PUSH_OFF = '<!-- vibeblox-push-off ';
@@ -92,7 +92,7 @@
     if (!m || !m.kind) return null;
     const icon = ICONS[m.kind] || '🔔';
     if (m.kind === 'test') return {icon, who: '', what: m.title || 'Test de VibeBlox'};
-    if (m.summary) return {icon, who: m.agent || '', chef: !!m.chef, what: 'Synthèse : ce qui a été fait'};
+    if (m.summary) return {icon, who: m.agent || '', chef: !!m.chef, what: m.title || 'Synthèse : ce qui a été fait'};
     return {icon, who: m.agent || '', chef: !!m.chef, what: m.title || ''};
   }
 
@@ -157,7 +157,7 @@
     const m = meta(c.body) || {};
     const h = head(m);
     let title = !h ? '💬 VibeBlox'
-      : m.summary ? `${h.icon} ${h.who || 'Le chef'} : ce qui a été fait`
+      : m.summary ? `${h.icon} ${h.who || 'Le chef'} : ${m.title === 'Bilan de la semaine' ? 'bilan de la semaine' : 'ce qui a été fait'}`
         : [h.icon, h.who, h.what].filter(Boolean).join(' ');
     if (m.kind === 'form' && m.question) title = `❓ ${m.agent || 'L’agent'} te pose une question`;
     const where = m.project || project;
