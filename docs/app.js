@@ -351,7 +351,7 @@ function pendingAsk(t) {
     const c = list[i];
     if (!VB.isBot(c)) return null;
     const m = VB.meta(c.body);
-    if (m && ['question', 'form', 'stuck', 'failed', 'review', 'game_error', 'game_drop', 'goal'].includes(m.kind)) return {c, m};
+    if (m && ['question', 'form', 'stuck', 'failed', 'review', 'game_error', 'game_drop', 'goal', 'weekly'].includes(m.kind)) return {c, m};
     if (m && m.kind) return null;
   }
   return null;
