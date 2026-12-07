@@ -44,7 +44,7 @@
 
     chef: {tab: 'Conversation', html: `
       <div class="panel" style="height:100%">
-        <div class="panel-h">${av('#d97757')}${ph('idle')}<b>Margaux</b><span class="role">Chef · Throw to Dig</span><span class="eng">🔢 184 k jetons</span></div>
+        <div class="panel-h">${av('#d97757')}${ph('idle')}<b>Margaux</b><span class="role">Chef · Pelle Mania</span><span class="eng">🔢 184 k jetons</span></div>
         <div class="chat" style="gap:10px">
           <div class="msg me">Ajoute une boutique d’œufs avec 3 raretés, et une animation d’ouverture 🥚<span class="t">21:04</span></div>
           <details class="reports" open><summary>📋 <b>3 comptes rendus de l’équipe</b> <span class="muted">· Gabin, Hugo, Léa</span><span class="ok">✓ tous reçus</span></summary>
@@ -141,11 +141,11 @@
     const tabs = keys.map(k => `<span data-s="${k}" class="${k === active ? 'on' : ''}">${SCREENS[k].tab}${SCREENS[k].plus ? `<span class="plus">+${SCREENS[k].plus}</span>` : ''}</span>`).join('');
     const screens = keys.map(k => `<div class="screen ${k === active ? 'on' : ''}" data-s="${k}">${SCREENS[k].html}</div>`).join('');
     return `<div class="window">
-      <div class="win-title"><img src="assets/favicon.png" alt=""> Throw to Dig · VibeBlox<span class="ctl"><i>—</i><i>▢</i><i>✕</i></span></div>
+      <div class="win-title"><img src="assets/favicon.png" alt=""> Pelle Mania · VibeBlox<span class="ctl"><i>—</i><i>▢</i><i>✕</i></span></div>
       <div class="win-bar">
         <div class="capsule">
           <span class="ptab"><span class="ic" style="background:#7a6af0">⌂</span>Accueil</span>
-          <span class="ptab on"><span class="ic" style="background:linear-gradient(135deg,#c8541a,#f5cd30)">T</span>Throw to Dig<span class="cnt"><span class="ph working" style="width:7px;height:7px"></span>2/4</span><span class="x">✕</span></span>
+          <span class="ptab on"><span class="ic" style="background:linear-gradient(135deg,#c8541a,#f5cd30)">P</span>Pelle Mania<span class="cnt"><span class="ph working" style="width:7px;height:7px"></span>2/4</span><span class="x">✕</span></span>
           <span class="ptab"><span class="ic" style="background:linear-gradient(135deg,#18a9a7,#8fc6ee)">C</span>Gem Rush Tycoon<span class="cnt">0/3</span></span>
         </div>
         <div class="right"><span class="ring" style="--p:42%" title="Claude"></span><span class="ring" style="--p:18%" title="ChatGPT"></span><span class="bell">🔔<b>2</b></span></div>
