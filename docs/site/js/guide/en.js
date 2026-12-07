@@ -66,11 +66,13 @@ window.GUIDE = [
    {
     "title": "Link Roblox Studio",
     "blocks": [
-     "Project page › Rojo: click Start. Rojo sends the project files to the Studio on this PC.",
+     "Projet page › Rojo: click Start. Rojo serves the project's files to the Studio on this PC.",
      [
       "Who connects Rojo to the game? “Me” if you work alone or if you are the one who syncs. “A teammate” in Team Create when someone else already does it.",
       "The VibeBlox plugin installs itself when VibeBlox starts. After an update, restart Studio.",
-      "In Studio, Plugins tab › VibeBlox: the panel tells you whether the agents can see this Studio. With several projects open, click the right project: the choice is remembered for this place."
+      "Open the game's place in Studio: the VibeBlox plugin links to it and syncs the files by itself. No more Rojo plugin or Connect button.",
+      "The first sync of a place only asks for your approval if it would change or remove something in Studio, and it backs that up first.",
+      "In Studio, Plugins tab › VibeBlox: the panel says whether the agents can see this Studio and how the sync is going. With several projects open, click the right project: the choice is remembered for this place."
      ],
      {
       "tip": "The green “Studio connected” dot on the Project page means the agents can read, edit and test the place."

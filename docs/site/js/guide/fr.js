@@ -66,11 +66,13 @@ window.GUIDE = [
    {
     "title": "Relier Roblox Studio",
     "blocks": [
-     "Page Projet › Rojo : clique sur Démarrer. Rojo envoie les fichiers du projet au Studio de ce PC.",
+     "Page Projet › Rojo : clique sur Démarrer. Rojo sert les fichiers du projet au Studio de ce PC.",
      [
       "Qui connecte Rojo au jeu ? « Moi » si tu travailles seul ou si c’est toi qui synchronises. « Un coéquipier » en Team Create quand quelqu’un d’autre le fait déjà.",
       "Le plugin VibeBlox est installé tout seul au démarrage de VibeBlox. Après une mise à jour, redémarre Studio.",
-      "Dans Studio, onglet Plugins › VibeBlox : le panneau dit si les agents voient ce Studio. Avec plusieurs projets ouverts, clique sur le bon projet : le choix est retenu pour cette place."
+      "Ouvre la place du jeu dans Studio : le plugin VibeBlox s’y relie et synchronise les fichiers tout seul. Plus besoin du plugin Rojo ni du bouton Connect.",
+      "La première synchro d’une place ne demande ton accord que si elle change ou supprime quelque chose dans Studio, et elle le sauvegarde d’abord.",
+      "Dans Studio, onglet Plugins › VibeBlox : le panneau dit si les agents voient ce Studio et où en est la synchro. Avec plusieurs projets ouverts, clique sur le bon projet : le choix est retenu pour cette place."
      ],
      {
       "tip": "Le point vert « Studio connecté » de la page Projet veut dire que les agents peuvent lire, modifier et tester la place."

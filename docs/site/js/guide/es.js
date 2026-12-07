@@ -66,11 +66,13 @@ window.GUIDE = [
    {
     "title": "Conectar Roblox Studio",
     "blocks": [
-     "Página Proyecto › Rojo: haz clic en Iniciar. Rojo envía los archivos del proyecto al Studio de este PC.",
+     "Página Proyecto › Rojo: haz clic en Iniciar. Rojo sirve los archivos del proyecto al Studio de este PC.",
      [
       "¿Quién conecta Rojo al juego? «Yo» si trabajas solo o si eres tú quien sincroniza. «Un compañero» en Team Create cuando otra persona ya lo hace.",
       "El plugin de VibeBlox se instala solo al iniciar VibeBlox. Después de una actualización, reinicia Studio.",
-      "En Studio, pestaña Plugins › VibeBlox: el panel indica si los agentes ven este Studio. Con varios proyectos abiertos, haz clic en el proyecto correcto: la elección se guarda para este lugar."
+      "Abre el lugar del juego en Studio: el plugin VibeBlox se conecta a él y sincroniza los archivos solo. Ya no hace falta el plugin Rojo ni el botón Connect.",
+      "La primera sincronización de un lugar solo te pide permiso si va a cambiar o quitar algo en Studio, y antes lo guarda en una copia de seguridad.",
+      "En Studio, pestaña Plugins › VibeBlox: el panel indica si los agentes ven este Studio y cómo va la sincronización. Con varios proyectos abiertos, haz clic en el correcto: la elección se recuerda para este lugar."
      ],
      {
       "tip": "El punto verde «Studio conectado» de la página Proyecto significa que los agentes pueden leer, modificar y probar el lugar."

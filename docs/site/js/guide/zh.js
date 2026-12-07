@@ -66,11 +66,13 @@ window.GUIDE = [
    {
     "title": "连接 Roblox Studio",
     "blocks": [
-     "项目页 › Rojo：点击“启动”。Rojo 会把项目文件发送到这台电脑上的 Studio。",
+     "项目页 › Rojo：点击“启动”。Rojo 会把项目文件提供给这台电脑上的 Studio。",
      [
       "谁把 Rojo 连接到游戏？如果你独自工作或由你负责同步，选“我”。在 Team Create 中已经有别人负责时，选“队友”。",
       "VibeBlox 启动时会自动安装 VibeBlox 插件。更新后请重启 Studio。",
-      "在 Studio 的“插件”标签 › VibeBlox：面板会显示代理能否看到这个 Studio。打开多个项目时，点击正确的项目：该选择会为这个体验记住。"
+      "在 Studio 中打开游戏的场景：VibeBlox 插件会自动连接并同步文件。不再需要 Rojo 插件，也不用点 Connect。",
+      "某个场景的首次同步只有在会修改或删除 Studio 中的内容时才会征求你的同意，并会先做备份。",
+      "在 Studio 的 Plugins 标签 › VibeBlox：面板会显示代理是否能看到这个 Studio，以及同步进度。打开多个项目时，点击正确的项目：该选择会为这个场景记住。"
      ],
      {
       "tip": "项目页上的绿色“Studio 已连接”圆点表示代理可以读取、修改和测试这个体验。"
