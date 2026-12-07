@@ -1,17 +1,25 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <script>document.documentElement.classList.add('js')</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Guide · VibeBlox</title>
-<meta name="description" content="Le guide complet de VibeBlox : mettre en place un projet Roblox, relier Studio, ajouter des agents, travailler avec le chef, la Bibliothèque, l’Atelier, Mon jeu, le téléphone et Discord.">
+<meta name="description" content="The complete VibeBlox guide: set up a Roblox project, link Studio, add agents, work with the lead, the Library, the Workshop, My game, the phone and Discord.">
 <meta name="theme-color" content="#131210">
 <link rel="icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
+<link rel="alternate" hreflang="en" href="https://lefaxlay07.github.io/VibeBlox/site/guide.html">
+<link rel="alternate" hreflang="fr" href="https://lefaxlay07.github.io/VibeBlox/site/fr/guide.html">
+<link rel="alternate" hreflang="es" href="https://lefaxlay07.github.io/VibeBlox/site/es/guide.html">
+<link rel="alternate" hreflang="ru" href="https://lefaxlay07.github.io/VibeBlox/site/ru/guide.html">
+<link rel="alternate" hreflang="zh-CN" href="https://lefaxlay07.github.io/VibeBlox/site/zh/guide.html">
+<link rel="alternate" hreflang="ja" href="https://lefaxlay07.github.io/VibeBlox/site/ja/guide.html">
+<link rel="alternate" hreflang="x-default" href="https://lefaxlay07.github.io/VibeBlox/site/guide.html">
+<script>(function(){try{var s=localStorage.getItem('vb-lang'),c='en';if(s&&s!==c&&/^(en|fr|es|ru|zh|ja)$/.test(s)){var f=location.pathname.split('/').pop()||'index.html';location.replace(''+(s==='en'?'':s+'/')+f+location.search+location.hash)}}catch(e){}})()</script>
 </head>
 <body data-page="guide">
 <main id="main">
@@ -19,22 +27,22 @@
 <header class="page-head" style="padding-bottom:40px">
   <div class="wrap">
     <span class="eyebrow reveal">Guide</span>
-    <h1 class="reveal d1">Comment utiliser <span class="grad">VibeBlox</span></h1>
-    <p class="lead reveal d2">Le même guide que dans l’application (bouton ⓘ de l’Accueil et de la page Projet), avec une recherche.</p>
+    <h1 class="reveal d1">How to use <span class="grad">VibeBlox</span></h1>
+    <p class="lead reveal d2">The same guide as in the app (ⓘ button on the Home and Project pages), with a search.</p>
   </div>
 </header>
 
 <section>
   <div class="wrap">
     <div class="quick">
-      <a class="card spot reveal" href="#setup" style="color:inherit"><b>1</b><h3 style="margin:10px 0 6px">Ouvre ton projet</h3><p class="muted" style="margin:0;font-size:15px">Accueil › Ouvrir un projet : le dossier qui contient <code class="k">default.project.json</code>.</p></a>
-      <a class="card spot reveal d1" href="#setup" style="color:inherit"><b>2</b><h3 style="margin:10px 0 6px">Relie Roblox Studio</h3><p class="muted" style="margin:0;font-size:15px">Page Projet › Rojo › Démarrer. Le plugin VibeBlox s’installe tout seul.</p></a>
-      <a class="card spot reveal d2" href="#chef" style="color:inherit"><b>3</b><h3 style="margin:10px 0 6px">Donne une mission</h3><p class="muted" style="margin:0;font-size:15px">Dans le QG, barre Mission en bas : le chef s’occupe du reste.</p></a>
+      <a class="card spot reveal" href="#setup" style="color:inherit"><b>1</b><h3 style="margin:10px 0 6px">Open your project</h3><p class="muted" style="margin:0;font-size:15px">Home › Open a project: the folder that contains <code class="k">default.project.json</code>.</p></a>
+      <a class="card spot reveal d1" href="#setup" style="color:inherit"><b>2</b><h3 style="margin:10px 0 6px">Link Roblox Studio</h3><p class="muted" style="margin:0;font-size:15px">Project page › Rojo › Start. The VibeBlox plugin installs itself.</p></a>
+      <a class="card spot reveal d2" href="#chef" style="color:inherit"><b>3</b><h3 style="margin:10px 0 6px">Give a mission</h3><p class="muted" style="margin:0;font-size:15px">In the HQ, Mission bar at the bottom: the lead takes care of the rest.</p></a>
     </div>
     <div class="guide">
-      <aside class="card gside" aria-label="Chapitres du guide">
-        <label class="skip" for="gsearch">Chercher dans le guide</label>
-        <input id="gsearch" type="search" placeholder="Chercher (Rojo, dictée, Discord…)" autocomplete="off">
+      <aside class="card gside" aria-label="Guide chapters">
+        <label class="skip" for="gsearch">Search the guide</label>
+        <input id="gsearch" type="search" placeholder="Search (Rojo, dictation, Discord…)" autocomplete="off">
         <nav id="gtoc"></nav>
       </aside>
       <article class="card gpage" id="gpage" aria-live="polite"></article>
@@ -43,7 +51,9 @@
 </section>
 
 </main>
+<script src="js/lang.js"></script>
 <script src="js/data.js"></script>
+<script src="js/guide/en.js"></script>
 <script src="js/site.js"></script>
 <script src="js/guide.js"></script>
 </body>

@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add('js')</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VibeBlox · 你的 Roblox 游戏总部</title>
+<meta name="description" content="VibeBlox 把你的 Roblox 项目、Roblox Studio 和一支 AI 代理团队（Claude Code、Codex、本地 AI）汇集到一个 3D 总部。他们和你一起编码、建模、测试和发布。">
+<meta name="theme-color" content="#131210">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+<script type="importmap">{"imports":{"three":"../assets/vendor/three/three.module.js"}}</script>
+<link rel="alternate" hreflang="en" href="https://lefaxlay07.github.io/VibeBlox/site/index.html">
+<link rel="alternate" hreflang="fr" href="https://lefaxlay07.github.io/VibeBlox/site/fr/index.html">
+<link rel="alternate" hreflang="es" href="https://lefaxlay07.github.io/VibeBlox/site/es/index.html">
+<link rel="alternate" hreflang="ru" href="https://lefaxlay07.github.io/VibeBlox/site/ru/index.html">
+<link rel="alternate" hreflang="zh-CN" href="https://lefaxlay07.github.io/VibeBlox/site/zh/index.html">
+<link rel="alternate" hreflang="ja" href="https://lefaxlay07.github.io/VibeBlox/site/ja/index.html">
+<link rel="alternate" hreflang="x-default" href="https://lefaxlay07.github.io/VibeBlox/site/index.html">
+<script>(function(){try{var s=localStorage.getItem('vb-lang'),c='zh';if(s&&s!==c&&/^(en|fr|es|ru|zh|ja)$/.test(s)){var f=location.pathname.split('/').pop()||'index.html';location.replace('../'+(s==='en'?'':s+'/')+f+location.search+location.hash)}}catch(e){}})()</script>
+</head>
+<body data-page="home">
+<main id="main">
+
+<!-- ============ HERO: the HQ in 3D ============ -->
+<section class="hero">
+  <div class="hero-scene" data-qg></div>
+  <div class="tags" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="chip hot" style="margin-bottom:22px"><span class="ph working"></span> 抢先体验 · 版本 <span data-version></span></span>
+      <h1>你的 Roblox 游戏，<span class="grad">由 AI 团队打造。</span></h1>
+      <p class="lead">VibeBlox 把你的项目、Roblox Studio 和你已经在用的 AI（Claude Code、Codex 或本地 AI，使用你自己的订阅）汇集到一个 3D 总部。你下达任务：主管拆分任务，团队编码、建模、在 Studio 中测试，最后交给你一份总结。</p>
+      <div class="actions">
+        <a class="btn primary big" href="download.html">免费试用</a>
+        <a class="btn big" href="#story">看看如何运作</a>
+      </div>
+      <form class="mission card" id="mission" autocomplete="off">
+        <span aria-hidden="true">🎯</span>
+        <label class="skip" for="mission-text">给团队的任务</label>
+        <input id="mission-text" maxlength="140" placeholder="给团队下达一个任务…">
+        <button class="btn primary" type="submit">发送给主管 ➤</button>
+      </form>
+      <div class="ideas">
+        <button data-m="添加一个有 3 种稀有度的蛋商店">🥚 蛋商店</button>
+        <button data-m="为地牢做一把火焰剑">🗡️ 火焰剑</button>
+        <button data-m="制作游戏图标和 3 张缩略图">🎨 游戏图标</button>
+        <button data-m="在手机上测试新手教程">📱 手机测试</button>
+      </div>
+    </div>
+  </div>
+  <div class="feed" aria-live="polite"></div>
+  <div class="scroll-hint"><i></i>向下滚动</div>
+</section>
+
+<!-- ============ What the team does ============ -->
+<div class="strip" aria-hidden="true">
+  <div class="marquee"><span>编写 Luau 代码</span><span>在 Blender 中建模</span><span>像玩家一样进行 Play 测试</span><span>录制测试视频</span><span>设计界面</span><span>生成图标和缩略图</span><span>制作角色动画</span><span>寻找免费音效</span><span>检查地图</span><span>阅读游戏数据</span><span>在 Discord 上发布更新公告</span><span>在手机上通知你</span></div>
+</div>
+
+<!-- ============ Story: one mission, end to end ============ -->
+<section class="block" id="story">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">一个任务，从头到尾</span>
+      <h2>从你的想法到测试完毕的游戏，<span class="grad">全程不离开 VibeBlox。</span></h2>
+      <p>当你写下“添加一个有 3 种稀有度的蛋商店”时，会发生这些事。点击窗口中的标签页：这就是应用的界面。</p>
+    </div>
+    <div class="story" data-story>
+      <div class="steps">
+        <div class="step on" data-s="agents">
+          <div class="num"><i>1</i> 团队开始工作</div>
+          <h3>每个代理都有自己的面板、名字和角色。</h3>
+          <p>主管 Margaux 拆分你的需求，把每一部分交给合适的代理：脚本给 Gabin，界面给 Hugo，模型给 Léa。他们的状态一目了然。</p>
+          <ul><li><span class="ph working"></span> 绿色闪烁：工作中</li><li><span class="ph thinking"></span> 橙色旋转：思考中</li><li><span class="ph paused"></span> 暂停：等待轮到它使用 Studio</li></ul>
+          <div class="mobile-shot"></div>
+        </div>
+        <div class="step" data-s="chef">
+          <div class="num"><i>2</i> 只给你一份总结</div>
+          <h3>只在全部完成时打扰你一次。</h3>
+          <p>代理们的汇报会折叠在主管的对话里。最后，“已完成的工作”总结以绿色框出现，附带团队的图片，并在你的电脑或手机上发出通知。</p>
+          <div class="mobile-shot"></div>
+        </div>
+        <div class="step" data-s="atelier">
+          <div class="num"><i>3</i> 工坊会问对问题</div>
+          <h3>描述你想创作的内容，AI 会询问缺少的信息。</h3>
+          <p>图片、3D 模型、图标、界面、动画或音效：工坊会给你一些选项（风格、尺寸、项目中已有的纹理），然后由它专属的代理完成全部制作，不打扰团队其他成员。</p>
+          <div class="mobile-shot"></div>
+        </div>
+        <div class="step" data-s="library">
+          <div class="num"><i>4</i> 一切都经过资源库</div>
+          <h3>每个作品进入 Studio 之前，你都能先看到。</h3>
+          <p>旋转的 3D 模型、套在角色上的动画、带波形的音效，还有在模拟电脑、手机和主机的实验室里预览的界面。“+2”标记告诉你刚刚新增了什么。右键点击模型：添加动画、添加音效、重做。</p>
+          <div class="mobile-shot"></div>
+        </div>
+        <div class="step" data-s="studio">
+          <div class="num"><i>5</i> 像真实玩家一样测试</div>
+          <h3>代理会启动 Play、点击、走动并录像。</h3>
+          <p>真实的点击和按键在后台发送给 Studio：你的鼠标和键盘从不被占用。每次测试都会录像，存放在“资源库 › 视频”中，每个步骤一个章节。</p>
+          <div class="mobile-shot"></div>
+        </div>
+        <div class="step" data-s="game">
+          <div class="num"><i>6</i> 还能看到玩家是否喜欢</div>
+          <h3>我的游戏：玩家、次日留存、Robux、评价、竞品。</h3>
+          <p>一键安装的模块会统计你已发布游戏中的情况。在任何数字上点击“为什么？”，问题就会发给主管，由他翻查数据和代码找出原因。</p>
+          <div class="mobile-shot"></div>
+        </div>
+      </div>
+      <div class="sticky"><div data-mock="agents chef atelier library studio game" data-active="agents"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Bento ============ -->
+<section class="block tight">
+  <div class="wrap">
+    <div class="head center reveal">
+      <span class="eyebrow">一站式</span>
+      <h2>为发布游戏而生，<span class="grad">不是为了好看。</span></h2>
+      <p>VibeBlox 的每个标签页，都替代了一个你过去手动切换的工具。</p>
+    </div>
+    <div class="bento">
+      <a class="card spot w4 reveal" href="features.html#hq" style="color:inherit">
+        <div class="glow"></div>
+        <div class="ico">🏢</div>
+        <h3>总部，一个 3D 开放式办公室</h3>
+        <p>积木风格的角色坐在各自的工位上，按小组排列。谁在工作、谁在思考、谁在等待，一看便知。你可以自定义每个代理（名字、服装、配饰），并给它设定档案。</p>
+        <div class="art" style="display:flex;gap:8px;flex-wrap:wrap">
+          <span class="chip"><span class="ph working"></span> Gabin · Gameplay</span><span class="chip"><span class="ph thinking"></span> Léa · 3D 建模师</span><span class="chip"><span class="ph paused"></span> Nathan · 测试员</span><span class="chip"><span class="ph idle"></span> Chloé · 图片</span>
+        </div>
+      </a>
+      <a class="card spot w2 reveal d1" href="features.html#studio" style="color:inherit">
+        <div class="ico">🎮</div>
+        <h3>接入 Studio</h3>
+        <p>Rojo、VibeBlox 插件和自动 Play 测试。一次一个代理，按到达顺序排队。</p>
+      </a>
+      <a class="card spot w2 reveal" href="features.html#workshop" style="color:inherit">
+        <div class="ico">✨</div>
+        <h3>工坊</h3>
+        <p>根据参考照片在 Blender 中制作的模型：带纹理、摆正、单个文件。</p>
+        <div class="art"><div class="cube" style="margin:6px 0 0 8px"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      </a>
+      <a class="card spot w2 reveal d1" href="features.html#dictation" style="color:inherit">
+        <div class="ico">🎙️</div>
+        <h3>你说，它写</h3>
+        <p>按住 Ctrl + 空格：英语或法语听写，保留 Roblox 术语（RemoteEvent、DataStore…）。</p>
+        <div class="art"><span class="pill"><span class="dotc"></span><span class="bars"><i style="--h:40;--d:1"></i><i style="--h:80;--d:2"></i><i style="--h:55;--d:3"></i><i style="--h:95;--d:4"></i><i style="--h:60;--d:5"></i><i style="--h:30;--d:6"></i><i style="--h:70;--d:7"></i><i style="--h:45;--d:8"></i></span><span class="dotc"></span></span></div>
+      </a>
+      <a class="card spot w2 reveal d2" href="features.html#mygame" style="color:inherit">
+        <div class="ico">📈</div>
+        <h3>我的游戏 &amp; 我的所有游戏</h3>
+        <p>实时玩家、同时在线（CCU）、留存、收入、设备、国家、目标，以及主管撰写的每周总结。</p>
+      </a>
+      <a class="card spot w3 reveal" href="features.html#phone" style="color:inherit">
+        <div class="ico">📱</div>
+        <h3>口袋里的总部</h3>
+        <p>手机应用会收到主管的总结、他的选择题，以及你所有游戏的实时数据。在沙发上就能回复、发照片、布置新任务。</p>
+      </a>
+      <a class="card spot w3 reveal d1" href="features.html#discord" style="color:inherit">
+        <div class="ico">📣</div>
+        <h3>经团队审核的 Discord 公告</h3>
+        <p>新版本发布、玩家人数创纪录、达成目标：代理撰写公告，你的团队可以接受、定时发布或要求修改。未经批准，什么都不会发出。</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Your choice of AI ============ -->
+<section class="block">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">你的 AI，你来选</span>
+      <h2>VibeBlox 不提供任何 AI。<span class="grad">它让你自己的 AI 干活。</span></h2>
+      <p>你接入自己已经在用的代理程序，使用你自己的订阅，直接付费给 Anthropic 或 OpenAI。也可以用在你显卡上运行的免费本地 AI。这些都不包含在 VibeBlox 的价格里。</p>
+    </div>
+    <div class="engines">
+      <div class="card engine spot reveal">
+        <div class="logo" style="background:rgba(217,119,87,.18);color:#d97757">C</div>
+        <h3>Claude Code</h3>
+        <p class="muted">写代码和游戏逻辑最可靠，最适合担任团队主管。</p>
+        <ul><li>Claude 订阅（Pro 或 Max）</li><li>为每个代理选择模型和思考强度</li><li>VibeBlox 技能：地图、界面、图片</li></ul>
+      </div>
+      <div class="card engine spot reveal d1">
+        <div class="logo" style="background:rgba(140,122,230,.18);color:#bdafe3">X</div>
+        <h3>Codex</h3>
+        <p class="muted">擅长美术、界面和图片生成。</p>
+        <ul><li>ChatGPT 订阅</li><li>按相似游戏的风格制作图标和缩略图</li><li>联网搜索参考资料</li></ul>
+      </div>
+      <div class="card engine spot reveal d2">
+        <div class="logo" style="background:rgba(161,201,155,.16);color:var(--green)">⌂</div>
+        <h3>本地 AI</h3>
+        <p class="muted">在设置中一键安装，针对你的显卡调好参数。</p>
+        <ul><li>免费，无需账号</li><li>数据不离开你的电脑</li><li>非常适合小任务</li></ul>
+      </div>
+    </div>
+    <p class="faint reveal" style="margin-top:22px;font-size:14px">窗口顶部的仪表显示你订阅的剩余额度，总部还会统计每个请求消耗的令牌。</p>
+  </div>
+</section>
+
+<!-- ============ While you play ============ -->
+<section class="block tight">
+  <div class="wrap split" id="night">
+    <div class="reveal">
+      <span class="eyebrow">在你玩游戏时</span>
+      <h2>他们干活，<span class="grad">你收通知。</span></h2>
+      <p class="lead">代理从不占用你的鼠标和键盘：你玩游戏或看视频时，Studio 可以留在后台。只有主管会通知你，附上原始需求和完成情况。</p>
+      <ul class="muted" style="padding-left:20px"><li>选择题会附带勾选框。</li><li>VibeBlox 崩溃后会自动重启，代理继续完成任务。</li><li>更新一键安装，什么都不会丢。</li></ul>
+    </div>
+    <div class="reveal d2" style="display:grid;gap:14px;justify-items:end">
+      <div class="toastm">
+        <div class="gi">P<i>✓</i></div>
+        <div><b>Margaux 已完成</b><small>Pelle Mania · 主管</small>
+          <div class="req">你的需求：“添加一个有 3 种稀有度的蛋商店”</div>
+          <div style="font-size:13.5px">商店已上线，界面已在手机上验证，3D 蛋已加上动画。Play 测试零错误通过。</div>
+          <div class="acts"><span class="p">打开</span><span>回复</span><span>看视频</span></div></div>
+      </div>
+      <div class="toastm" style="margin-right:40px">
+        <div class="gi" style="background:linear-gradient(135deg,#18a9a7,#8fc6ee)">G<i style="background:var(--orange);color:#2a170c">?</i></div>
+        <div><b>Margaux 有个问题</b><small>Gem Rush Tycoon · 主管</small>
+          <div style="font-size:13.5px;margin-top:4px">VIP 通行证定价：199 还是 299 Robux？</div>
+          <div class="acts"><span>199 Robux</span><span>299 Robux</span><span class="p">回复</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Reviews ============ -->
+<section class="block tight" id="reviews">
+  <div class="wrap">
+    <div class="head center reveal">
+      <span class="eyebrow">评价</span>
+      <h2><span class="grad">创作者</span>怎么说</h2>
+      <p>使用 VibeBlox 的独立开发者、小团队和 Roblox 群组。</p>
+    </div>
+    <div data-reviews></div>
+  </div>
+</section>
+
+<!-- ============ Pricing (preview) ============ -->
+<section class="block">
+  <div class="wrap">
+    <div class="head center reveal">
+      <span class="eyebrow">价格</span>
+      <h2>一次付费，<span class="grad">永久使用。</span></h2>
+      <p>满足各种需求的永久授权：个人、团队或整个 Roblox 群组。免费试用，无需银行卡。</p>
+    </div>
+    <div style="margin-bottom:40px"><div class="noai reveal">
+      <div class="i">🔌</div>
+      <div><h3>VibeBlox 不提供任何 AI。</h3>
+        <p>它让<b>你已有的 AI（使用你自己的订阅）</b>协同工作：Claude Code 用你的 Claude 订阅，Codex 用你的 ChatGPT 订阅，或者在你电脑上运行的免费本地 AI。<b>VibeBlox 的价格不包含任何 AI 订阅</b>，也不从你的令牌中抽取任何费用。</p>
+        <div class="apps"><span class="chip">Claude Code · 你的 Claude 订阅</span><span class="chip">Codex · 你的 ChatGPT 订阅</span><span class="chip">本地 AI · 免费</span></div></div>
+    </div></div>
+    <div class="plans" data-plans="teaser"></div>
+    <p class="center reveal" style="text-align:center;margin-top:30px"><a class="btn" href="pricing.html">比较所有方案 →</a></p>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="block tight">
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <img class="floaty" src="../assets/icone.png" alt="" style="left:6%;top:18%">
+      <img class="floaty" src="../assets/icone.png" alt="" style="right:7%;bottom:16%;width:48px;animation-delay:-3s">
+      <span class="eyebrow">准备好了吗？</span>
+      <h2>打开你的项目，<span class="grad">你的团队在等你。</span></h2>
+      <p>一个 3 KB 的小文件会下载并校验 VibeBlox，然后安装到你选择的文件夹。不需要管理员权限，也不用安装 Python。</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <a class="btn primary big" href="download.html">下载 Windows 版</a>
+        <a class="btn big" href="guide.html">阅读指南</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<script src="../js/lang.js"></script>
+<script src="../js/data.js"></script>
+<script src="../js/mock.js"></script>
+<script src="../js/site.js"></script>
+<script src="../js/plans.js"></script>
+<script src="../js/reviews.js"></script>
+<script type="module" src="../js/qg.js"></script>
+</body>
+</html>

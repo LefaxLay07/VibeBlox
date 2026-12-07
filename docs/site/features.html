@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add('js')</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Features · VibeBlox</title>
+<meta name="description" content="AI agents, a lead who delegates, a 3D HQ, Workshop, Library, tests in Roblox Studio, My game stats, Discord announcements, phone app, voice dictation: everything VibeBlox does.">
+<meta name="theme-color" content="#131210">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>
+.sheet{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:18px;font-size:13px}
+.sheet .avbig{border-radius:16px;background:radial-gradient(circle at 50% 70%,#2c2622,#171513);display:grid;place-items:end center;padding-bottom:14px;position:relative;height:210px}
+.mini-av{position:relative;width:62px;height:150px}
+.mini-av .h{position:absolute;left:15px;top:0;width:32px;height:30px;border-radius:10px;background:var(--skin,#f5cd30)}
+.mini-av .h::before,.mini-av .h::after{content:"";position:absolute;top:10px;width:4px;height:7px;border-radius:2px;background:#141414}
+.mini-av .h::before{left:9px}.mini-av .h::after{right:9px}
+.mini-av .t{position:absolute;left:6px;top:32px;width:50px;height:46px;border-radius:7px;background:var(--shirt,#d97757)}
+.mini-av .a{position:absolute;top:32px;width:13px;height:48px;border-radius:6px;background:var(--shirt,#d97757)}
+.mini-av .a.l{left:-8px;transform:rotate(8deg)}.mini-av .a.r{right:-8px;transform:rotate(-8deg)}
+.mini-av .g{position:absolute;top:80px;width:24px;height:58px;border-radius:6px;background:var(--pants,#27292c)}
+.mini-av .g.l{left:6px}.mini-av .g.r{right:6px}
+.mini-av .cap{position:absolute;left:12px;top:-6px;width:38px;height:13px;border-radius:10px 10px 3px 3px;background:var(--hat,#c4281c)}
+.field{display:flex;justify-content:space-between;gap:10px;padding:7px 10px;border-radius:10px;background:rgba(10,9,8,.55);border:1px solid var(--glass-line);margin-bottom:6px}
+.field span{color:var(--faint)}
+.swatches{display:flex;gap:5px}.swatches i{width:18px;height:18px;border-radius:6px;cursor:pointer;border:2px solid transparent}
+.swatches i.on{border-color:#fff}
+.devices{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.devices span{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--glass-line);color:var(--muted);cursor:pointer}
+.devices span.on{background:rgba(255,255,255,.08);color:var(--text)}
+.uiprev{border-radius:12px;background:linear-gradient(#5aa6e6,#a9d6f5 60%,#4b974b 60%);position:relative;height:220px;transition:width .4s,height .4s;margin:0 auto;overflow:hidden;border:1px solid var(--line)}
+.uiprev .shop{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76%;background:#1d1a17;border-radius:14px;border:3px solid #f5cd30;padding:10px;color:#fff;box-shadow:0 8px 0 rgba(0,0,0,.25)}
+.uiprev .shop b{font:700 15px var(--display);display:block;text-align:center;margin-bottom:8px}
+.uiprev .cards{display:flex;gap:6px}
+.uiprev .cards i{flex:1;height:54px;border-radius:9px;font-style:normal;display:grid;place-items:center;font-size:22px;transition:transform .2s}
+.uiprev .cards i:hover{transform:scale(1.08)}
+.journal{font-family:Consolas,monospace;font-size:12.5px;line-height:1.9;background:var(--term);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.journal .lab{display:inline-block;min-width:76px;text-align:center;font-size:10.5px;padding:0 6px;border-radius:6px;margin-right:8px;font-weight:700}
+.journal .lab.s{background:rgba(114,217,223,.15);color:var(--cyan)}.journal .lab.c{background:rgba(189,175,227,.15);color:var(--lilac)}
+.journal .lab.u{background:rgba(240,155,115,.15);color:var(--orange)}.journal .lab.d{background:rgba(161,201,155,.15);color:var(--green)}
+.journal .tm{color:var(--faint);margin-right:8px}
+.journal div{opacity:0;transform:translateX(-8px);transition:.4s}
+.drawn .journal div,.journal.drawn div{opacity:1;transform:none}
+.comfort{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.comfort .card{padding:24px}
+.comfort .card p{color:var(--muted);font-size:15px;margin:0}
+.comfort .e{font-size:26px;margin-bottom:10px}
+@media (max-width:900px){.comfort{grid-template-columns:1fr}.sheet{grid-template-columns:1fr}}
+</style>
+<link rel="alternate" hreflang="en" href="https://lefaxlay07.github.io/VibeBlox/site/features.html">
+<link rel="alternate" hreflang="fr" href="https://lefaxlay07.github.io/VibeBlox/site/fr/features.html">
+<link rel="alternate" hreflang="es" href="https://lefaxlay07.github.io/VibeBlox/site/es/features.html">
+<link rel="alternate" hreflang="ru" href="https://lefaxlay07.github.io/VibeBlox/site/ru/features.html">
+<link rel="alternate" hreflang="zh-CN" href="https://lefaxlay07.github.io/VibeBlox/site/zh/features.html">
+<link rel="alternate" hreflang="ja" href="https://lefaxlay07.github.io/VibeBlox/site/ja/features.html">
+<link rel="alternate" hreflang="x-default" href="https://lefaxlay07.github.io/VibeBlox/site/features.html">
+<script>(function(){try{var s=localStorage.getItem('vb-lang'),c='en';if(s&&s!==c&&/^(en|fr|es|ru|zh|ja)$/.test(s)){var f=location.pathname.split('/').pop()||'index.html';location.replace(''+(s==='en'?'':s+'/')+f+location.search+location.hash)}}catch(e){}})()</script>
+</head>
+<body data-page="features">
+<main id="main">
+
+<header class="page-head">
+  <div class="wrap">
+    <span class="eyebrow reveal">Features</span>
+    <h1 class="reveal d1">Everything you need to <span class="grad">ship a Roblox game.</span></h1>
+    <p class="lead reveal d2">VibeBlox is a Windows app that turns AI programs into a real development team: each one with its role, its desk, its tools, and a lead to coordinate them.</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="subnav" aria-label="Features">
+    <a href="#agents">Agents</a><a href="#hq">3D HQ</a><a href="#workshop">Workshop</a><a href="#library">Library</a><a href="#studio">Studio</a>
+    <a href="#mygame">My game</a><a href="#discord">Discord</a><a href="#phone">Phone</a><a href="#dictation">Dictation</a><a href="#team">Team</a><a href="#more">And more</a>
+  </nav>
+
+  <!-- Agents -->
+  <section class="feature" id="agents">
+    <div class="copy reveal">
+      <span class="eyebrow">Agents and lead</span>
+      <h2>A real team, <span class="grad">not a chat.</span></h2>
+      <p>Each agent is an AI program you already have (Claude Code, Codex or OpenCode, with your own subscription: VibeBlox provides no AI) with its panel, its conversation and its real terminal. The lead receives your requests, splits them and hands them to the right team: code to the Claude agents, graphics to the Codex agents.</p>
+      <ul class="checks"><li>Readable conversation <span>: messages, grouped actions, images, checkbox questions</span></li><li>Model and effort per agent <span>, changed without losing the conversation</span></li><li>Folded reports <span>and a single “What was done” summary</span></li><li>Single-agent mode <span>when you want to save tokens</span></li><li>Token counts <span>per agent and per request</span></li></ul>
+    </div>
+    <div class="reveal d1"><div data-mock="agents chef" data-active="chef"></div></div>
+  </section>
+
+  <!-- HQ -->
+  <section class="feature flip" id="hq">
+    <div class="copy reveal">
+      <span class="eyebrow">3D HQ</span>
+      <h2>Your open space, <span class="grad">in bricks.</span></h2>
+      <p>The agents work at their desks, grouped by team, with avatars you dress up. At a glance, you know who’s working, who’s thinking and who’s waiting for its turn in Studio. The Mission bar at the bottom sends a task to the lead, or to an agent by name.</p>
+      <ul class="checks"><li>Agent sheet <span>: name, role, instructions, skin, outfit, accessory, or 🎲 random</span></li><li>Teams <span>gameplay, graphics, modeling… and automatic hiring</span></li><li>Wall screens <span>with players online and the day’s activity</span></li></ul>
+    </div>
+    <div class="reveal d1">
+      <div class="window">
+        <div class="win-title"><img src="assets/favicon.png" alt=""> HQ · Agent sheet<span class="ctl"><i>—</i><i>▢</i><i>✕</i></span></div>
+        <div class="sheet" data-sheet>
+          <div class="avbig"><div class="mini-av" style="--skin:#eac4a3;--shirt:#0d69ac;--pants:#27292c;--hat:#d97757"><span class="cap"></span><span class="a l"></span><span class="a r"></span><span class="t"></span><span class="h"></span><span class="g l"></span><span class="g r"></span></div>
+            <span class="chip" style="position:absolute;top:10px;left:10px"><span class="ph working"></span> working</span></div>
+          <div>
+            <div class="field"><span>Name</span><b data-f="name">Gabin</b></div>
+            <div class="field"><span>Role</span><b data-f="role">Gameplay scripter</b></div>
+            <div class="field"><span>Skin</span><span class="swatches" data-k="skin"><i style="background:#f5cd30"></i><i class="on" style="background:#eac4a3"></i><i style="background:#b07b56"></i><i style="background:#7c5236"></i></span></div>
+            <div class="field"><span>Top</span><span class="swatches" data-k="shirt"><i class="on" style="background:#0d69ac"></i><i style="background:#c4281c"></i><i style="background:#4b974b"></i><i style="background:#8c7ae6"></i></span></div>
+            <div class="field"><span>Accessory</span><span class="swatches" data-k="hat"><i class="on" style="background:#d97757"></i><i style="background:#27292c"></i><i style="background:#f2f3f3"></i><i style="background:#18a9a7"></i></span></div>
+            <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn small" data-shuffle>🎲 Random</button><span class="btn small primary">💾 Save</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Workshop -->
+  <section class="feature" id="workshop">
+    <div class="copy reveal">
+      <span class="eyebrow">Workshop</span>
+      <h2>Describe. Answer. <span class="grad">It’s made.</span></h2>
+      <p>Choose what you want to create and write your idea: the AI asks you 2 to 5 questions with choices (style, size, textures already in your project). Its dedicated agent makes everything itself, without disturbing the team, and you follow each step.</p>
+      <ul class="checks"><li>Models made in Blender <span>from reference photos, upright, textured, one file</span></li><li>Interfaces in separate parts <span>so they’re assembled cleanly in the game</span></li><li>Right-click a model <span>: animate it, add sounds, change its textures, make it a complete object</span></li><li>Send to Studio <span>in one click when it’s ready</span></li></ul>
+    </div>
+    <div class="reveal d1"><div data-mock="screen:atelier"></div></div>
+  </section>
+
+  <!-- Library -->
+  <section class="feature flip" id="library">
+    <div class="copy reveal">
+      <span class="eyebrow">Library</span>
+      <h2>You see everything <span class="grad">before the game.</span></h2>
+      <p>Complete objects, images, 3D models, animations, sounds, interfaces and test videos: every creation by the agents lands here, with a “+N” badge for what’s new. The interface lab simulates PC, phone, tablet and console with Roblox’s layout rules.</p>
+      <ul class="checks"><li>3D viewer <span>with rotation, scale in studs, animations and held objects</span></li><li>Capture of the game’s interfaces <span>during a Play test, hover and click included</span></li><li>“↻ Redo” <span>replaces instead of piling up copies</span></li></ul>
+    </div>
+    <div class="reveal d1">
+      <div class="window"><div class="win-body" style="height:auto;padding:16px">
+        <div class="devices" data-devices><span class="on" data-w="100%" data-h="220px">🖥 PC</span><span data-w="46%" data-h="300px">📱 Phone</span><span data-w="74%" data-h="250px">📟 Tablet</span><span data-w="100%" data-h="200px">🎮 Console</span></div>
+        <div class="uiprev" style="width:100%"><div class="shop"><b>🥚 Egg shop</b><div class="cards"><i style="background:#4b974b">🥚</i><i style="background:#0d69ac">💎</i><i style="background:#c8541a">👑</i></div></div></div>
+        <div style="display:flex;justify-content:space-between;gap:8px;margin-top:10px;font-size:12px;color:var(--muted)"><span>shop.ui.json · ✓ Approved by Hugo</span><span style="color:var(--green)">0 problems</span></div>
+        <div style="margin-top:14px" data-mock="screen:library"></div>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- Studio -->
+  <section class="feature" id="studio">
+    <div class="copy reveal">
+      <span class="eyebrow">Roblox Studio</span>
+      <h2>Tested as if <span class="grad">by a real player.</span></h2>
+      <p>Rojo sends the files to Studio, and the VibeBlox plugin lets the agents read the place, run code, launch Play, click, type, walk and record. Everything happens in the background: your mouse and keyboard stay yours, even with Studio minimized.</p>
+      <ul class="checks"><li>One agent at a time <span>in Studio, the others wait their turn</span></li><li>Test videos <span>with one chapter per step, in the Library</span></li><li>Map checks <span>: nothing overlapping, nothing floating, clear spawns</span></li><li>Luau types checked <span>before every test</span></li></ul>
+    </div>
+    <div class="reveal d1"><div data-mock="screen:studio"></div></div>
+  </section>
+
+  <!-- My game -->
+  <section class="feature flip" id="mygame">
+    <div class="copy reveal">
+      <span class="eyebrow">My game &amp; All my games</span>
+      <h2>Your numbers, <span class="grad">and what explains them.</span></h2>
+      <p>A module added to your game in one click measures what matters: live players, CCU, first session, D1/D7/D30 retention, money earned, devices, countries, reviews. All my games brings everything together and flags what isn’t working.</p>
+      <ul class="checks"><li>“Why?” on every number <span>: the lead digs through the data and the code</span></li><li>Shared goals <span>with your team, notified when reached</span></li><li>Weekly review <span>written by the lead every Monday</span></li><li>Competitors tracked <span>and the best times to publish</span></li></ul>
+    </div>
+    <div class="reveal d1"><div data-mock="screen:game" class="drawable"></div></div>
+  </section>
+
+  <!-- Discord -->
+  <section class="feature" id="discord">
+    <div class="copy reveal">
+      <span class="eyebrow">Discord</span>
+      <h2>Your community informed, <span class="grad">your team in control.</span></h2>
+      <p>New version published, player record, goal reached: your project’s Discord agent writes the announcement in your players’ language, with your images. Your team accepts it, schedules it, asks for a change or rejects it. Nothing goes out without approval.</p>
+      <ul class="checks"><li>Your own bot <span>, on all your servers, for all your games</span></li><li>Images placed in the text <span>and links to your channels</span></li><li>No mentions by default <span>: @everyone only if you choose it</span></li></ul>
+    </div>
+    <div class="reveal d1">
+      <div class="card" style="padding:16px">
+        <div class="dframe">
+          <div class="who"><img src="assets/icone.png" alt=""><b>VibeBlox</b><span class="botb">BOT</span><span style="color:#949ba4;font-size:12px">Today at 6:00 PM</span></div>
+          <div class="box">
+            <span class="ment">@Players</span>
+            <h4>🥚 Update 14: the egg shop!</h4>
+            <div>Three rarities to collect, including a <b>legendary</b> egg that only drops one time in twenty.</div>
+            <div class="gal"><i></i><i></i></div>
+            <div>Head to <span class="ment">#updates</span> for the full list.</div>
+            <div style="color:#949ba4;font-size:12px;margin-top:10px">Pelle Mania</div>
+          </div>
+        </div>
+        <div class="review"><span class="y">✓ Accept and send</span><span>🕒 Schedule</span><span>✏️ Ask for a change</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Phone -->
+  <section class="feature flip" id="phone">
+    <div class="copy reveal">
+      <span class="eyebrow">Phone app</span>
+      <h2>The HQ <span class="grad">in your pocket.</span></h2>
+      <p>An app you add to your home screen, linked to your PC through your own GitHub account: you receive the lead’s summary with its images, answer its multiple-choice questions, send a new task or a photo, and follow your games live.</p>
+      <ul class="checks"><li>Notifications <span>for finished work, questions and game alerts</span></li><li>Live stats <span>: players in game, CCU, goals, reviews</span></li><li>No server to host <span>: everything goes through your private repository</span></li></ul>
+    </div>
+    <div class="reveal d1">
+      <div class="phone"><div class="scr">
+        <div class="top"><img src="assets/icone.png" alt=""><b>VibeBlox</b><span style="margin-left:auto;color:var(--green);font-size:11px">● 214 in game</span></div>
+        <div style="padding-top:10px"><div class="push"><b>✅ Margaux: what was done</b><div class="muted" style="font-size:11.5px">Pelle Mania · Shop in place, Play test OK</div></div></div>
+        <div class="list">
+          <div class="conv"><span class="ic" style="background:linear-gradient(135deg,#c8541a,#f5cd30)">📊</span><div><b>Statistics</b><small>2 games · 214 players in game</small></div></div>
+          <div class="conv"><span class="ic" style="background:linear-gradient(135deg,#c8541a,#f5cd30)">P</span><div><b>Pelle Mania</b><small>Margaux: Summary ready</small></div><span class="n">2</span></div>
+          <div class="conv"><span class="ic" style="background:linear-gradient(135deg,#18a9a7,#8fc6ee)">G</span><div><b>Gem Rush Tycoon</b><small>❓ VIP pass price?</small></div><span class="n">1</span></div>
+          <div class="conv"><span class="ic" style="background:#3a3530">📱</span><div><b>General</b><small>You: add a night mode</small></div></div>
+        </div>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- Dictation -->
+  <section class="feature" id="dictation">
+    <div class="copy reveal">
+      <span class="eyebrow">Voice dictation</span>
+      <h2>Hold Ctrl + Space. <span class="grad">Speak.</span></h2>
+      <p>Dictation runs on your PC and understands English and French, mixed with Roblox’s technical terms. It types as you pause, putting punctuation and capitals in the right places, in any text field of VibeBlox.</p>
+      <ul class="checks"><li>Nothing is sent online <span>: the model runs on your graphics card</span></li><li>Your corrections remembered <span>for the names in your game</span></li></ul>
+    </div>
+    <div class="reveal d1" style="text-align:center">
+      <div class="card" style="padding:30px">
+        <span class="pill"><span class="dotc"></span><span class="bars"><i style="--h:30;--d:1"></i><i style="--h:60;--d:2"></i><i style="--h:90;--d:3"></i><i style="--h:50;--d:4"></i><i style="--h:100;--d:5"></i><i style="--h:70;--d:6"></i><i style="--h:40;--d:7"></i><i style="--h:85;--d:8"></i><i style="--h:55;--d:9"></i><i style="--h:35;--d:10"></i><i style="--h:65;--d:11"></i></span><span class="dotc"></span></span>
+        <div class="typed" style="text-align:left" data-typed="Add a RemoteEvent to buy shovels in the shop, then check the DataStore. When the player opens the chest, play a victory sound."></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="feature flip" id="team">
+    <div class="copy reveal">
+      <span class="eyebrow">Working together</span>
+      <h2>The whole team, <span class="grad">always in sync.</span></h2>
+      <p>Link your project to a GitHub repository: every 10 seconds, VibeBlox saves your work, fetches your teammates’ work and sends yours. The live log on the Project page shows everything, and Team Create is supported.</p>
+      <ul class="checks"><li>Conflicts reported <span>, never silently overwritten</span></li><li>Goals, reviews and announcements <span>shared with the team</span></li><li>One queue per reader <span>so everyone sees the stats live</span></li></ul>
+    </div>
+    <div class="reveal d1">
+      <div class="journal drawable">
+        <div style="transition-delay:.1s"><span class="tm">21:04:12</span><span class="lab s">START</span>rojo serve · port 34872</div>
+        <div style="transition-delay:.4s"><span class="tm">21:04:15</span><span class="lab s">STUDIO</span>Pelle Mania connected</div>
+        <div style="transition-delay:.7s"><span class="tm">21:09:40</span><span class="lab c">COMMIT</span>Gabin · EggService.luau</div>
+        <div style="transition-delay:1s"><span class="tm">21:09:41</span><span class="lab u">PUSH ↑</span>3 files · up to date</div>
+        <div style="transition-delay:1.3s"><span class="tm">21:12:03</span><span class="lab d">PULL ↓</span>Paul · shop.ui.json, egg.blend</div>
+        <div style="transition-delay:1.6s"><span class="tm">21:12:03</span><span class="lab d">UP TO DATE</span>main · a41f9c2</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- And more -->
+<section class="block tight" id="more" style="scroll-margin-top:150px">
+  <div class="wrap">
+    <div class="head center reveal">
+      <span class="eyebrow">And more</span>
+      <h2>The little details <span class="grad">that change everything.</span></h2>
+    </div>
+    <div class="comfort">
+      <div class="card spot reveal"><div class="e">🔔</div><h3>Useful notifications</h3><p>Only the lead notifies you, with your original request and what was done. Reply right from the card.</p></div>
+      <div class="card spot reveal d1"><div class="e">⭕</div><h3>Subscription gauges</h3><p>Two rings at the top of the window: what you have left with Claude and with ChatGPT.</p></div>
+      <div class="card spot reveal d2"><div class="e">🗺️</div><h3>Graphify</h3><p>A map of the project’s code, so agents find their way without rereading everything.</p></div>
+      <div class="card spot reveal"><div class="e">📝</div><h3>Notes in folders</h3><p>The game’s memory, read and written by you and by the agents.</p></div>
+      <div class="card spot reveal d1"><div class="e">🛟</div><h3>Crash recovery</h3><p>VibeBlox restarts by itself, reopens your projects and puts the agents back on their task.</p></div>
+      <div class="card spot reveal d2"><div class="e">⬆️</div><h3>One-click updates</h3><p>Downloaded, verified, installed, then everything reopens as before.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block tight">
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <h2>Ready to build your team?</h2>
+      <p>14-day free trial, no credit card.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn primary big" href="download.html">Download</a><a class="btn big" href="pricing.html">See pricing</a></div>
+    </div>
+  </div>
+</section>
+
+</main>
+<script src="js/lang.js"></script>
+<script src="js/data.js"></script>
+<script src="js/mock.js"></script>
+<script src="js/site.js"></script>
+<script>
+// Sub-navigation follows the section being read.
+(function () {
+  const links = [...document.querySelectorAll('.subnav a')];
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    links.forEach(a => {
+      const on = a.getAttribute('href') === '#' + e.target.id;
+      a.classList.toggle('on', on);
+      if (on) a.scrollIntoView({block: 'nearest', inline: 'center'});
+    });
+  }), {rootMargin: '-40% 0px -55% 0px'});
+  document.querySelectorAll('.feature[id],#more').forEach(s => io.observe(s));
+
+  // Agent sheet: swatches and the random button.
+  const sheet = document.querySelector('[data-sheet]'), av = sheet.querySelector('.mini-av');
+  const NAMES = [
+    ['Gabin', {en: 'Gameplay scripter', fr: 'Scripteur gameplay', es: 'Programador de gameplay', ru: 'Скриптер геймплея', zh: '玩法脚本', ja: 'ゲームプレイ担当'}],
+    ['Léa', {en: '3D modeler', fr: 'Modeleuse 3D', es: 'Modeladora 3D', ru: '3D-моделлер', zh: '3D 建模师', ja: '3D モデラー'}],
+    ['Hugo', {en: 'UI designer', fr: 'Graphiste UI', es: 'Diseñador de UI', ru: 'UI-дизайнер', zh: 'UI 设计师', ja: 'UI デザイナー'}],
+    ['Iris', {en: 'Animations', fr: 'Animations', es: 'Animaciones', ru: 'Анимации', zh: '动画', ja: 'アニメーション'}],
+    ['Oscar', {en: 'Tester', fr: 'Testeur', es: 'Tester', ru: 'Тестировщик', zh: '测试员', ja: 'テスター'}],
+    ['Nina', {en: 'Sound and music', fr: 'Sons et musique', es: 'Sonido y música', ru: 'Звук и музыка', zh: '音效与音乐', ja: 'サウンドと音楽'}]];
+  const pick = (k, el) => { el.parentElement.querySelectorAll('i').forEach(i => i.classList.toggle('on', i === el)); av.style.setProperty('--' + k, el.style.background); };
+  sheet.querySelectorAll('.swatches i').forEach(i => i.addEventListener('click', () => pick(i.parentElement.dataset.k, i)));
+  sheet.querySelector('[data-shuffle]').addEventListener('click', () => {
+    sheet.querySelectorAll('.swatches').forEach(s => { const all = s.querySelectorAll('i'); pick(s.dataset.k, all[Math.floor(Math.random() * all.length)]); });
+    const [n, r] = NAMES[Math.floor(Math.random() * NAMES.length)];
+    sheet.querySelector('[data-f=name]').textContent = n; sheet.querySelector('[data-f=role]').textContent = L(r);
+  });
+
+  // Interface lab: device switch.
+  const prev = document.querySelector('.uiprev');
+  document.querySelectorAll('[data-devices] span').forEach(s => s.addEventListener('click', () => {
+    s.parentElement.querySelectorAll('span').forEach(x => x.classList.toggle('on', x === s));
+    prev.style.width = s.dataset.w; prev.style.height = s.dataset.h;
+  }));
+
+  // Dictation: the sentence writes itself, phrase by phrase, when visible (word by word, or a few characters for Chinese and Japanese).
+  const box = document.querySelector('[data-typed]'), text = box.dataset.typed;
+  const spaced = !/^(zh|ja)/.test(document.documentElement.lang);
+  let started = false;
+  const run = async () => {
+    for (;;) {
+      box.innerHTML = '<span class="caret"></span>';
+      let out = '';
+      for (const part of text.split(spaced ? /(?<=[,.]) / : /(?<=[，。、])/)) {
+        const bits = spaced ? part.split(' ') : part.match(/.{1,3}/gu) || [];
+        for (const w of bits) {
+          out += (out && spaced ? ' ' : '') + w;
+          box.textContent = out; box.insertAdjacentHTML('beforeend', '<span class="caret"></span>');
+          await new Promise(r => setTimeout(r, 90 + Math.random() * 120));
+        }
+        await new Promise(r => setTimeout(r, 700));
+      }
+      await new Promise(r => setTimeout(r, 3500));
+    }
+  };
+  new IntersectionObserver(es => { if (es[0].isIntersecting && !started) { started = true; run(); } }).observe(box);
+})();
+</script>
+</body>
+</html>

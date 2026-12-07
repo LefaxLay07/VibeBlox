@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add('js')</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VibeBlox · Штаб твоей игры в Roblox</title>
+<meta name="description" content="VibeBlox объединяет твой проект Roblox, Roblox Studio и команду ИИ-агентов (Claude Code, Codex, локальный ИИ) в 3D-штабе. Они пишут код, моделируют, тестируют и публикуют вместе с тобой.">
+<meta name="theme-color" content="#131210">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+<script type="importmap">{"imports":{"three":"../assets/vendor/three/three.module.js"}}</script>
+<link rel="alternate" hreflang="en" href="https://lefaxlay07.github.io/VibeBlox/site/index.html">
+<link rel="alternate" hreflang="fr" href="https://lefaxlay07.github.io/VibeBlox/site/fr/index.html">
+<link rel="alternate" hreflang="es" href="https://lefaxlay07.github.io/VibeBlox/site/es/index.html">
+<link rel="alternate" hreflang="ru" href="https://lefaxlay07.github.io/VibeBlox/site/ru/index.html">
+<link rel="alternate" hreflang="zh-CN" href="https://lefaxlay07.github.io/VibeBlox/site/zh/index.html">
+<link rel="alternate" hreflang="ja" href="https://lefaxlay07.github.io/VibeBlox/site/ja/index.html">
+<link rel="alternate" hreflang="x-default" href="https://lefaxlay07.github.io/VibeBlox/site/index.html">
+<script>(function(){try{var s=localStorage.getItem('vb-lang'),c='ru';if(s&&s!==c&&/^(en|fr|es|ru|zh|ja)$/.test(s)){var f=location.pathname.split('/').pop()||'index.html';location.replace('../'+(s==='en'?'':s+'/')+f+location.search+location.hash)}}catch(e){}})()</script>
+</head>
+<body data-page="home">
+<main id="main">
+
+<!-- ============ HERO: the HQ in 3D ============ -->
+<section class="hero">
+  <div class="hero-scene" data-qg></div>
+  <div class="tags" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="chip hot" style="margin-bottom:22px"><span class="ph working"></span> Ранний доступ · версия <span data-version></span></span>
+      <h1>Твоя игра в Roblox, <span class="grad">созданная командой ИИ.</span></h1>
+      <p class="lead">VibeBlox объединяет твой проект, Roblox Studio и ИИ, которыми ты уже пользуешься (Claude Code, Codex или локальный ИИ, по твоим собственным подпискам), в 3D-штабе. Ты даёшь задание: руководитель делит его на части, команда пишет код, моделирует, тестирует в Studio и присылает тебе итог.</p>
+      <div class="actions">
+        <a class="btn primary big" href="download.html">Попробовать бесплатно</a>
+        <a class="btn big" href="#story">Как это работает</a>
+      </div>
+      <form class="mission card" id="mission" autocomplete="off">
+        <span aria-hidden="true">🎯</span>
+        <label class="skip" for="mission-text">Задание для команды</label>
+        <input id="mission-text" maxlength="140" placeholder="Дай команде задание…">
+        <button class="btn primary" type="submit">Отправить руководителю ➤</button>
+      </form>
+      <div class="ideas">
+        <button data-m="Добавь магазин яиц с 3 уровнями редкости">🥚 Магазин яиц</button>
+        <button data-m="Создай огненный меч для подземелья">🗡️ Огненный меч</button>
+        <button data-m="Сделай иконку игры и 3 миниатюры">🎨 Иконка игры</button>
+        <button data-m="Протестируй обучение на телефоне">📱 Тест на телефоне</button>
+      </div>
+    </div>
+  </div>
+  <div class="feed" aria-live="polite"></div>
+  <div class="scroll-hint"><i></i>Листай</div>
+</section>
+
+<!-- ============ What the team does ============ -->
+<div class="strip" aria-hidden="true">
+  <div class="marquee"><span>Пишет код на Luau</span><span>Строит модели в Blender</span><span>Тестирует в Play как игрок</span><span>Записывает свои тесты</span><span>Рисует интерфейсы</span><span>Делает иконку и миниатюры</span><span>Анимирует персонажей</span><span>Находит свободные звуки</span><span>Проверяет карту</span><span>Читает статистику игры</span><span>Анонсирует обновления в Discord</span><span>Пишет тебе на телефон</span></div>
+</div>
+
+<!-- ============ Story: one mission, end to end ============ -->
+<section class="block" id="story">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Одно задание от начала до конца</span>
+      <h2>От идеи до протестированной игры — <span class="grad">не выходя из VibeBlox.</span></h2>
+      <p>Вот что происходит, когда ты пишешь «Добавь магазин яиц с 3 уровнями редкости». Нажимай на вкладки окна: это интерфейс приложения.</p>
+    </div>
+    <div class="story" data-story>
+      <div class="steps">
+        <div class="step on" data-s="agents">
+          <div class="num"><i>1</i> Команда берётся за работу</div>
+          <h3>У каждого агента своя панель, имя и роль.</h3>
+          <p>Margaux, руководитель, делит твою просьбу на части и поручает каждую нужному агенту: скрипт — Gabin, интерфейс — Hugo, модель — Léa. Их состояние видно с первого взгляда.</p>
+          <ul><li><span class="ph working"></span> мигающий зелёный: работает</li><li><span class="ph thinking"></span> вращающийся оранжевый: думает</li><li><span class="ph paused"></span> на паузе: ждёт своей очереди в Studio</li></ul>
+          <div class="mobile-shot"></div>
+        </div>
+        <div class="step" data-s="chef">
+          <div class="num"><i>2</i> Один итог для тебя</div>
+          <h3>Тебя побеспокоят только раз — когда всё готово.</h3>
+          <p>Отчёты агентов свёрнуты в разговоре руководителя. В конце приходит итог «Что сделано» в зелёной рамке, с картинками команды, и уведомление на ПК или телефон.</p>
+          <div class="mobile-shot"></div>
+        </div>
+        <div class="step" data-s="atelier">
+          <div class="num"><i>3</i> Мастерская задаёт правильные вопросы</div>
+          <h3>Опиши, что хочешь создать. ИИ спросит, чего не хватает.</h3>
+          <p>Картинка, 3D-модель, иконка, интерфейс, анимация или звук: Мастерская предлагает варианты (стиль, размер, текстуры, которые уже есть в проекте), а её отдельный агент делает всё сам, не отвлекая остальную команду.</p>
+          <div class="mobile-shot"></div>
+        </div>
+        <div class="step" data-s="library">
+          <div class="num"><i>4</i> Всё проходит через Библиотеку</div>
+          <h3>Ты видишь каждую работу до того, как она попадёт в Studio.</h3>
+          <p>Вращающиеся 3D-модели, анимации на аватаре, звуки с формой волны, интерфейсы в лаборатории, которая имитирует ПК, телефон и консоль. Значок «+2» показывает, что только что появилось. Правый клик по модели: анимировать, добавить звуки, переделать.</p>
+          <div class="mobile-shot"></div>
+        </div>
+        <div class="step" data-s="studio">
+          <div class="num"><i>5</i> Протестировано как настоящим игроком</div>
+          <h3>Агенты запускают Play, кликают, ходят и записывают видео.</h3>
+          <p>Настоящие клики и нажатия клавиш отправляются в Studio в фоне: твоя мышь и клавиатура остаются твоими. Каждый тест записывается и попадает в Библиотека › Видео, по главе на каждый шаг.</p>
+          <div class="mobile-shot"></div>
+        </div>
+        <div class="step" data-s="game">
+          <div class="num"><i>6</i> И ты видишь, нравится ли игрокам</div>
+          <h3>Моя игра: игроки, возврат D1, Robux, отзывы, конкуренты.</h3>
+          <p>Модуль, который ставится в один клик, измеряет, что происходит в опубликованной игре. На любой цифре кнопка «Почему?» отправляет вопрос руководителю, и он изучает данные и код, чтобы найти причину.</p>
+          <div class="mobile-shot"></div>
+        </div>
+      </div>
+      <div class="sticky"><div data-mock="agents chef atelier library studio game" data-active="agents"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Bento ============ -->
+<section class="block tight">
+  <div class="wrap">
+    <div class="head center reveal">
+      <span class="eyebrow">Всё в одном месте</span>
+      <h2>Создан, чтобы выпустить игру, <span class="grad">а не для красоты.</span></h2>
+      <p>Каждая вкладка VibeBlox заменяет инструмент, которым ты раньше жонглировал вручную.</p>
+    </div>
+    <div class="bento">
+      <a class="card spot w4 reveal" href="features.html#hq" style="color:inherit">
+        <div class="glow"></div>
+        <div class="ico">🏢</div>
+        <h3>Штаб — 3D-опенспейс</h3>
+        <p>Кирпичные аватары за своими столами, по отделам. Видно, кто работает, кто думает, кто ждёт. Ты настраиваешь каждого агента (имя, одежда, аксессуар) и даёшь ему профиль.</p>
+        <div class="art" style="display:flex;gap:8px;flex-wrap:wrap">
+          <span class="chip"><span class="ph working"></span> Gabin · Gameplay</span><span class="chip"><span class="ph thinking"></span> Léa · 3D-моделлер</span><span class="chip"><span class="ph paused"></span> Nathan · Тестировщик</span><span class="chip"><span class="ph idle"></span> Chloé · Изображения</span>
+        </div>
+      </a>
+      <a class="card spot w2 reveal d1" href="features.html#studio" style="color:inherit">
+        <div class="ico">🎮</div>
+        <h3>Подключён к Studio</h3>
+        <p>Rojo, плагин VibeBlox и автоматические Play-тесты. По одному агенту, в порядке очереди.</p>
+      </a>
+      <a class="card spot w2 reveal" href="features.html#workshop" style="color:inherit">
+        <div class="ico">✨</div>
+        <h3>Мастерская</h3>
+        <p>Модели, сделанные в Blender по референсным фото: с текстурами, ровные, в одном файле.</p>
+        <div class="art"><div class="cube" style="margin:6px 0 0 8px"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      </a>
+      <a class="card spot w2 reveal d1" href="features.html#dictation" style="color:inherit">
+        <div class="ico">🎙️</div>
+        <h3>Говори — оно пишет</h3>
+        <p>Удерживай Ctrl + Пробел: диктовка на английском или французском, которая сохраняет термины Roblox (RemoteEvent, DataStore…).</p>
+        <div class="art"><span class="pill"><span class="dotc"></span><span class="bars"><i style="--h:40;--d:1"></i><i style="--h:80;--d:2"></i><i style="--h:55;--d:3"></i><i style="--h:95;--d:4"></i><i style="--h:60;--d:5"></i><i style="--h:30;--d:6"></i><i style="--h:70;--d:7"></i><i style="--h:45;--d:8"></i></span><span class="dotc"></span></span></div>
+      </a>
+      <a class="card spot w2 reveal d2" href="features.html#mygame" style="color:inherit">
+        <div class="ico">📈</div>
+        <h3>Моя игра и Все мои игры</h3>
+        <p>Игроки онлайн, CCU, удержание, доход, устройства, страны, цели и итоги недели от руководителя.</p>
+      </a>
+      <a class="card spot w3 reveal" href="features.html#phone" style="color:inherit">
+        <div class="ico">📱</div>
+        <h3>Штаб в кармане</h3>
+        <p>Приложение на телефоне получает итог руководителя, его вопросы с вариантами и живую статистику всех твоих игр. Отвечай, отправляй фото, давай новые задачи прямо с дивана.</p>
+      </a>
+      <a class="card spot w3 reveal d1" href="features.html#discord" style="color:inherit">
+        <div class="ico">📣</div>
+        <h3>Анонсы в Discord с одобрения команды</h3>
+        <p>Новая версия, рекорд игроков, достигнутая цель: агент пишет анонс, а команда принимает его, планирует или просит правки. Без одобрения ничего не публикуется.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Your choice of AI ============ -->
+<section class="block">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Твои ИИ — твой выбор</span>
+      <h2>VibeBlox не предоставляет ИИ. <span class="grad">Он заставляет работать твои.</span></h2>
+      <p>Ты подключаешь программы-агенты, которыми уже пользуешься, со своей подпиской, оплачиваемой напрямую Anthropic или OpenAI. Или бесплатный локальный ИИ, который работает на твоей видеокарте. Ничего из этого не входит в цену VibeBlox.</p>
+    </div>
+    <div class="engines">
+      <div class="card engine spot reveal">
+        <div class="logo" style="background:rgba(217,119,87,.18);color:#d97757">C</div>
+        <h3>Claude Code</h3>
+        <p class="muted">Самый надёжный для кода и игровой логики. Идеален в роли руководителя.</p>
+        <ul><li>Подписка Claude (Pro или Max)</li><li>Модель и уровень усилий для каждого агента</li><li>Навыки VibeBlox: карты, интерфейсы, изображения</li></ul>
+      </div>
+      <div class="card engine spot reveal d1">
+        <div class="logo" style="background:rgba(140,122,230,.18);color:#bdafe3">X</div>
+        <h3>Codex</h3>
+        <p class="muted">Отлично справляется с графикой, интерфейсами и генерацией изображений.</p>
+        <ul><li>Подписка ChatGPT</li><li>Иконки и миниатюры в стиле похожих игр</li><li>Поиск референсов в интернете</li></ul>
+      </div>
+      <div class="card engine spot reveal d2">
+        <div class="logo" style="background:rgba(161,201,155,.16);color:var(--green)">⌂</div>
+        <h3>Локальный ИИ</h3>
+        <p class="muted">Ставится в один клик из Настроек и подстраивается под твою видеокарту.</p>
+        <ul><li>Бесплатно, без аккаунта</li><li>Ничего не покидает твой ПК</li><li>Идеален для небольших задач</li></ul>
+      </div>
+    </div>
+    <p class="faint reveal" style="margin-top:22px;font-size:14px">Индикаторы вверху окна показывают, сколько осталось по подпискам, а штаб считает токены, потраченные на каждый запрос.</p>
+  </div>
+</section>
+
+<!-- ============ While you play ============ -->
+<section class="block tight">
+  <div class="wrap split" id="night">
+    <div class="reveal">
+      <span class="eyebrow">Пока ты играешь</span>
+      <h2>Они работают. <span class="grad">А тебе приходит уведомление.</span></h2>
+      <p class="lead">Агенты никогда не забирают твою мышь и клавиатуру: Studio может работать в фоне, пока ты играешь или смотришь видео. Уведомляет только руководитель — с исходной просьбой и тем, что сделано.</p>
+      <ul class="muted" style="padding-left:20px"><li>Вопросы с вариантами приходят с галочками.</li><li>После сбоя VibeBlox перезапускается сам, а агенты продолжают свою задачу.</li><li>Обновления ставятся в один клик, ничего не теряется.</li></ul>
+    </div>
+    <div class="reveal d2" style="display:grid;gap:14px;justify-items:end">
+      <div class="toastm">
+        <div class="gi">P<i>✓</i></div>
+        <div><b>Margaux закончила</b><small>Pelle Mania · Руководитель</small>
+          <div class="req">Ты попросил: «Добавь магазин яиц с 3 уровнями редкости»</div>
+          <div style="font-size:13.5px">Магазин готов, интерфейс проверен на телефоне, 3D-яйцо анимировано. Play-тест прошёл без ошибок.</div>
+          <div class="acts"><span class="p">Открыть</span><span>Ответить</span><span>Смотреть видео</span></div></div>
+      </div>
+      <div class="toastm" style="margin-right:40px">
+        <div class="gi" style="background:linear-gradient(135deg,#18a9a7,#8fc6ee)">G<i style="background:var(--orange);color:#2a170c">?</i></div>
+        <div><b>Вопрос от Margaux</b><small>Gem Rush Tycoon · Руководитель</small>
+          <div style="font-size:13.5px;margin-top:4px">Цена VIP-пропуска: 199 или 299 Robux?</div>
+          <div class="acts"><span>199 Robux</span><span>299 Robux</span><span class="p">Ответить</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Reviews ============ -->
+<section class="block tight" id="reviews">
+  <div class="wrap">
+    <div class="head center reveal">
+      <span class="eyebrow">Отзывы</span>
+      <h2>Что говорят <span class="grad">создатели</span></h2>
+      <p>Разработчики-одиночки, небольшие команды и группы Roblox, которые работают с VibeBlox.</p>
+    </div>
+    <div data-reviews></div>
+  </div>
+</section>
+
+<!-- ============ Pricing (preview) ============ -->
+<section class="block">
+  <div class="wrap">
+    <div class="head center reveal">
+      <span class="eyebrow">Цены</span>
+      <h2>Плати один раз — <span class="grad">пользуйся всегда.</span></h2>
+      <p>Бессрочный доступ под любые задачи: в одиночку, командой или для целой группы Roblox. Бесплатный пробный период без банковской карты.</p>
+    </div>
+    <div style="margin-bottom:40px"><div class="noai reveal">
+      <div class="i">🔌</div>
+      <div><h3>VibeBlox не предоставляет ИИ.</h3>
+        <p>Он заставляет работать вместе <b>ИИ, которые у тебя уже есть, по твоим собственным подпискам</b>: Claude Code — по подписке Claude, Codex — по подписке ChatGPT, или бесплатный локальный ИИ на твоём ПК. <b>Цены VibeBlox не включают никакую подписку на ИИ</b>, и VibeBlox ничего не берёт с твоих токенов.</p>
+        <div class="apps"><span class="chip">Claude Code · твоя подписка Claude</span><span class="chip">Codex · твоя подписка ChatGPT</span><span class="chip">Локальный ИИ · бесплатно</span></div></div>
+    </div></div>
+    <div class="plans" data-plans="teaser"></div>
+    <p class="center reveal" style="text-align:center;margin-top:30px"><a class="btn" href="pricing.html">Сравнить все тарифы →</a></p>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="block tight">
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <img class="floaty" src="../assets/icone.png" alt="" style="left:6%;top:18%">
+      <img class="floaty" src="../assets/icone.png" alt="" style="right:7%;bottom:16%;width:48px;animation-delay:-3s">
+      <span class="eyebrow">Готов?</span>
+      <h2>Открой проект. <span class="grad">Команда уже ждёт.</span></h2>
+      <p>Крошечный файл на 3 КБ скачивает и проверяет VibeBlox, а затем устанавливает его в выбранную папку. Без прав администратора и без установки Python.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <a class="btn primary big" href="download.html">Скачать для Windows</a>
+        <a class="btn big" href="guide.html">Читать руководство</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<script src="../js/lang.js"></script>
+<script src="../js/data.js"></script>
+<script src="../js/mock.js"></script>
+<script src="../js/site.js"></script>
+<script src="../js/plans.js"></script>
+<script src="../js/reviews.js"></script>
+<script type="module" src="../js/qg.js"></script>
+</body>
+</html>

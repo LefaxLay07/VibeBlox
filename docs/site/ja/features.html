@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add('js')</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>機能 · VibeBlox</title>
+<meta name="description" content="AI エージェント、仕事を割り振るリーダー、3D の本部、ワークショップ、ライブラリ、Roblox Studio でのテスト、マイゲームの統計、Discord 告知、スマホアプリ、音声入力。VibeBlox のすべて。">
+<meta name="theme-color" content="#131210">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+<style>
+.sheet{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:18px;font-size:13px}
+.sheet .avbig{border-radius:16px;background:radial-gradient(circle at 50% 70%,#2c2622,#171513);display:grid;place-items:end center;padding-bottom:14px;position:relative;height:210px}
+.mini-av{position:relative;width:62px;height:150px}
+.mini-av .h{position:absolute;left:15px;top:0;width:32px;height:30px;border-radius:10px;background:var(--skin,#f5cd30)}
+.mini-av .h::before,.mini-av .h::after{content:"";position:absolute;top:10px;width:4px;height:7px;border-radius:2px;background:#141414}
+.mini-av .h::before{left:9px}.mini-av .h::after{right:9px}
+.mini-av .t{position:absolute;left:6px;top:32px;width:50px;height:46px;border-radius:7px;background:var(--shirt,#d97757)}
+.mini-av .a{position:absolute;top:32px;width:13px;height:48px;border-radius:6px;background:var(--shirt,#d97757)}
+.mini-av .a.l{left:-8px;transform:rotate(8deg)}.mini-av .a.r{right:-8px;transform:rotate(-8deg)}
+.mini-av .g{position:absolute;top:80px;width:24px;height:58px;border-radius:6px;background:var(--pants,#27292c)}
+.mini-av .g.l{left:6px}.mini-av .g.r{right:6px}
+.mini-av .cap{position:absolute;left:12px;top:-6px;width:38px;height:13px;border-radius:10px 10px 3px 3px;background:var(--hat,#c4281c)}
+.field{display:flex;justify-content:space-between;gap:10px;padding:7px 10px;border-radius:10px;background:rgba(10,9,8,.55);border:1px solid var(--glass-line);margin-bottom:6px}
+.field span{color:var(--faint)}
+.swatches{display:flex;gap:5px}.swatches i{width:18px;height:18px;border-radius:6px;cursor:pointer;border:2px solid transparent}
+.swatches i.on{border-color:#fff}
+.devices{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.devices span{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--glass-line);color:var(--muted);cursor:pointer}
+.devices span.on{background:rgba(255,255,255,.08);color:var(--text)}
+.uiprev{border-radius:12px;background:linear-gradient(#5aa6e6,#a9d6f5 60%,#4b974b 60%);position:relative;height:220px;transition:width .4s,height .4s;margin:0 auto;overflow:hidden;border:1px solid var(--line)}
+.uiprev .shop{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76%;background:#1d1a17;border-radius:14px;border:3px solid #f5cd30;padding:10px;color:#fff;box-shadow:0 8px 0 rgba(0,0,0,.25)}
+.uiprev .shop b{font:700 15px var(--display);display:block;text-align:center;margin-bottom:8px}
+.uiprev .cards{display:flex;gap:6px}
+.uiprev .cards i{flex:1;height:54px;border-radius:9px;font-style:normal;display:grid;place-items:center;font-size:22px;transition:transform .2s}
+.uiprev .cards i:hover{transform:scale(1.08)}
+.journal{font-family:Consolas,monospace;font-size:12.5px;line-height:1.9;background:var(--term);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.journal .lab{display:inline-block;min-width:76px;text-align:center;font-size:10.5px;padding:0 6px;border-radius:6px;margin-right:8px;font-weight:700}
+.journal .lab.s{background:rgba(114,217,223,.15);color:var(--cyan)}.journal .lab.c{background:rgba(189,175,227,.15);color:var(--lilac)}
+.journal .lab.u{background:rgba(240,155,115,.15);color:var(--orange)}.journal .lab.d{background:rgba(161,201,155,.15);color:var(--green)}
+.journal .tm{color:var(--faint);margin-right:8px}
+.journal div{opacity:0;transform:translateX(-8px);transition:.4s}
+.drawn .journal div,.journal.drawn div{opacity:1;transform:none}
+.comfort{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.comfort .card{padding:24px}
+.comfort .card p{color:var(--muted);font-size:15px;margin:0}
+.comfort .e{font-size:26px;margin-bottom:10px}
+@media (max-width:900px){.comfort{grid-template-columns:1fr}.sheet{grid-template-columns:1fr}}
+</style>
+<link rel="alternate" hreflang="en" href="https://lefaxlay07.github.io/VibeBlox/site/features.html">
+<link rel="alternate" hreflang="fr" href="https://lefaxlay07.github.io/VibeBlox/site/fr/features.html">
+<link rel="alternate" hreflang="es" href="https://lefaxlay07.github.io/VibeBlox/site/es/features.html">
+<link rel="alternate" hreflang="ru" href="https://lefaxlay07.github.io/VibeBlox/site/ru/features.html">
+<link rel="alternate" hreflang="zh-CN" href="https://lefaxlay07.github.io/VibeBlox/site/zh/features.html">
+<link rel="alternate" hreflang="ja" href="https://lefaxlay07.github.io/VibeBlox/site/ja/features.html">
+<link rel="alternate" hreflang="x-default" href="https://lefaxlay07.github.io/VibeBlox/site/features.html">
+<script>(function(){try{var s=localStorage.getItem('vb-lang'),c='ja';if(s&&s!==c&&/^(en|fr|es|ru|zh|ja)$/.test(s)){var f=location.pathname.split('/').pop()||'index.html';location.replace('../'+(s==='en'?'':s+'/')+f+location.search+location.hash)}}catch(e){}})()</script>
+</head>
+<body data-page="features">
+<main id="main">
+
+<header class="page-head">
+  <div class="wrap">
+    <span class="eyebrow reveal">機能</span>
+    <h1 class="reveal d1">Roblox ゲームを<span class="grad">世に出すためのすべて。</span></h1>
+    <p class="lead reveal d2">VibeBlox は、AI プログラムを本物の開発チームに変える Windows アプリです。それぞれに役割、机、ツールがあり、リーダーがまとめます。</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="subnav" aria-label="機能">
+    <a href="#agents">エージェント</a><a href="#hq">3D 本部</a><a href="#workshop">ワークショップ</a><a href="#library">ライブラリ</a><a href="#studio">Studio</a>
+    <a href="#mygame">マイゲーム</a><a href="#discord">Discord</a><a href="#phone">スマホ</a><a href="#dictation">音声入力</a><a href="#team">チーム</a><a href="#more">その他</a>
+  </nav>
+
+  <!-- Agents -->
+  <section class="feature" id="agents">
+    <div class="copy reveal">
+      <span class="eyebrow">エージェントとリーダー</span>
+      <h2>チャットではなく、<span class="grad">本物のチーム。</span></h2>
+      <p>各エージェントは、あなたがすでに持っている AI プログラム（Claude Code、Codex、OpenCode。契約はあなた自身のもの。VibeBlox は AI を提供しません）で、パネル、会話、本物のターミナルを持ちます。リーダーが依頼を受けて分け、適したチームに任せます。コードは Claude のエージェントに、グラフィックは Codex のエージェントに。</p>
+      <ul class="checks"><li>読みやすい会話<span>：メッセージ、まとめられた操作、画像、チェック式の質問</span></li><li>エージェントごとのモデルと推論の強さ<span>。会話を失わずに変更可能</span></li><li>報告はたたまれ<span>、「完了した作業」のまとめは 1 通だけ</span></li><li>単独エージェントモード<span>でトークンを節約</span></li><li>トークンの集計<span>をエージェント別・依頼別に</span></li></ul>
+    </div>
+    <div class="reveal d1"><div data-mock="agents chef" data-active="chef"></div></div>
+  </section>
+
+  <!-- HQ -->
+  <section class="feature flip" id="hq">
+    <div class="copy reveal">
+      <span class="eyebrow">3D 本部</span>
+      <h2>あなたのオフィスを、<span class="grad">ブロックで。</span></h2>
+      <p>エージェントはチームごとに机で働き、アバターの服装はあなたが選びます。誰が作業中で、誰が考え中で、誰が Studio の順番待ちかがひと目でわかります。下のミッションバーから、リーダーや名指しのエージェントにタスクを送れます。</p>
+      <ul class="checks"><li>エージェント設定<span>：名前、役割、指示、肌、服装、アクセサリー、または 🎲 ランダム</span></li><li>チーム<span>：ゲームプレイ、グラフィック、モデリング…自動採用も</span></li><li>壁のスクリーン<span>にオンラインのプレイヤーと 1 日の動き</span></li></ul>
+    </div>
+    <div class="reveal d1">
+      <div class="window">
+        <div class="win-title"><img src="../assets/favicon.png" alt=""> 本部 · エージェント設定<span class="ctl"><i>—</i><i>▢</i><i>✕</i></span></div>
+        <div class="sheet" data-sheet>
+          <div class="avbig"><div class="mini-av" style="--skin:#eac4a3;--shirt:#0d69ac;--pants:#27292c;--hat:#d97757"><span class="cap"></span><span class="a l"></span><span class="a r"></span><span class="t"></span><span class="h"></span><span class="g l"></span><span class="g r"></span></div>
+            <span class="chip" style="position:absolute;top:10px;left:10px"><span class="ph working"></span> 作業中</span></div>
+          <div>
+            <div class="field"><span>名前</span><b data-f="name">Gabin</b></div>
+            <div class="field"><span>役割</span><b data-f="role">ゲームプレイ担当</b></div>
+            <div class="field"><span>肌</span><span class="swatches" data-k="skin"><i style="background:#f5cd30"></i><i class="on" style="background:#eac4a3"></i><i style="background:#b07b56"></i><i style="background:#7c5236"></i></span></div>
+            <div class="field"><span>トップス</span><span class="swatches" data-k="shirt"><i class="on" style="background:#0d69ac"></i><i style="background:#c4281c"></i><i style="background:#4b974b"></i><i style="background:#8c7ae6"></i></span></div>
+            <div class="field"><span>アクセサリー</span><span class="swatches" data-k="hat"><i class="on" style="background:#d97757"></i><i style="background:#27292c"></i><i style="background:#f2f3f3"></i><i style="background:#18a9a7"></i></span></div>
+            <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn small" data-shuffle>🎲 ランダム</button><span class="btn small primary">💾 保存</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Workshop -->
+  <section class="feature" id="workshop">
+    <div class="copy reveal">
+      <span class="eyebrow">ワークショップ</span>
+      <h2>書いて、答えて、<span class="grad">できあがり。</span></h2>
+      <p>作りたいものを選んでアイデアを書くと、AI が選択肢付きの質問を 2〜5 個します（スタイル、サイズ、プロジェクト内の既存テクスチャ）。専用エージェントがチームの邪魔をせずにすべて作り、あなたは各ステップを見守れます。</p>
+      <ul class="checks"><li>Blender でモデルを制作<span>。参考写真から、まっすぐ、テクスチャ付き、1 ファイルで</span></li><li>UI はパーツごとに分けて<span>、ゲーム内できれいに組み立て</span></li><li>モデルを右クリック<span>：アニメーション、サウンド追加、テクスチャ変更、完成オブジェクト化</span></li><li>Studio へ送る<span>。完成したらワンクリック</span></li></ul>
+    </div>
+    <div class="reveal d1"><div data-mock="screen:atelier"></div></div>
+  </section>
+
+  <!-- Library -->
+  <section class="feature flip" id="library">
+    <div class="copy reveal">
+      <span class="eyebrow">ライブラリ</span>
+      <h2>ゲームに入る前に、<span class="grad">すべて確認。</span></h2>
+      <p>完成オブジェクト、画像、3D モデル、アニメーション、サウンド、UI、テスト動画。エージェントの作品はすべてここに届き、新着には「+N」のバッジが付きます。UI ラボは Roblox のレイアウト規則で PC・スマホ・タブレット・コンソールを再現します。</p>
+      <ul class="checks"><li>3D ビューア<span>：回転、スタッド単位のスケール、アニメーション、手に持つオブジェクト</span></li><li>ゲームの UI をキャプチャ<span>：Play テスト中にホバーやクリックも含めて</span></li><li>「↻ 作り直す」<span>はコピーを増やさずに置き換え</span></li></ul>
+    </div>
+    <div class="reveal d1">
+      <div class="window"><div class="win-body" style="height:auto;padding:16px">
+        <div class="devices" data-devices><span class="on" data-w="100%" data-h="220px">🖥 PC</span><span data-w="46%" data-h="300px">📱 スマホ</span><span data-w="74%" data-h="250px">📟 タブレット</span><span data-w="100%" data-h="200px">🎮 コンソール</span></div>
+        <div class="uiprev" style="width:100%"><div class="shop"><b>🥚 タマゴショップ</b><div class="cards"><i style="background:#4b974b">🥚</i><i style="background:#0d69ac">💎</i><i style="background:#c8541a">👑</i></div></div></div>
+        <div style="display:flex;justify-content:space-between;gap:8px;margin-top:10px;font-size:12px;color:var(--muted)"><span>shop.ui.json · ✓ Hugo が承認</span><span style="color:var(--green)">問題 0 件</span></div>
+        <div style="margin-top:14px" data-mock="screen:library"></div>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- Studio -->
+  <section class="feature" id="studio">
+    <div class="copy reveal">
+      <span class="eyebrow">Roblox Studio</span>
+      <h2><span class="grad">本物のプレイヤー</span>のようにテスト。</h2>
+      <p>Rojo がファイルを Studio に送り、VibeBlox プラグインでエージェントがプレイスの読み取り、コード実行、Play の起動、クリック、入力、移動、録画を行います。すべてバックグラウンドで、Studio を最小化していてもマウスとキーボードはあなたのものです。</p>
+      <ul class="checks"><li>Studio に入るのは一度にひとり<span>。ほかは順番待ち</span></li><li>テスト動画<span>：ステップごとのチャプター付きでライブラリに</span></li><li>マップチェック<span>：重なりなし、浮きなし、スポーン地点も確保</span></li><li>Luau の型チェック<span>をテスト前に毎回</span></li></ul>
+    </div>
+    <div class="reveal d1"><div data-mock="screen:studio"></div></div>
+  </section>
+
+  <!-- My game -->
+  <section class="feature flip" id="mygame">
+    <div class="copy reveal">
+      <span class="eyebrow">マイゲーム &amp; すべてのゲーム</span>
+      <h2>あなたの数字と、<span class="grad">その理由。</span></h2>
+      <p>ワンクリックでゲームに追加するモジュールが、大切な数字を計測します。リアルタイムのプレイヤー、CCU、初回セッション、D1/D7/D30 リテンション、収益、デバイス、国、レビュー。「すべてのゲーム」がまとめて、うまくいっていない点を知らせます。</p>
+      <ul class="checks"><li>どの数字にも「なぜ？」<span>：リーダーがデータとコードを調査</span></li><li>チームで共有する目標<span>。達成したら通知</span></li><li>週間レビュー<span>を毎週月曜にリーダーが執筆</span></li><li>競合の追跡<span>と、公開に最適な時間帯</span></li></ul>
+    </div>
+    <div class="reveal d1"><div data-mock="screen:game" class="drawable"></div></div>
+  </section>
+
+  <!-- Discord -->
+  <section class="feature" id="discord">
+    <div class="copy reveal">
+      <span class="eyebrow">Discord</span>
+      <h2>コミュニティに届け、<span class="grad">舵取りはチームが。</span></h2>
+      <p>新バージョンの公開、プレイヤー数の記録、目標達成。プロジェクトの Discord エージェントが、プレイヤーの言語で画像付きの告知文を書きます。チームが承認・予約・修正依頼・却下を決め、承認なしには何も送られません。</p>
+      <ul class="checks"><li>あなた専用のボット<span>。すべてのサーバー、すべてのゲームで</span></li><li>本文中に画像を配置<span>、チャンネルへのリンクも</span></li><li>デフォルトでメンションなし<span>：@everyone は選んだときだけ</span></li></ul>
+    </div>
+    <div class="reveal d1">
+      <div class="card" style="padding:16px">
+        <div class="dframe">
+          <div class="who"><img src="../assets/icone.png" alt=""><b>VibeBlox</b><span class="botb">BOT</span><span style="color:#949ba4;font-size:12px">今日 18:00</span></div>
+          <div class="box">
+            <span class="ment">@プレイヤー</span>
+            <h4>🥚 アップデート 14：タマゴショップ登場！</h4>
+            <div>集められるレアリティは 3 種類。<b>レジェンダリー</b>のタマゴは 20 回に 1 回しか出ません。</div>
+            <div class="gal"><i></i><i></i></div>
+            <div>全リストは <span class="ment">#アップデート</span> へ。</div>
+            <div style="color:#949ba4;font-size:12px;margin-top:10px">Pelle Mania</div>
+          </div>
+        </div>
+        <div class="review"><span class="y">✓ 承認して送信</span><span>🕒 予約</span><span>✏️ 修正を依頼</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Phone -->
+  <section class="feature flip" id="phone">
+    <div class="copy reveal">
+      <span class="eyebrow">スマホアプリ</span>
+      <h2>本部を<span class="grad">ポケットに。</span></h2>
+      <p>ホーム画面に追加するアプリで、あなた自身の GitHub アカウントを通じて PC とつながります。リーダーの画像付きまとめを受け取り、選択式の質問に答え、新しいタスクや写真を送り、ゲームをリアルタイムで追えます。</p>
+      <ul class="checks"><li>通知<span>：完了、質問、ゲームのアラート</span></li><li>リアルタイム統計<span>：プレイ中の人数、CCU、目標、レビュー</span></li><li>サーバー不要<span>：すべてあなたのプライベートリポジトリ経由</span></li></ul>
+    </div>
+    <div class="reveal d1">
+      <div class="phone"><div class="scr">
+        <div class="top"><img src="../assets/icone.png" alt=""><b>VibeBlox</b><span style="margin-left:auto;color:var(--green);font-size:11px">● 214 人プレイ中</span></div>
+        <div style="padding-top:10px"><div class="push"><b>✅ Margaux：完了した作業</b><div class="muted" style="font-size:11.5px">Pelle Mania · ショップ完成、Play テスト OK</div></div></div>
+        <div class="list">
+          <div class="conv"><span class="ic" style="background:linear-gradient(135deg,#c8541a,#f5cd30)">📊</span><div><b>統計</b><small>2 ゲーム · 214 人プレイ中</small></div></div>
+          <div class="conv"><span class="ic" style="background:linear-gradient(135deg,#c8541a,#f5cd30)">P</span><div><b>Pelle Mania</b><small>Margaux：まとめができました</small></div><span class="n">2</span></div>
+          <div class="conv"><span class="ic" style="background:linear-gradient(135deg,#18a9a7,#8fc6ee)">G</span><div><b>Gem Rush Tycoon</b><small>❓ VIP パスの価格は？</small></div><span class="n">1</span></div>
+          <div class="conv"><span class="ic" style="background:#3a3530">📱</span><div><b>全般</b><small>あなた：夜モードを追加して</small></div></div>
+        </div>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- Dictation -->
+  <section class="feature" id="dictation">
+    <div class="copy reveal">
+      <span class="eyebrow">音声入力</span>
+      <h2>Ctrl + Space を押したまま、<span class="grad">話すだけ。</span></h2>
+      <p>音声入力は PC 上で動き、英語とフランス語を Roblox の専門用語まじりでも理解します。話の区切りごとに書き出し、句読点や大文字も正しく入れます。VibeBlox のどの入力欄でも使えます。</p>
+      <ul class="checks"><li>オンラインには何も送りません<span>：モデルはグラフィックカードで動作</span></li><li>あなたの修正を記憶<span>。ゲーム内の固有名詞もばっちり</span></li></ul>
+    </div>
+    <div class="reveal d1" style="text-align:center">
+      <div class="card" style="padding:30px">
+        <span class="pill"><span class="dotc"></span><span class="bars"><i style="--h:30;--d:1"></i><i style="--h:60;--d:2"></i><i style="--h:90;--d:3"></i><i style="--h:50;--d:4"></i><i style="--h:100;--d:5"></i><i style="--h:70;--d:6"></i><i style="--h:40;--d:7"></i><i style="--h:85;--d:8"></i><i style="--h:55;--d:9"></i><i style="--h:35;--d:10"></i><i style="--h:65;--d:11"></i></span><span class="dotc"></span></span>
+        <div class="typed" style="text-align:left" data-typed="ショップでシャベルを買うための RemoteEvent を追加して、DataStore を確認して。プレイヤーが宝箱を開けたら、勝利の効果音を鳴らして。"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="feature flip" id="team">
+    <div class="copy reveal">
+      <span class="eyebrow">みんなで作る</span>
+      <h2>チーム全員が、<span class="grad">いつも同期。</span></h2>
+      <p>プロジェクトを GitHub リポジトリに連携すると、VibeBlox が 10 秒ごとに作業を保存し、チームメイトの変更を取り込み、あなたの変更を送ります。プロジェクトページのライブログですべてがわかり、Team Create にも対応しています。</p>
+      <ul class="checks"><li>競合は通知<span>。黙って上書きしません</span></li><li>目標、レビュー、告知を<span>チームで共有</span></li><li>閲覧者ごとのキュー<span>で、全員がリアルタイム統計を見られる</span></li></ul>
+    </div>
+    <div class="reveal d1">
+      <div class="journal drawable">
+        <div style="transition-delay:.1s"><span class="tm">21:04:12</span><span class="lab s">START</span>rojo serve · port 34872</div>
+        <div style="transition-delay:.4s"><span class="tm">21:04:15</span><span class="lab s">STUDIO</span>Pelle Mania 接続済み</div>
+        <div style="transition-delay:.7s"><span class="tm">21:09:40</span><span class="lab c">COMMIT</span>Gabin · EggService.luau</div>
+        <div style="transition-delay:1s"><span class="tm">21:09:41</span><span class="lab u">送信 ↑</span>3 ファイル · 最新</div>
+        <div style="transition-delay:1.3s"><span class="tm">21:12:03</span><span class="lab d">受信 ↓</span>Paul · shop.ui.json, egg.blend</div>
+        <div style="transition-delay:1.6s"><span class="tm">21:12:03</span><span class="lab d">最新</span>main · a41f9c2</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- And more -->
+<section class="block tight" id="more" style="scroll-margin-top:150px">
+  <div class="wrap">
+    <div class="head center reveal">
+      <span class="eyebrow">その他</span>
+      <h2>すべてを変える<span class="grad">小さなこだわり。</span></h2>
+    </div>
+    <div class="comfort">
+      <div class="card spot reveal"><div class="e">🔔</div><h3>役立つ通知</h3><p>通知するのはリーダーだけ。元の依頼と完了内容付きで、カードからそのまま返信できます。</p></div>
+      <div class="card spot reveal d1"><div class="e">⭕</div><h3>契約残量ゲージ</h3><p>ウィンドウ上部の 2 つのリングで、Claude と ChatGPT の残りがわかります。</p></div>
+      <div class="card spot reveal d2"><div class="e">🗺️</div><h3>Graphify</h3><p>プロジェクトのコードの地図。エージェントが全部読み直さずに迷わず進めます。</p></div>
+      <div class="card spot reveal"><div class="e">📝</div><h3>フォルダー分けのメモ</h3><p>ゲームの記憶。あなたとエージェントが読み書きします。</p></div>
+      <div class="card spot reveal d1"><div class="e">🛟</div><h3>クラッシュからの復帰</h3><p>VibeBlox が自動で再起動し、プロジェクトを開き直し、エージェントを作業に戻します。</p></div>
+      <div class="card spot reveal d2"><div class="e">⬆️</div><h3>ワンクリックで更新</h3><p>ダウンロード、検証、インストール。そしてすべて元どおりに開きます。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block tight">
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <h2>チームを結成する準備はできた？</h2>
+      <p>14 日間の無料体験。クレジットカード不要。</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn primary big" href="download.html">ダウンロード</a><a class="btn big" href="pricing.html">料金を見る</a></div>
+    </div>
+  </div>
+</section>
+
+</main>
+<script src="../js/lang.js"></script>
+<script src="../js/data.js"></script>
+<script src="../js/mock.js"></script>
+<script src="../js/site.js"></script>
+<script>
+// Sub-navigation follows the section being read.
+(function () {
+  const links = [...document.querySelectorAll('.subnav a')];
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    links.forEach(a => {
+      const on = a.getAttribute('href') === '#' + e.target.id;
+      a.classList.toggle('on', on);
+      if (on) a.scrollIntoView({block: 'nearest', inline: 'center'});
+    });
+  }), {rootMargin: '-40% 0px -55% 0px'});
+  document.querySelectorAll('.feature[id],#more').forEach(s => io.observe(s));
+
+  // Agent sheet: swatches and the random button.
+  const sheet = document.querySelector('[data-sheet]'), av = sheet.querySelector('.mini-av');
+  const NAMES = [
+    ['Gabin', {en: 'Gameplay scripter', fr: 'Scripteur gameplay', es: 'Programador de gameplay', ru: 'Скриптер геймплея', zh: '玩法脚本', ja: 'ゲームプレイ担当'}],
+    ['Léa', {en: '3D modeler', fr: 'Modeleuse 3D', es: 'Modeladora 3D', ru: '3D-моделлер', zh: '3D 建模师', ja: '3D モデラー'}],
+    ['Hugo', {en: 'UI designer', fr: 'Graphiste UI', es: 'Diseñador de UI', ru: 'UI-дизайнер', zh: 'UI 设计师', ja: 'UI デザイナー'}],
+    ['Iris', {en: 'Animations', fr: 'Animations', es: 'Animaciones', ru: 'Анимации', zh: '动画', ja: 'アニメーション'}],
+    ['Oscar', {en: 'Tester', fr: 'Testeur', es: 'Tester', ru: 'Тестировщик', zh: '测试员', ja: 'テスター'}],
+    ['Nina', {en: 'Sound and music', fr: 'Sons et musique', es: 'Sonido y música', ru: 'Звук и музыка', zh: '音效与音乐', ja: 'サウンドと音楽'}]];
+  const pick = (k, el) => { el.parentElement.querySelectorAll('i').forEach(i => i.classList.toggle('on', i === el)); av.style.setProperty('--' + k, el.style.background); };
+  sheet.querySelectorAll('.swatches i').forEach(i => i.addEventListener('click', () => pick(i.parentElement.dataset.k, i)));
+  sheet.querySelector('[data-shuffle]').addEventListener('click', () => {
+    sheet.querySelectorAll('.swatches').forEach(s => { const all = s.querySelectorAll('i'); pick(s.dataset.k, all[Math.floor(Math.random() * all.length)]); });
+    const [n, r] = NAMES[Math.floor(Math.random() * NAMES.length)];
+    sheet.querySelector('[data-f=name]').textContent = n; sheet.querySelector('[data-f=role]').textContent = L(r);
+  });
+
+  // Interface lab: device switch.
+  const prev = document.querySelector('.uiprev');
+  document.querySelectorAll('[data-devices] span').forEach(s => s.addEventListener('click', () => {
+    s.parentElement.querySelectorAll('span').forEach(x => x.classList.toggle('on', x === s));
+    prev.style.width = s.dataset.w; prev.style.height = s.dataset.h;
+  }));
+
+  // Dictation: the sentence writes itself, phrase by phrase, when visible (word by word, or a few characters for Chinese and Japanese).
+  const box = document.querySelector('[data-typed]'), text = box.dataset.typed;
+  const spaced = !/^(zh|ja)/.test(document.documentElement.lang);
+  let started = false;
+  const run = async () => {
+    for (;;) {
+      box.innerHTML = '<span class="caret"></span>';
+      let out = '';
+      for (const part of text.split(spaced ? /(?<=[,.]) / : /(?<=[，。、])/)) {
+        const bits = spaced ? part.split(' ') : part.match(/.{1,3}/gu) || [];
+        for (const w of bits) {
+          out += (out && spaced ? ' ' : '') + w;
+          box.textContent = out; box.insertAdjacentHTML('beforeend', '<span class="caret"></span>');
+          await new Promise(r => setTimeout(r, 90 + Math.random() * 120));
+        }
+        await new Promise(r => setTimeout(r, 700));
+      }
+      await new Promise(r => setTimeout(r, 3500));
+    }
+  };
+  new IntersectionObserver(es => { if (es[0].isIntersecting && !started) { started = true; run(); } }).observe(box);
+})();
+</script>
+</body>
+</html>

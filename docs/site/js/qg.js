@@ -10,6 +10,7 @@ const feedBox = document.querySelector('.feed');
 const form = document.querySelector('#mission');
 const input = form && form.querySelector('input');
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const L = window.VBL.L;
 
 let renderer;
 try {
@@ -123,9 +124,12 @@ function screenMaterial(i) {
 
 // ---------- Poles, desks, agents ----------
 const POLES = [
-  {name: 'GAMEPLAY', sub: 'Scripts et logique', color: '#0d69ac', x: -15},
-  {name: 'GRAPHISME', sub: 'Interfaces et images', color: '#8c7ae6', x: 0},
-  {name: 'MODÉLISATION', sub: 'Blender et animations', color: '#4b974b', x: 15}];
+  {name: L({en: 'GAMEPLAY', fr: 'GAMEPLAY', es: 'GAMEPLAY', ru: 'ГЕЙМПЛЕЙ', zh: '玩法', ja: 'ゲームプレイ'}),
+   sub: L({en: 'Scripts and logic', fr: 'Scripts et logique', es: 'Scripts y lógica', ru: 'Скрипты и логика', zh: '脚本与逻辑', ja: 'スクリプトとロジック'}), color: '#0d69ac', x: -15},
+  {name: L({en: 'GRAPHICS', fr: 'GRAPHISME', es: 'GRÁFICOS', ru: 'ГРАФИКА', zh: '美术', ja: 'グラフィック'}),
+   sub: L({en: 'Interfaces and images', fr: 'Interfaces et images', es: 'Interfaces e imágenes', ru: 'Интерфейсы и изображения', zh: '界面与图片', ja: 'UI と画像'}), color: '#8c7ae6', x: 0},
+  {name: L({en: 'MODELING', fr: 'MODÉLISATION', es: 'MODELADO', ru: 'МОДЕЛИРОВАНИЕ', zh: '建模', ja: 'モデリング'}),
+   sub: L({en: 'Blender and animations', fr: 'Blender et animations', es: 'Blender y animaciones', ru: 'Blender и анимации', zh: 'Blender 与动画', ja: 'Blender とアニメーション'}), color: '#4b974b', x: 15}];
 const SEAT = 3.05, PATH_Z = 5.6;
 
 function chair(x, z, facing) {
@@ -169,12 +173,31 @@ const lamp = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.25, 0.1), new THREE.Mes
 lamp.position.set(-25, 4.2, -9.29); scene.add(lamp);
 
 const AGENTS = [
-  {name: 'Gabin', role: 'Gameplay', pole: 0, side: -1, shirt: '#0d69ac', pants: '#27292c', skin: '#eac4a3', hat: 'headphones', hatColor: '#d97757', job: 'Modifie le script serveur', did: 'logique serveur et sauvegarde des données'},
-  {name: 'Nathan', role: 'Testeur', pole: 0, side: 1, shirt: '#18a9a7', pants: '#636162', skin: '#b07b56', hat: 'cap', hatColor: '#c4281c', job: 'Joue un test dans Studio', studio: true, did: 'test Play complet, filmé (0 problème)'},
-  {name: 'Hugo', role: 'Graphiste UI', pole: 1, side: -1, shirt: '#8c7ae6', pants: '#27292c', skin: '#f5cd30', hat: 'beanie', hatColor: '#f09b73', job: 'Construit l’interface dans le labo', did: 'interface vérifiée sur PC et téléphone'},
-  {name: 'Chloé', role: 'Images', pole: 1, side: 1, shirt: '#b1569b', pants: '#0d69ac', skin: '#d7a77f', hat: 'hair', hatColor: '#4e3424', job: 'Génère les images avec Codex', did: 'icône et miniatures dans le style du jeu'},
-  {name: 'Léa', role: 'Modeleuse 3D', pole: 2, side: -1, shirt: '#4b974b', pants: '#7c5c46', skin: '#eac4a3', hat: 'glasses', hatColor: '#222', job: 'Construit le modèle dans Blender', did: 'modèle 3D texturé, importé dans Studio'},
-  {name: 'Sacha', role: 'Animations', pole: 2, side: 1, shirt: '#da8541', pants: '#27292c', skin: '#7c5236', hat: 'none', job: 'Anime le modèle', studio: true, did: 'animation en boucle, vérifiée en jeu'}];
+  {name: 'Gabin', pole: 0, side: -1, shirt: '#0d69ac', pants: '#27292c', skin: '#eac4a3', hat: 'headphones', hatColor: '#d97757',
+   role: {en: 'Gameplay', fr: 'Gameplay', es: 'Gameplay', ru: 'Геймплей', zh: '玩法', ja: 'ゲームプレイ'},
+   job: {en: 'Edits the server script', fr: 'Modifie le script serveur', es: 'Modifica el script del servidor', ru: 'Правит серверный скрипт', zh: '修改服务器脚本', ja: 'サーバースクリプトを編集'},
+   did: {en: 'server logic and data saving', fr: 'logique serveur et sauvegarde des données', es: 'lógica del servidor y guardado de datos', ru: 'серверная логика и сохранение данных', zh: '服务器逻辑与数据保存', ja: 'サーバーロジックとデータ保存'}},
+  {name: 'Nathan', pole: 0, side: 1, shirt: '#18a9a7', pants: '#636162', skin: '#b07b56', hat: 'cap', hatColor: '#c4281c', studio: true,
+   role: {en: 'Tester', fr: 'Testeur', es: 'Tester', ru: 'Тестировщик', zh: '测试员', ja: 'テスター'},
+   job: {en: 'Plays a test in Studio', fr: 'Joue un test dans Studio', es: 'Juega una prueba en Studio', ru: 'Проводит тест в Studio', zh: '在 Studio 中进行测试', ja: 'Studio でテストプレイ'},
+   did: {en: 'full Play test, recorded (0 problems)', fr: 'test Play complet, filmé (0 problème)', es: 'prueba Play completa, grabada (0 problemas)', ru: 'полный Play-тест с видео (0 проблем)', zh: '完整 Play 测试，已录像（0 个问题）', ja: 'Play テストを最後まで録画（問題 0 件）'}},
+  {name: 'Hugo', pole: 1, side: -1, shirt: '#8c7ae6', pants: '#27292c', skin: '#f5cd30', hat: 'beanie', hatColor: '#f09b73',
+   role: {en: 'UI designer', fr: 'Graphiste UI', es: 'Diseñador de UI', ru: 'UI-дизайнер', zh: 'UI 设计师', ja: 'UI デザイナー'},
+   job: {en: 'Builds the interface in the lab', fr: 'Construit l’interface dans le labo', es: 'Construye la interfaz en el laboratorio', ru: 'Собирает интерфейс в лаборатории', zh: '在实验室搭建界面', ja: 'ラボで UI を組み立て'},
+   did: {en: 'interface checked on PC and phone', fr: 'interface vérifiée sur PC et téléphone', es: 'interfaz revisada en PC y móvil', ru: 'интерфейс проверен на ПК и телефоне', zh: '界面已在电脑和手机上检查', ja: 'UI を PC とスマホで確認'}},
+  {name: 'Chloé', pole: 1, side: 1, shirt: '#b1569b', pants: '#0d69ac', skin: '#d7a77f', hat: 'hair', hatColor: '#4e3424',
+   role: {en: 'Images', fr: 'Images', es: 'Imágenes', ru: 'Изображения', zh: '图片', ja: '画像'},
+   job: {en: 'Generates the images with Codex', fr: 'Génère les images avec Codex', es: 'Genera las imágenes con Codex', ru: 'Генерирует изображения в Codex', zh: '用 Codex 生成图片', ja: 'Codex で画像を生成'},
+   did: {en: 'icon and thumbnails in the game’s style', fr: 'icône et miniatures dans le style du jeu', es: 'icono y miniaturas al estilo del juego', ru: 'иконка и миниатюры в стиле игры', zh: '符合游戏风格的图标和缩略图', ja: 'ゲームのスタイルに合うアイコンとサムネイル'}},
+  {name: 'Léa', pole: 2, side: -1, shirt: '#4b974b', pants: '#7c5c46', skin: '#eac4a3', hat: 'glasses', hatColor: '#222',
+   role: {en: '3D modeler', fr: 'Modeleuse 3D', es: 'Modeladora 3D', ru: '3D-моделлер', zh: '3D 建模师', ja: '3D モデラー'},
+   job: {en: 'Builds the model in Blender', fr: 'Construit le modèle dans Blender', es: 'Construye el modelo en Blender', ru: 'Строит модель в Blender', zh: '在 Blender 中建模', ja: 'Blender でモデルを制作'},
+   did: {en: 'textured 3D model, imported into Studio', fr: 'modèle 3D texturé, importé dans Studio', es: 'modelo 3D texturizado, importado en Studio', ru: '3D-модель с текстурами, импортирована в Studio', zh: '带贴图的 3D 模型，已导入 Studio', ja: 'テクスチャ付き 3D モデルを Studio に取り込み'}},
+  {name: 'Sacha', pole: 2, side: 1, shirt: '#da8541', pants: '#27292c', skin: '#7c5236', hat: 'none', studio: true,
+   role: {en: 'Animations', fr: 'Animations', es: 'Animaciones', ru: 'Анимации', zh: '动画', ja: 'アニメーション'},
+   job: {en: 'Animates the model', fr: 'Anime le modèle', es: 'Anima el modelo', ru: 'Анимирует модель', zh: '为模型制作动画', ja: 'モデルを動かす'},
+   did: {en: 'looping animation, checked in game', fr: 'animation en boucle, vérifiée en jeu', es: 'animación en bucle, comprobada en el juego', ru: 'зацикленная анимация, проверена в игре', zh: '循环动画，已在游戏中验证', ja: 'ループアニメーション、ゲーム内で確認'}}];
+for (const a of AGENTS) { a.role = L(a.role); a.job = L(a.job); a.did = L(a.did); }
 
 function makeTag(a, chef) {
   const el = document.createElement('div');
@@ -209,7 +232,7 @@ function seatAgent(a, i) {
 AGENTS.forEach(seatAgent);
 
 // The chef: laptop desk at the back, facing the room.
-const CHEF = {name: 'Margaux', role: 'Cheffe', skin: '#f5cd30', shirt: '#d97757', pants: '#27292c', hat: 'crown', x: 0, z: -11};
+const CHEF = {name: 'Margaux', role: L({en: 'Lead', fr: 'Cheffe', es: 'Jefa', ru: 'Руководитель', zh: '主管', ja: 'リーダー'}), skin: '#f5cd30', shirt: '#d97757', pants: '#27292c', hat: 'crown', x: 0, z: -11};
 {
   CHEF.body = avatar({skin: CHEF.skin, shirt: CHEF.shirt, pants: CHEF.pants, hat: CHEF.hat});
   CHEF.body.root.position.set(CHEF.x, 0, CHEF.z);
@@ -222,7 +245,7 @@ const CHEF = {name: 'Margaux', role: 'Cheffe', skin: '#f5cd30', shirt: '#d97757'
   const ls = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 1.0), screenMaterial(0)); ls.position.set(0, 3.33, -7.66); ls.rotation.set(0.35, Math.PI, 0); scene.add(ls);
   CHEF.screen = ls.material.map;
   const board = new THREE.Mesh(new THREE.PlaneGeometry(10, 4.4), new THREE.MeshBasicMaterial({
-    map: signTexture(['SPRINT DE LA SEMAINE', 'Boutique d’œufs · v14 · Discord'], {w: 1024, h: 420, bg: '#f2f3f3', fg: '#27292c', accent: '#f09b73'}), toneMapped: false}));
+    map: signTexture([L({en: 'THIS WEEK’S SPRINT', fr: 'SPRINT DE LA SEMAINE', es: 'SPRINT DE LA SEMANA', ru: 'СПРИНТ НЕДЕЛИ', zh: '本周冲刺', ja: '今週のスプリント'}), L({en: 'Egg shop · v14 · Discord', fr: 'Boutique d’œufs · v14 · Discord', es: 'Tienda de huevos · v14 · Discord', ru: 'Магазин яиц · v14 · Discord', zh: '蛋商店 · v14 · Discord', ja: 'タマゴショップ · v14 · Discord'})], {w: 1024, h: 420, bg: '#f2f3f3', fg: '#27292c', accent: '#f09b73'}), toneMapped: false}));
   board.position.set(0, 7.6, -17.55); board.material.color.set('#e7e3dc'); scene.add(board);
   CHEF.home = {x: CHEF.x, z: CHEF.z};
   CHEF.phase = 'idle'; CHEF.pose = 'sit'; CHEF.t0 = 0;
@@ -306,13 +329,14 @@ function note(html, kind = '', ph = '') {
 }
 
 // ---------- Missions ----------
+// Who gets a part of the mission: keywords in the six languages of the site.
 const RULES = [
-  [/mod[eè]le|3d|blender|[ée]p[ée]e|arme|œuf|oeuf|objet|d[ée]cor|coffre|statue|v[ée]hicule|pet\b|animal/i, ['Léa']],
-  [/anim|danse|ouvre|ouverture|attaque|emote/i, ['Sacha']],
-  [/interface|\bui\b|bouton|boutique|menu|hud|[ée]cran|inventaire|shop/i, ['Hugo']],
-  [/ic[oô]ne|image|miniature|logo|affiche|banni[eè]re/i, ['Chloé']],
-  [/script|code|bug|donn[ée]es|sauvegarde|serveur|robux|achat|logique|boutique|syst[eè]me|qu[eê]te|niveau|classement/i, ['Gabin']],
-  [/test|teste|v[ée]rifie|t[ée]l[ée]phone|mobile|lag|plantage/i, ['Nathan']]];
+  [/mod[eè]l|3d|blender|[ée]p[ée]e|sword|weapon|arme|œuf|oeuf|egg|objet|object|d[ée]cor|coffre|chest|statue|v[ée]hic|pet\b|animal|espada|arma|huevo|cofre|objeto|veh[íi]culo|мод[еe]л|меч|оруж|яйц|сундук|предмет|модел|питом|剑|武器|蛋|宝箱|模型|物品|宠物|剣|武器|タマゴ|卵|宝箱|モデル|ペット/i, ['Léa']],
+  [/anim|danse|dance|baile|ouvre|ouverture|open|apertura|abr|attaque|attack|ataque|emote|анимац|танц|откр|атак|动画|舞|打开|开启|攻击|アニメ|ダンス|開|攻撃/i, ['Sacha']],
+  [/interface|\bui\b|bouton|button|bot[oó]n|boutique|shop|tienda|menu|men[uú]|hud|[ée]cran|screen|pantalla|inventaire|inventory|inventario|интерфейс|кнопк|магазин|меню|экран|инвентар|界面|按钮|商店|菜单|屏幕|背包|ショップ|ボタン|メニュー|画面|インベントリ/i, ['Hugo']],
+  [/ic[oô]n|image|imagen|miniat|thumbnail|logo|affiche|poster|banni[eè]re|banner|иконк|изображ|картин|миниатюр|логотип|баннер|图标|图片|缩略图|海报|横幅|アイコン|画像|サムネ|ロゴ|バナー/i, ['Chloé']],
+  [/script|code|c[oó]digo|bug|donn[ée]es|data|datos|sauvegarde|save|guardad|serveur|server|servidor|robux|achat|purchase|buy|compra|logique|logic|l[oó]gica|boutique|shop|tienda|syst[eè]m|system|sistema|qu[eê]te|quest|misi[oó]n|niveau|level|nivel|classement|leaderboard|clasificaci|скрипт|код|баг|данн|сохран|сервер|покуп|логик|магазин|систем|квест|уров|рейтинг|脚本|代码|错误|数据|保存|服务器|购买|逻辑|商店|系统|任务|关卡|排行|スクリプト|コード|バグ|データ|セーブ|サーバー|購入|ロジック|ショップ|システム|クエスト|レベル|ランキング/i, ['Gabin']],
+  [/test|teste|prueba|prob|v[ée]rifie|check|revis|t[ée]l[ée]phone|phone|m[oó]vil|mobile|lag|plantage|crash|тест|провер|телефон|мобил|лаг|вылет|测试|检查|手机|移动|卡顿|崩溃|テスト|確認|スマホ|モバイル|ラグ|クラッシュ/i, ['Nathan']]];
 
 function targetsFor(text) {
   const names = [];
@@ -322,6 +346,24 @@ function targetsFor(text) {
   return names.slice(0, 3).map(n => AGENTS.find(a => a.name === n));
 }
 
+// What the chef and the agents say, and the notes of the feed.
+const SAY = {
+  got: {en: 'Got it! I’m splitting your request.', fr: 'Bien reçu ! Je découpe ta demande.', es: '¡Recibido! Divido tu petición.', ru: 'Принято! Делю твою просьбу на части.', zh: '收到！我来拆分你的需求。', ja: '了解！依頼を分けます。'},
+  you: (q) => L({en: `<b>You</b> → Margaux: “${q}”`, fr: `<b>Toi</b> → Margaux : « ${q} »`, es: `<b>Tú</b> → Margaux: «${q}»`, ru: `<b>Ты</b> → Margaux: «${q}»`, zh: `<b>你</b> → Margaux：“${q}”`, ja: `<b>あなた</b> → Margaux：「${q}」`}),
+  parts: (n, names) => L({en: `Margaux creates the object sheet and hands out <b>${n} parts</b>: ${names}`, fr: `Margaux crée la fiche de l’objet et confie <b>${n} parties</b> : ${names}`,
+    es: `Margaux crea la ficha del objeto y reparte <b>${n} partes</b>: ${names}`, ru: `Margaux создаёт карточку объекта и раздаёт <b>${n} части</b>: ${names}`,
+    zh: `Margaux 创建物品档案，分派了 <b>${n} 部分</b>：${names}`, ja: `Margaux がオブジェクトシートを作り、<b>${n} つの作業</b>を割り振り：${names}`}),
+  forYou: n => L({en: `${n}, a task for you!`, fr: `${n}, une tâche pour toi !`, es: `¡${n}, una tarea para ti!`, ru: `${n}, для тебя задача!`, zh: `${n}，有个任务给你！`, ja: `${n}、あなたにタスクです！`}),
+  onIt: {en: 'On it!', fr: 'Je m’y mets !', es: '¡Me pongo!', ru: 'Берусь!', zh: '马上开始！', ja: 'やります！'},
+  waits: (n, b) => L({en: `<b>${n}</b> is waiting for its turn in Studio (${b} is using it)`, fr: `<b>${n}</b> attend son tour dans Studio (${b} l’utilise)`, es: `<b>${n}</b> espera su turno en Studio (${b} lo está usando)`,
+    ru: `<b>${n}</b> ждёт очереди в Studio (сейчас там ${b})`, zh: `<b>${n}</b> 在排队等 Studio（${b} 正在用）`, ja: `<b>${n}</b> は Studio の順番待ち（${b} が使用中）`}),
+  done: {en: 'Done! Report sent.', fr: 'Fini ! Compte rendu envoyé.', es: '¡Listo! Informe enviado.', ru: 'Готово! Отчёт отправлен.', zh: '完成！汇报已发送。', ja: '完了！報告を送りました。'},
+  finished: n => L({en: `✓ <b>${n}</b> is done · report sent to Margaux`, fr: `✓ <b>${n}</b> a terminé · compte rendu envoyé à Margaux`, es: `✓ <b>${n}</b> ha terminado · informe enviado a Margaux`,
+    ru: `✓ <b>${n}</b> закончил(а) · отчёт отправлен Margaux`, zh: `✓ <b>${n}</b> 已完成 · 汇报已发给 Margaux`, ja: `✓ <b>${n}</b> が完了 · Margaux に報告`}),
+  ready: {en: 'Summary ready, check your notification!', fr: 'Synthèse prête, regarde ta notification !', es: '¡Resumen listo, mira tu notificación!', ru: 'Итог готов, посмотри уведомление!', zh: '总结好了，看看你的通知！', ja: 'まとめができました。通知を見てね！'},
+  summary: {en: 'Summary · what was done', fr: 'Synthèse · ce qui a été fait', es: 'Resumen · lo que se ha hecho', ru: 'Итог · что сделано', zh: '总结 · 已完成的工作', ja: 'まとめ · 完了した作業'}};
+const sep = L({en: ', ', fr: ', ', es: ', ', ru: ', ', zh: '、', ja: '、'});
+
 let busy = false, auto = !still, lastUser = 0;
 async function mission(text, fromUser) {
   if (busy) return;
@@ -330,11 +372,11 @@ async function mission(text, fromUser) {
   form.classList.add('sending');
   const who = targetsFor(text);
   const short = text.length > 70 ? text.slice(0, 68) + '…' : text;
-  note(`<b>Toi</b> → Margaux : « ${esc(short)} »`, '', 'thinking');
+  note(SAY.you(esc(short)), '', 'thinking');
   setPhase(CHEF, 'thinking');
-  say(CHEF, 'Bien reçu ! Je découpe ta demande.');
+  say(CHEF, L(SAY.got));
   await sleep(1500);
-  note(`Margaux crée la fiche de l’objet et confie <b>${who.length} parties</b> : ${who.map(a => a.name).join(', ')}`, '', 'working');
+  note(SAY.parts(who.length, who.map(a => a.name).join(sep)), '', 'working');
   setPhase(CHEF, 'working');
   CHEF.pose = 'stand';
   await sleep(300);
@@ -343,15 +385,15 @@ async function mission(text, fromUser) {
   for (const a of who) {
     await goTo(CHEF, routeTo(CHEF.body.root.position, {x: a.x + a.side * -0.2, z: 2.6}));
     CHEF.body.root.rotation.y = Math.atan2(a.x - CHEF.body.root.position.x, a.z - CHEF.body.root.position.z);
-    say(CHEF, `${a.name}, une tâche pour toi !`, 2000);
+    say(CHEF, SAY.forYou(a.name), 2000);
     await sleep(700);
-    say(a, 'Je m’y mets !', 1800);
+    say(a, L(SAY.onIt), 1800);
     setPhase(a, 'thinking');
     jobs.push((async () => {
       await sleep(1600);
       if (a.studio && studioBusy) {
         setPhase(a, 'paused');
-        note(`<b>${a.name}</b> attend son tour dans Studio (${studioBusy} l’utilise)`, '', 'paused');
+        note(SAY.waits(a.name, studioBusy), '', 'paused');
         await sleep(2600);
       }
       if (a.studio) studioBusy = a.name;
@@ -360,8 +402,8 @@ async function mission(text, fromUser) {
       await sleep(3800 + Math.random() * 2200);
       if (studioBusy === a.name) studioBusy = null;
       setPhase(a, 'idle');
-      say(a, 'Fini ! Compte rendu envoyé.', 2200);
-      note(`✓ <b>${a.name}</b> a terminé · compte rendu envoyé à Margaux`, 'done');
+      say(a, L(SAY.done), 2200);
+      note(SAY.finished(a.name), 'done');
       return a;
     })());
     await sleep(400);
@@ -373,16 +415,21 @@ async function mission(text, fromUser) {
   setPhase(CHEF, 'thinking');
   await sleep(1400);
   setPhase(CHEF, 'idle');
-  say(CHEF, 'Synthèse prête, regarde ta notification !', 3200);
-  note(`<b>Synthèse · ce qui a été fait</b><br>${done.map(a => '• ' + a.did.charAt(0).toUpperCase() + a.did.slice(1)).join('<br>')}`, 'sum', 'working');
+  say(CHEF, L(SAY.ready), 3200);
+  note(`<b>${L(SAY.summary)}</b><br>${done.map(a => '• ' + a.did.charAt(0).toUpperCase() + a.did.slice(1)).join('<br>')}`, 'sum', 'working');
   setTimeout(() => { const last = feedBox && feedBox.lastElementChild; if (last) last.querySelector('.ph') && (last.querySelector('.ph').className = 'ph idle'); }, 3000);
   form.classList.remove('sending');
   busy = false;
 }
 
 // Demo missions typed by themselves until the visitor takes over.
-const DEMO = ['Ajoute une boutique d’œufs avec 3 raretés', 'Crée une épée de feu pour le donjon',
-  'Fais l’icône du jeu et 3 miniatures', 'Ajoute une animation d’ouverture au coffre', 'Teste le tutoriel sur téléphone'];
+const DEMO = L({
+  en: ['Add an egg shop with 3 rarities', 'Create a fire sword for the dungeon', 'Make the game icon and 3 thumbnails', 'Add an opening animation to the chest', 'Test the tutorial on a phone'],
+  fr: ['Ajoute une boutique d’œufs avec 3 raretés', 'Crée une épée de feu pour le donjon', 'Fais l’icône du jeu et 3 miniatures', 'Ajoute une animation d’ouverture au coffre', 'Teste le tutoriel sur téléphone'],
+  es: ['Añade una tienda de huevos con 3 rarezas', 'Crea una espada de fuego para la mazmorra', 'Haz el icono del juego y 3 miniaturas', 'Añade una animación de apertura al cofre', 'Prueba el tutorial en el móvil'],
+  ru: ['Добавь магазин яиц с 3 уровнями редкости', 'Создай огненный меч для подземелья', 'Сделай иконку игры и 3 миниатюры', 'Добавь анимацию открытия сундука', 'Протестируй обучение на телефоне'],
+  zh: ['添加一个有 3 种稀有度的蛋商店', '为地牢做一把火焰剑', '制作游戏图标和 3 张缩略图', '给宝箱加一个打开动画', '在手机上测试新手教程'],
+  ja: ['レアリティ 3 段階のタマゴショップを追加して', 'ダンジョン用に炎の剣を作って', 'ゲームのアイコンとサムネイル 3 枚を作って', '宝箱に開くアニメーションを追加して', 'スマホでチュートリアルをテストして']});
 let demoIndex = 0;
 async function typeDemo() {
   const text = DEMO[demoIndex++ % DEMO.length];

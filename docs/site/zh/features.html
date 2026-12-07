@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add('js')</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>功能 · VibeBlox</title>
+<meta name="description" content="AI 代理、会分派任务的主管、3D 总部、工坊、资源库、Roblox Studio 内测试、“我的游戏”数据、Discord 公告、手机应用、语音听写：VibeBlox 的全部功能。">
+<meta name="theme-color" content="#131210">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+<style>
+.sheet{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:18px;font-size:13px}
+.sheet .avbig{border-radius:16px;background:radial-gradient(circle at 50% 70%,#2c2622,#171513);display:grid;place-items:end center;padding-bottom:14px;position:relative;height:210px}
+.mini-av{position:relative;width:62px;height:150px}
+.mini-av .h{position:absolute;left:15px;top:0;width:32px;height:30px;border-radius:10px;background:var(--skin,#f5cd30)}
+.mini-av .h::before,.mini-av .h::after{content:"";position:absolute;top:10px;width:4px;height:7px;border-radius:2px;background:#141414}
+.mini-av .h::before{left:9px}.mini-av .h::after{right:9px}
+.mini-av .t{position:absolute;left:6px;top:32px;width:50px;height:46px;border-radius:7px;background:var(--shirt,#d97757)}
+.mini-av .a{position:absolute;top:32px;width:13px;height:48px;border-radius:6px;background:var(--shirt,#d97757)}
+.mini-av .a.l{left:-8px;transform:rotate(8deg)}.mini-av .a.r{right:-8px;transform:rotate(-8deg)}
+.mini-av .g{position:absolute;top:80px;width:24px;height:58px;border-radius:6px;background:var(--pants,#27292c)}
+.mini-av .g.l{left:6px}.mini-av .g.r{right:6px}
+.mini-av .cap{position:absolute;left:12px;top:-6px;width:38px;height:13px;border-radius:10px 10px 3px 3px;background:var(--hat,#c4281c)}
+.field{display:flex;justify-content:space-between;gap:10px;padding:7px 10px;border-radius:10px;background:rgba(10,9,8,.55);border:1px solid var(--glass-line);margin-bottom:6px}
+.field span{color:var(--faint)}
+.swatches{display:flex;gap:5px}.swatches i{width:18px;height:18px;border-radius:6px;cursor:pointer;border:2px solid transparent}
+.swatches i.on{border-color:#fff}
+.devices{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.devices span{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--glass-line);color:var(--muted);cursor:pointer}
+.devices span.on{background:rgba(255,255,255,.08);color:var(--text)}
+.uiprev{border-radius:12px;background:linear-gradient(#5aa6e6,#a9d6f5 60%,#4b974b 60%);position:relative;height:220px;transition:width .4s,height .4s;margin:0 auto;overflow:hidden;border:1px solid var(--line)}
+.uiprev .shop{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76%;background:#1d1a17;border-radius:14px;border:3px solid #f5cd30;padding:10px;color:#fff;box-shadow:0 8px 0 rgba(0,0,0,.25)}
+.uiprev .shop b{font:700 15px var(--display);display:block;text-align:center;margin-bottom:8px}
+.uiprev .cards{display:flex;gap:6px}
+.uiprev .cards i{flex:1;height:54px;border-radius:9px;font-style:normal;display:grid;place-items:center;font-size:22px;transition:transform .2s}
+.uiprev .cards i:hover{transform:scale(1.08)}
+.journal{font-family:Consolas,monospace;font-size:12.5px;line-height:1.9;background:var(--term);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.journal .lab{display:inline-block;min-width:76px;text-align:center;font-size:10.5px;padding:0 6px;border-radius:6px;margin-right:8px;font-weight:700}
+.journal .lab.s{background:rgba(114,217,223,.15);color:var(--cyan)}.journal .lab.c{background:rgba(189,175,227,.15);color:var(--lilac)}
+.journal .lab.u{background:rgba(240,155,115,.15);color:var(--orange)}.journal .lab.d{background:rgba(161,201,155,.15);color:var(--green)}
+.journal .tm{color:var(--faint);margin-right:8px}
+.journal div{opacity:0;transform:translateX(-8px);transition:.4s}
+.drawn .journal div,.journal.drawn div{opacity:1;transform:none}
+.comfort{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.comfort .card{padding:24px}
+.comfort .card p{color:var(--muted);font-size:15px;margin:0}
+.comfort .e{font-size:26px;margin-bottom:10px}
+@media (max-width:900px){.comfort{grid-template-columns:1fr}.sheet{grid-template-columns:1fr}}
+</style>
+<link rel="alternate" hreflang="en" href="https://lefaxlay07.github.io/VibeBlox/site/features.html">
+<link rel="alternate" hreflang="fr" href="https://lefaxlay07.github.io/VibeBlox/site/fr/features.html">
+<link rel="alternate" hreflang="es" href="https://lefaxlay07.github.io/VibeBlox/site/es/features.html">
+<link rel="alternate" hreflang="ru" href="https://lefaxlay07.github.io/VibeBlox/site/ru/features.html">
+<link rel="alternate" hreflang="zh-CN" href="https://lefaxlay07.github.io/VibeBlox/site/zh/features.html">
+<link rel="alternate" hreflang="ja" href="https://lefaxlay07.github.io/VibeBlox/site/ja/features.html">
+<link rel="alternate" hreflang="x-default" href="https://lefaxlay07.github.io/VibeBlox/site/features.html">
+<script>(function(){try{var s=localStorage.getItem('vb-lang'),c='zh';if(s&&s!==c&&/^(en|fr|es|ru|zh|ja)$/.test(s)){var f=location.pathname.split('/').pop()||'index.html';location.replace('../'+(s==='en'?'':s+'/')+f+location.search+location.hash)}}catch(e){}})()</script>
+</head>
+<body data-page="features">
+<main id="main">
+
+<header class="page-head">
+  <div class="wrap">
+    <span class="eyebrow reveal">功能</span>
+    <h1 class="reveal d1">发布一款 Roblox 游戏<span class="grad">所需的一切。</span></h1>
+    <p class="lead reveal d2">VibeBlox 是一款 Windows 应用，把 AI 程序变成真正的开发团队：每个成员有自己的角色、工位和工具，还有一位主管负责协调。</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="subnav" aria-label="功能">
+    <a href="#agents">代理</a><a href="#hq">3D 总部</a><a href="#workshop">工坊</a><a href="#library">资源库</a><a href="#studio">Studio</a>
+    <a href="#mygame">我的游戏</a><a href="#discord">Discord</a><a href="#phone">手机</a><a href="#dictation">听写</a><a href="#team">团队</a><a href="#more">更多</a>
+  </nav>
+
+  <!-- Agents -->
+  <section class="feature" id="agents">
+    <div class="copy reveal">
+      <span class="eyebrow">代理与主管</span>
+      <h2>一支真正的团队，<span class="grad">而不是聊天框。</span></h2>
+      <p>每个代理都是你已有的 AI 程序（Claude Code、Codex 或 OpenCode，使用你自己的订阅：VibeBlox 不提供 AI），拥有自己的面板、对话和真实终端。主管接收你的需求，拆分后交给合适的小组：代码交给 Claude 代理，美术交给 Codex 代理。</p>
+      <ul class="checks"><li>清晰的对话<span>：消息、分组的操作、图片、可勾选的问题</span></li><li>每个代理单独选择模型和思考强度<span>，切换时不丢失对话</span></li><li>汇报自动折叠<span>，只给你一份“已完成的工作”总结</span></li><li>单代理模式<span>，想省令牌时使用</span></li><li>令牌统计<span>，按代理和按请求</span></li></ul>
+    </div>
+    <div class="reveal d1"><div data-mock="agents chef" data-active="chef"></div></div>
+  </section>
+
+  <!-- HQ -->
+  <section class="feature flip" id="hq">
+    <div class="copy reveal">
+      <span class="eyebrow">3D 总部</span>
+      <h2>你的开放式办公室，<span class="grad">用积木搭成。</span></h2>
+      <p>代理们按小组坐在各自的工位上，形象由你来打扮。一眼就能看出谁在工作、谁在思考、谁在排队等 Studio。底部的任务栏可以把任务发给主管，或者直接点名发给某个代理。</p>
+      <ul class="checks"><li>代理档案<span>：名字、角色、指示、肤色、服装、配饰，或 🎲 随机</span></li><li>小组<span>：玩法、美术、建模……还能自动招人</span></li><li>墙上的大屏<span>显示在线玩家和当天的动态</span></li></ul>
+    </div>
+    <div class="reveal d1">
+      <div class="window">
+        <div class="win-title"><img src="../assets/favicon.png" alt=""> 总部 · 代理档案<span class="ctl"><i>—</i><i>▢</i><i>✕</i></span></div>
+        <div class="sheet" data-sheet>
+          <div class="avbig"><div class="mini-av" style="--skin:#eac4a3;--shirt:#0d69ac;--pants:#27292c;--hat:#d97757"><span class="cap"></span><span class="a l"></span><span class="a r"></span><span class="t"></span><span class="h"></span><span class="g l"></span><span class="g r"></span></div>
+            <span class="chip" style="position:absolute;top:10px;left:10px"><span class="ph working"></span> 工作中</span></div>
+          <div>
+            <div class="field"><span>名字</span><b data-f="name">Gabin</b></div>
+            <div class="field"><span>角色</span><b data-f="role">玩法脚本</b></div>
+            <div class="field"><span>肤色</span><span class="swatches" data-k="skin"><i style="background:#f5cd30"></i><i class="on" style="background:#eac4a3"></i><i style="background:#b07b56"></i><i style="background:#7c5236"></i></span></div>
+            <div class="field"><span>上衣</span><span class="swatches" data-k="shirt"><i class="on" style="background:#0d69ac"></i><i style="background:#c4281c"></i><i style="background:#4b974b"></i><i style="background:#8c7ae6"></i></span></div>
+            <div class="field"><span>配饰</span><span class="swatches" data-k="hat"><i class="on" style="background:#d97757"></i><i style="background:#27292c"></i><i style="background:#f2f3f3"></i><i style="background:#18a9a7"></i></span></div>
+            <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn small" data-shuffle>🎲 随机</button><span class="btn small primary">💾 保存</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Workshop -->
+  <section class="feature" id="workshop">
+    <div class="copy reveal">
+      <span class="eyebrow">工坊</span>
+      <h2>描述。回答。<span class="grad">做好了。</span></h2>
+      <p>选择你想创作的东西，写下你的想法：AI 会问你 2 到 5 个带选项的问题（风格、尺寸、项目里已有的纹理）。工坊的专属代理独立完成全部制作，不打扰团队，每一步你都能看到。</p>
+      <ul class="checks"><li>在 Blender 中制作模型<span>，依据参考照片，摆正、带纹理、单个文件</span></li><li>界面拆成独立元素<span>，方便在游戏里干净地组装</span></li><li>右键点击模型<span>：添加动画、添加音效、更换纹理、做成完整物品</span></li><li>发送到 Studio<span>，做好后一键完成</span></li></ul>
+    </div>
+    <div class="reveal d1"><div data-mock="screen:atelier"></div></div>
+  </section>
+
+  <!-- Library -->
+  <section class="feature flip" id="library">
+    <div class="copy reveal">
+      <span class="eyebrow">资源库</span>
+      <h2>进游戏之前，<span class="grad">先看个清楚。</span></h2>
+      <p>完整物品、图片、3D 模型、动画、音效、界面和测试视频：代理的每个作品都会来到这里，新内容带有“+N”标记。界面实验室按照 Roblox 的布局规则模拟电脑、手机、平板和主机。</p>
+      <ul class="checks"><li>3D 查看器<span>，支持旋转、以 stud 为单位的比例、动画和手持物品</span></li><li>在 Play 测试中捕获游戏界面<span>，包括悬停和点击效果</span></li><li>“↻ 重做”<span>会替换原作，而不是堆积副本</span></li></ul>
+    </div>
+    <div class="reveal d1">
+      <div class="window"><div class="win-body" style="height:auto;padding:16px">
+        <div class="devices" data-devices><span class="on" data-w="100%" data-h="220px">🖥 PC</span><span data-w="46%" data-h="300px">📱 手机</span><span data-w="74%" data-h="250px">📟 平板</span><span data-w="100%" data-h="200px">🎮 主机</span></div>
+        <div class="uiprev" style="width:100%"><div class="shop"><b>🥚 蛋商店</b><div class="cards"><i style="background:#4b974b">🥚</i><i style="background:#0d69ac">💎</i><i style="background:#c8541a">👑</i></div></div></div>
+        <div style="display:flex;justify-content:space-between;gap:8px;margin-top:10px;font-size:12px;color:var(--muted)"><span>shop.ui.json · ✓ 已由 Hugo 确认</span><span style="color:var(--green)">0 个问题</span></div>
+        <div style="margin-top:14px" data-mock="screen:library"></div>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- Studio -->
+  <section class="feature" id="studio">
+    <div class="copy reveal">
+      <span class="eyebrow">Roblox Studio</span>
+      <h2>像<span class="grad">真实玩家</span>一样测试。</h2>
+      <p>Rojo 把文件发送到 Studio，VibeBlox 插件让代理能读取场景（place）、运行代码、启动 Play、点击、输入、走动和录像。一切都在后台进行：即使 Studio 最小化，你的鼠标和键盘也始终归你使用。</p>
+      <ul class="checks"><li>Studio 中一次只有一个代理<span>，其他代理排队等候</span></li><li>测试视频<span>，每个步骤一个章节，存放在资源库</span></li><li>地图检查<span>：没有重叠、没有悬空、出生点通畅</span></li><li>Luau 类型检查<span>，每次测试前进行</span></li></ul>
+    </div>
+    <div class="reveal d1"><div data-mock="screen:studio"></div></div>
+  </section>
+
+  <!-- My game -->
+  <section class="feature flip" id="mygame">
+    <div class="copy reveal">
+      <span class="eyebrow">我的游戏 &amp; 我的所有游戏</span>
+      <h2>你的数据，<span class="grad">以及背后的原因。</span></h2>
+      <p>一键加入游戏的模块会统计关键数据：实时玩家、同时在线（CCU）、首次游戏、次日/7 日/30 日留存、收入、设备、国家、评价。“我的所有游戏”汇总一切，并标出哪里出了问题。</p>
+      <ul class="checks"><li>每个数字都有“为什么？”<span>：主管会翻查数据和代码</span></li><li>与团队共享的目标<span>，达成时通知</span></li><li>每周总结<span>，主管每周一撰写</span></li><li>跟踪竞品<span>，以及最佳发布时间</span></li></ul>
+    </div>
+    <div class="reveal d1"><div data-mock="screen:game" class="drawable"></div></div>
+  </section>
+
+  <!-- Discord -->
+  <section class="feature" id="discord">
+    <div class="copy reveal">
+      <span class="eyebrow">Discord</span>
+      <h2>社区第一时间知道，<span class="grad">团队全程掌控。</span></h2>
+      <p>新版本发布、玩家人数创纪录、达成目标：项目的 Discord 代理会用玩家的语言、配上你的图片撰写公告。你的团队可以接受、定时发布、要求修改或拒绝。未经批准，什么都不会发出。</p>
+      <ul class="checks"><li>你自己的机器人<span>，覆盖你所有的服务器和游戏</span></li><li>图片嵌在正文中<span>，还能链接到你的频道</span></li><li>默认不@任何人<span>：只有你选择时才 @everyone</span></li></ul>
+    </div>
+    <div class="reveal d1">
+      <div class="card" style="padding:16px">
+        <div class="dframe">
+          <div class="who"><img src="../assets/icone.png" alt=""><b>VibeBlox</b><span class="botb">BOT</span><span style="color:#949ba4;font-size:12px">今天 18:00</span></div>
+          <div class="box">
+            <span class="ment">@玩家</span>
+            <h4>🥚 第 14 次更新：蛋商店来了！</h4>
+            <div>三种稀有度等你收集，其中<b>传说</b>蛋只有二十分之一的掉落率。</div>
+            <div class="gal"><i></i><i></i></div>
+            <div>完整列表请看 <span class="ment">#更新</span>。</div>
+            <div style="color:#949ba4;font-size:12px;margin-top:10px">Pelle Mania</div>
+          </div>
+        </div>
+        <div class="review"><span class="y">✓ 接受并发送</span><span>🕒 定时发布</span><span>✏️ 要求修改</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Phone -->
+  <section class="feature flip" id="phone">
+    <div class="copy reveal">
+      <span class="eyebrow">手机应用</span>
+      <h2>把总部<span class="grad">装进口袋。</span></h2>
+      <p>一个可以添加到主屏幕的应用，通过你自己的 GitHub 账号与电脑连接：接收带图片的主管总结、回答他的选择题、发送新任务或照片，并实时关注你的游戏。</p>
+      <ul class="checks"><li>通知<span>：任务完成、提问、游戏警报</span></li><li>实时数据<span>：在玩人数、CCU、目标、评价</span></li><li>无需架设服务器<span>：一切都通过你的私有仓库</span></li></ul>
+    </div>
+    <div class="reveal d1">
+      <div class="phone"><div class="scr">
+        <div class="top"><img src="../assets/icone.png" alt=""><b>VibeBlox</b><span style="margin-left:auto;color:var(--green);font-size:11px">● 214 人在玩</span></div>
+        <div style="padding-top:10px"><div class="push"><b>✅ Margaux：已完成的工作</b><div class="muted" style="font-size:11.5px">Pelle Mania · 商店已上线，Play 测试通过</div></div></div>
+        <div class="list">
+          <div class="conv"><span class="ic" style="background:linear-gradient(135deg,#c8541a,#f5cd30)">📊</span><div><b>数据</b><small>2 款游戏 · 214 人在玩</small></div></div>
+          <div class="conv"><span class="ic" style="background:linear-gradient(135deg,#c8541a,#f5cd30)">P</span><div><b>Pelle Mania</b><small>Margaux：总结已就绪</small></div><span class="n">2</span></div>
+          <div class="conv"><span class="ic" style="background:linear-gradient(135deg,#18a9a7,#8fc6ee)">G</span><div><b>Gem Rush Tycoon</b><small>❓ VIP 通行证价格？</small></div><span class="n">1</span></div>
+          <div class="conv"><span class="ic" style="background:#3a3530">📱</span><div><b>综合</b><small>你：加一个夜间模式</small></div></div>
+        </div>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- Dictation -->
+  <section class="feature" id="dictation">
+    <div class="copy reveal">
+      <span class="eyebrow">语音听写</span>
+      <h2>按住 Ctrl + 空格，<span class="grad">开口说。</span></h2>
+      <p>听写在你的电脑上本地运行，能听懂英语和法语，以及夹杂其中的 Roblox 技术术语。它会随着你的停顿逐句写出，标点和大小写都放在正确位置，可用于 VibeBlox 的任何文本框。</p>
+      <ul class="checks"><li>不上传任何内容<span>：模型在你的显卡上运行</span></li><li>记住你的纠正<span>，适用于你游戏里的专有名词</span></li></ul>
+    </div>
+    <div class="reveal d1" style="text-align:center">
+      <div class="card" style="padding:30px">
+        <span class="pill"><span class="dotc"></span><span class="bars"><i style="--h:30;--d:1"></i><i style="--h:60;--d:2"></i><i style="--h:90;--d:3"></i><i style="--h:50;--d:4"></i><i style="--h:100;--d:5"></i><i style="--h:70;--d:6"></i><i style="--h:40;--d:7"></i><i style="--h:85;--d:8"></i><i style="--h:55;--d:9"></i><i style="--h:35;--d:10"></i><i style="--h:65;--d:11"></i></span><span class="dotc"></span></span>
+        <div class="typed" style="text-align:left" data-typed="添加一个 RemoteEvent，用来在商店里购买铲子，然后检查 DataStore。玩家打开宝箱时，播放胜利音效。"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="feature flip" id="team">
+    <div class="copy reveal">
+      <span class="eyebrow">多人协作</span>
+      <h2>整个团队，<span class="grad">时刻同步。</span></h2>
+      <p>把项目关联到 GitHub 仓库：VibeBlox 每 10 秒保存你的工作、拉取队友的进度并推送你的改动。“项目”页的实时日志会显示一切，也支持 Team Create。</p>
+      <ul class="checks"><li>冲突会被提示<span>，绝不悄悄覆盖</span></li><li>目标、总结和公告<span>与团队共享</span></li><li>每位读者一条队列<span>，人人都能看到实时数据</span></li></ul>
+    </div>
+    <div class="reveal d1">
+      <div class="journal drawable">
+        <div style="transition-delay:.1s"><span class="tm">21:04:12</span><span class="lab s">START</span>rojo serve · port 34872</div>
+        <div style="transition-delay:.4s"><span class="tm">21:04:15</span><span class="lab s">STUDIO</span>Pelle Mania 已连接</div>
+        <div style="transition-delay:.7s"><span class="tm">21:09:40</span><span class="lab c">COMMIT</span>Gabin · EggService.luau</div>
+        <div style="transition-delay:1s"><span class="tm">21:09:41</span><span class="lab u">推送 ↑</span>3 个文件 · 已同步</div>
+        <div style="transition-delay:1.3s"><span class="tm">21:12:03</span><span class="lab d">拉取 ↓</span>Paul · shop.ui.json, egg.blend</div>
+        <div style="transition-delay:1.6s"><span class="tm">21:12:03</span><span class="lab d">已最新</span>main · a41f9c2</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- And more -->
+<section class="block tight" id="more" style="scroll-margin-top:150px">
+  <div class="wrap">
+    <div class="head center reveal">
+      <span class="eyebrow">更多</span>
+      <h2>改变一切的<span class="grad">小细节。</span></h2>
+    </div>
+    <div class="comfort">
+      <div class="card spot reveal"><div class="e">🔔</div><h3>有用的通知</h3><p>只有主管会通知你，附上你最初的需求和完成情况。直接在卡片上回复。</p></div>
+      <div class="card spot reveal d1"><div class="e">⭕</div><h3>订阅额度仪表</h3><p>窗口顶部的两个圆环：显示你在 Claude 和 ChatGPT 的剩余额度。</p></div>
+      <div class="card spot reveal d2"><div class="e">🗺️</div><h3>Graphify</h3><p>项目代码地图，让代理不必通读全部代码就能找到方向。</p></div>
+      <div class="card spot reveal"><div class="e">📝</div><h3>分文件夹的笔记</h3><p>游戏的记忆库，你和代理都能读写。</p></div>
+      <div class="card spot reveal d1"><div class="e">🛟</div><h3>崩溃恢复</h3><p>VibeBlox 会自动重启，重新打开你的项目，并让代理继续各自的任务。</p></div>
+      <div class="card spot reveal d2"><div class="e">⬆️</div><h3>一键更新</h3><p>下载、校验、安装，然后一切恢复原样。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block tight">
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <h2>准备好组建你的团队了吗？</h2>
+      <p>14 天免费试用，无需银行卡。</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn primary big" href="download.html">下载</a><a class="btn big" href="pricing.html">查看价格</a></div>
+    </div>
+  </div>
+</section>
+
+</main>
+<script src="../js/lang.js"></script>
+<script src="../js/data.js"></script>
+<script src="../js/mock.js"></script>
+<script src="../js/site.js"></script>
+<script>
+// Sub-navigation follows the section being read.
+(function () {
+  const links = [...document.querySelectorAll('.subnav a')];
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    links.forEach(a => {
+      const on = a.getAttribute('href') === '#' + e.target.id;
+      a.classList.toggle('on', on);
+      if (on) a.scrollIntoView({block: 'nearest', inline: 'center'});
+    });
+  }), {rootMargin: '-40% 0px -55% 0px'});
+  document.querySelectorAll('.feature[id],#more').forEach(s => io.observe(s));
+
+  // Agent sheet: swatches and the random button.
+  const sheet = document.querySelector('[data-sheet]'), av = sheet.querySelector('.mini-av');
+  const NAMES = [
+    ['Gabin', {en: 'Gameplay scripter', fr: 'Scripteur gameplay', es: 'Programador de gameplay', ru: 'Скриптер геймплея', zh: '玩法脚本', ja: 'ゲームプレイ担当'}],
+    ['Léa', {en: '3D modeler', fr: 'Modeleuse 3D', es: 'Modeladora 3D', ru: '3D-моделлер', zh: '3D 建模师', ja: '3D モデラー'}],
+    ['Hugo', {en: 'UI designer', fr: 'Graphiste UI', es: 'Diseñador de UI', ru: 'UI-дизайнер', zh: 'UI 设计师', ja: 'UI デザイナー'}],
+    ['Iris', {en: 'Animations', fr: 'Animations', es: 'Animaciones', ru: 'Анимации', zh: '动画', ja: 'アニメーション'}],
+    ['Oscar', {en: 'Tester', fr: 'Testeur', es: 'Tester', ru: 'Тестировщик', zh: '测试员', ja: 'テスター'}],
+    ['Nina', {en: 'Sound and music', fr: 'Sons et musique', es: 'Sonido y música', ru: 'Звук и музыка', zh: '音效与音乐', ja: 'サウンドと音楽'}]];
+  const pick = (k, el) => { el.parentElement.querySelectorAll('i').forEach(i => i.classList.toggle('on', i === el)); av.style.setProperty('--' + k, el.style.background); };
+  sheet.querySelectorAll('.swatches i').forEach(i => i.addEventListener('click', () => pick(i.parentElement.dataset.k, i)));
+  sheet.querySelector('[data-shuffle]').addEventListener('click', () => {
+    sheet.querySelectorAll('.swatches').forEach(s => { const all = s.querySelectorAll('i'); pick(s.dataset.k, all[Math.floor(Math.random() * all.length)]); });
+    const [n, r] = NAMES[Math.floor(Math.random() * NAMES.length)];
+    sheet.querySelector('[data-f=name]').textContent = n; sheet.querySelector('[data-f=role]').textContent = L(r);
+  });
+
+  // Interface lab: device switch.
+  const prev = document.querySelector('.uiprev');
+  document.querySelectorAll('[data-devices] span').forEach(s => s.addEventListener('click', () => {
+    s.parentElement.querySelectorAll('span').forEach(x => x.classList.toggle('on', x === s));
+    prev.style.width = s.dataset.w; prev.style.height = s.dataset.h;
+  }));
+
+  // Dictation: the sentence writes itself, phrase by phrase, when visible (word by word, or a few characters for Chinese and Japanese).
+  const box = document.querySelector('[data-typed]'), text = box.dataset.typed;
+  const spaced = !/^(zh|ja)/.test(document.documentElement.lang);
+  let started = false;
+  const run = async () => {
+    for (;;) {
+      box.innerHTML = '<span class="caret"></span>';
+      let out = '';
+      for (const part of text.split(spaced ? /(?<=[,.]) / : /(?<=[，。、])/)) {
+        const bits = spaced ? part.split(' ') : part.match(/.{1,3}/gu) || [];
+        for (const w of bits) {
+          out += (out && spaced ? ' ' : '') + w;
+          box.textContent = out; box.insertAdjacentHTML('beforeend', '<span class="caret"></span>');
+          await new Promise(r => setTimeout(r, 90 + Math.random() * 120));
+        }
+        await new Promise(r => setTimeout(r, 700));
+      }
+      await new Promise(r => setTimeout(r, 3500));
+    }
+  };
+  new IntersectionObserver(es => { if (es[0].isIntersecting && !started) { started = true; run(); } }).observe(box);
+})();
+</script>
+</body>
+</html>

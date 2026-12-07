@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <script>document.documentElement.classList.add('js')</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>VibeBlox · Le QG de ton jeu Roblox</title>
-<meta name="description" content="VibeBlox réunit ton projet Roblox, Roblox Studio et une équipe d’agents IA (Claude Code, Codex, IA locale) dans un QG en 3D. Ils codent, modélisent, testent et publient avec toi.">
+<title>VibeBlox · The HQ of your Roblox game</title>
+<meta name="description" content="VibeBlox brings your Roblox project, Roblox Studio and a team of AI agents (Claude Code, Codex, local AI) together in a 3D HQ. They code, model, test and ship with you.">
 <meta name="theme-color" content="#131210">
 <link rel="icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,98 +13,99 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 <script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.js"}}</script>
+<link rel="alternate" hreflang="en" href="https://lefaxlay07.github.io/VibeBlox/site/index.html">
+<link rel="alternate" hreflang="fr" href="https://lefaxlay07.github.io/VibeBlox/site/fr/index.html">
+<link rel="alternate" hreflang="es" href="https://lefaxlay07.github.io/VibeBlox/site/es/index.html">
+<link rel="alternate" hreflang="ru" href="https://lefaxlay07.github.io/VibeBlox/site/ru/index.html">
+<link rel="alternate" hreflang="zh-CN" href="https://lefaxlay07.github.io/VibeBlox/site/zh/index.html">
+<link rel="alternate" hreflang="ja" href="https://lefaxlay07.github.io/VibeBlox/site/ja/index.html">
+<link rel="alternate" hreflang="x-default" href="https://lefaxlay07.github.io/VibeBlox/site/index.html">
+<script>(function(){try{var s=localStorage.getItem('vb-lang'),c='en';if(s&&s!==c&&/^(en|fr|es|ru|zh|ja)$/.test(s)){var f=location.pathname.split('/').pop()||'index.html';location.replace(''+(s==='en'?'':s+'/')+f+location.search+location.hash)}}catch(e){}})()</script>
 </head>
 <body data-page="home">
 <main id="main">
 
-<!-- ============ HERO : le QG en 3D ============ -->
+<!-- ============ HERO: the HQ in 3D ============ -->
 <section class="hero">
   <div class="hero-scene" data-qg></div>
   <div class="tags" aria-hidden="true"></div>
   <div class="wrap">
     <div class="hero-copy">
-      <span class="chip hot" style="margin-bottom:22px"><span class="ph working"></span> Accès anticipé · version <span data-version></span></span>
-      <h1>Ton jeu Roblox, <span class="grad">construit par une équipe d’IA.</span></h1>
-      <p class="lead">VibeBlox réunit ton projet, Roblox Studio et les IA que tu utilises déjà (Claude Code, Codex ou une IA locale, avec tes propres abonnements) dans un QG en 3D. Tu donnes une mission : le chef la découpe, l’équipe code, modélise, teste dans Studio et te rend une synthèse.</p>
+      <span class="chip hot" style="margin-bottom:22px"><span class="ph working"></span> Early access · version <span data-version></span></span>
+      <h1>Your Roblox game, <span class="grad">built by an AI team.</span></h1>
+      <p class="lead">VibeBlox brings your project, Roblox Studio and the AIs you already use (Claude Code, Codex or a local AI, with your own subscriptions) together in a 3D HQ. You give a mission: the lead splits it up, the team codes, models, tests in Studio and hands you a summary.</p>
       <div class="actions">
-        <a class="btn primary big" href="telecharger.html">Essayer gratuitement</a>
-        <a class="btn big" href="#histoire">Voir comment ça marche</a>
+        <a class="btn primary big" href="download.html">Try it free</a>
+        <a class="btn big" href="#story">See how it works</a>
       </div>
       <form class="mission card" id="mission" autocomplete="off">
         <span aria-hidden="true">🎯</span>
-        <label class="skip" for="mission-text">Mission pour l’équipe</label>
-        <input id="mission-text" maxlength="140" placeholder="Donne une mission à l’équipe…">
-        <button class="btn primary" type="submit">Envoyer au chef ➤</button>
+        <label class="skip" for="mission-text">Mission for the team</label>
+        <input id="mission-text" maxlength="140" placeholder="Give the team a mission…">
+        <button class="btn primary" type="submit">Send to the lead ➤</button>
       </form>
       <div class="ideas">
-        <button data-m="Ajoute une boutique d’œufs avec 3 raretés">🥚 Boutique d’œufs</button>
-        <button data-m="Crée une épée de feu pour le donjon">🗡️ Épée de feu</button>
-        <button data-m="Fais l’icône du jeu et 3 miniatures">🎨 Icône du jeu</button>
-        <button data-m="Teste le tutoriel sur téléphone">📱 Tester sur téléphone</button>
+        <button data-m="Add an egg shop with 3 rarities">🥚 Egg shop</button>
+        <button data-m="Create a fire sword for the dungeon">🗡️ Fire sword</button>
+        <button data-m="Make the game icon and 3 thumbnails">🎨 Game icon</button>
+        <button data-m="Test the tutorial on a phone">📱 Test on a phone</button>
       </div>
     </div>
   </div>
   <div class="feed" aria-live="polite"></div>
-  <div class="scroll-hint"><i></i>Défiler</div>
+  <div class="scroll-hint"><i></i>Scroll</div>
 </section>
 
-<!-- ============ Ce que l'équipe fait ============ -->
+<!-- ============ What the team does ============ -->
 <div class="strip" aria-hidden="true">
-  <div class="marquee">
-    <span>Écrit le code Luau</span><span>Construit les modèles dans Blender</span><span>Teste en Play comme un joueur</span><span>Filme ses tests</span>
-    <span>Dessine les interfaces</span><span>Génère l’icône et les miniatures</span><span>Anime les personnages</span><span>Trouve des sons libres</span>
-    <span>Vérifie la map</span><span>Lit les statistiques du jeu</span><span>Annonce les mises à jour sur Discord</span><span>Te prévient sur ton téléphone</span>
-    <span>Écrit le code Luau</span><span>Construit les modèles dans Blender</span><span>Teste en Play comme un joueur</span><span>Filme ses tests</span>
-    <span>Dessine les interfaces</span><span>Génère l’icône et les miniatures</span><span>Anime les personnages</span><span>Trouve des sons libres</span>
-    <span>Vérifie la map</span><span>Lit les statistiques du jeu</span><span>Annonce les mises à jour sur Discord</span><span>Te prévient sur ton téléphone</span>
-  </div>
+  <div class="marquee"><span>Writes the Luau code</span><span>Builds the models in Blender</span><span>Play-tests like a player</span><span>Records its tests</span><span>Designs the interfaces</span><span>Makes the icon and thumbnails</span><span>Animates the characters</span><span>Finds free sounds</span><span>Checks the map</span><span>Reads the game’s stats</span><span>Announces updates on Discord</span><span>Pings you on your phone</span></div>
 </div>
 
-<!-- ============ Histoire : une mission de bout en bout ============ -->
-<section class="block" id="histoire">
+<!-- ============ Story: one mission, end to end ============ -->
+<section class="block" id="story">
   <div class="wrap">
     <div class="head reveal">
-      <span class="eyebrow">Une mission, de bout en bout</span>
-      <h2>De ton idée au jeu testé, <span class="grad">sans quitter VibeBlox.</span></h2>
-      <p>Voici ce qui se passe quand tu écris « Ajoute une boutique d’œufs avec 3 raretés ». Clique sur les onglets de la fenêtre : c’est l’interface de l’application.</p>
+      <span class="eyebrow">One mission, end to end</span>
+      <h2>From your idea to a tested game, <span class="grad">without leaving VibeBlox.</span></h2>
+      <p>Here is what happens when you write “Add an egg shop with 3 rarities”. Click the tabs of the window: this is the app’s interface.</p>
     </div>
     <div class="story" data-story>
       <div class="steps">
         <div class="step on" data-s="agents">
-          <div class="num"><i>1</i> L’équipe se met au travail</div>
-          <h3>Chaque agent a son panneau, son prénom et son rôle.</h3>
-          <p>Margaux, la cheffe, découpe ta demande et confie chaque partie au bon agent : le script à Gabin, l’interface à Hugo, le modèle à Léa. Leurs états se lisent d’un coup d’œil.</p>
-          <ul><li><span class="ph working"></span> vert qui clignote : il travaille</li><li><span class="ph thinking"></span> orange qui tourne : il réfléchit</li><li><span class="ph paused"></span> en pause : il attend son tour dans Studio</li></ul>
+          <div class="num"><i>1</i> The team gets to work</div>
+          <h3>Each agent has its own panel, name and role.</h3>
+          <p>Margaux, the lead, splits your request and hands each part to the right agent: the script to Gabin, the interface to Hugo, the model to Léa. Their states can be read at a glance.</p>
+          <ul><li><span class="ph working"></span> blinking green: working</li><li><span class="ph thinking"></span> spinning orange: thinking</li><li><span class="ph paused"></span> paused: waiting for its turn in Studio</li></ul>
           <div class="mobile-shot"></div>
         </div>
         <div class="step" data-s="chef">
-          <div class="num"><i>2</i> Une seule synthèse pour toi</div>
-          <h3>Tu n’es dérangé qu’une fois, quand tout est fini.</h3>
-          <p>Les comptes rendus des agents sont repliés dans la conversation du chef. À la fin, la synthèse « Ce qui a été fait » arrive encadrée en vert, avec les images de l’équipe, et une notification sur ton PC ou ton téléphone.</p>
+          <div class="num"><i>2</i> One summary for you</div>
+          <h3>You’re only disturbed once, when everything is done.</h3>
+          <p>The agents’ reports are folded in the lead’s conversation. At the end, the “What was done” summary arrives framed in green, with the team’s images, plus a notification on your PC or phone.</p>
           <div class="mobile-shot"></div>
         </div>
         <div class="step" data-s="atelier">
-          <div class="num"><i>3</i> L’Atelier pose les bonnes questions</div>
-          <h3>Décris ce que tu veux créer. L’IA demande ce qui manque.</h3>
-          <p>Image, modèle 3D, icône, interface, animation ou son : l’Atelier te propose des choix (style, taille, textures déjà dans ton projet), puis son agent dédié fabrique tout, sans toucher au reste de l’équipe.</p>
+          <div class="num"><i>3</i> The Workshop asks the right questions</div>
+          <h3>Describe what you want to create. The AI asks for what’s missing.</h3>
+          <p>Image, 3D model, icon, interface, animation or sound: the Workshop offers you choices (style, size, textures already in your project), then its dedicated agent makes everything, without touching the rest of the team.</p>
           <div class="mobile-shot"></div>
         </div>
         <div class="step" data-s="library">
-          <div class="num"><i>4</i> Tout passe par la Bibliothèque</div>
-          <h3>Tu vois chaque création avant qu’elle arrive dans Studio.</h3>
-          <p>Modèles 3D en rotation, animations sur un avatar, sons avec leur forme d’onde, interfaces dans un labo qui simule PC, téléphone et console. Une pastille « +2 » t’indique ce qui vient d’arriver. Clic droit sur un modèle : animer, ajouter des sons, refaire.</p>
+          <div class="num"><i>4</i> Everything goes through the Library</div>
+          <h3>You see every creation before it reaches Studio.</h3>
+          <p>Spinning 3D models, animations on an avatar, sounds with their waveform, interfaces in a lab that simulates PC, phone and console. A “+2” badge shows what just arrived. Right-click a model: animate it, add sounds, redo it.</p>
           <div class="mobile-shot"></div>
         </div>
         <div class="step" data-s="studio">
-          <div class="num"><i>5</i> Testé comme un vrai joueur</div>
-          <h3>Les agents lancent Play, cliquent, marchent et filment.</h3>
-          <p>De vrais clics et de vraies touches envoyés à Studio en arrière-plan : ta souris et ton clavier ne sont jamais pris. Chaque test est filmé et rangé dans Bibliothèque › Vidéos, avec un chapitre par étape.</p>
+          <div class="num"><i>5</i> Tested like a real player</div>
+          <h3>The agents launch Play, click, walk and record.</h3>
+          <p>Real clicks and real keys sent to Studio in the background: your mouse and keyboard are never taken over. Every test is recorded and filed in Library › Videos, with one chapter per step.</p>
           <div class="mobile-shot"></div>
         </div>
         <div class="step" data-s="game">
-          <div class="num"><i>6</i> Et tu vois si les joueurs aiment</div>
-          <h3>Mon jeu : joueurs, retour J1, Robux, avis, concurrents.</h3>
-          <p>Un module installé en un clic mesure ce qui se passe dans ton jeu publié. Sur chaque chiffre, « Pourquoi ? » envoie la question au chef, qui fouille les données et le code pour trouver la cause.</p>
+          <div class="num"><i>6</i> And you see if players like it</div>
+          <h3>My game: players, D1 retention, Robux, reviews, competitors.</h3>
+          <p>A module installed in one click measures what happens in your published game. On any number, “Why?” sends the question to the lead, who digs through the data and the code to find the cause.</p>
           <div class="mobile-shot"></div>
         </div>
       </div>
@@ -117,147 +118,143 @@
 <section class="block tight">
   <div class="wrap">
     <div class="head center reveal">
-      <span class="eyebrow">Tout au même endroit</span>
-      <h2>Pensé pour sortir un jeu, <span class="grad">pas pour faire joli.</span></h2>
-      <p>Chaque onglet de VibeBlox remplace un outil que tu jonglais à la main.</p>
+      <span class="eyebrow">All in one place</span>
+      <h2>Made to ship a game, <span class="grad">not to look pretty.</span></h2>
+      <p>Each VibeBlox tab replaces a tool you used to juggle by hand.</p>
     </div>
     <div class="bento">
-      <a class="card spot w4 reveal" href="fonctionnalites.html#qg" style="color:inherit">
+      <a class="card spot w4 reveal" href="features.html#hq" style="color:inherit">
         <div class="glow"></div>
         <div class="ico">🏢</div>
-        <h3>Le QG, un open space en 3D</h3>
-        <p>Des avatars en briques à leurs bureaux, rangés par pôle. Tu vois qui travaille, qui réfléchit, qui attend. Tu personnalises chaque agent (prénom, tenue, accessoire) et tu lui donnes un profil.</p>
+        <h3>The HQ, a 3D open space</h3>
+        <p>Brick avatars at their desks, grouped by team. You see who’s working, who’s thinking, who’s waiting. You customize each agent (name, outfit, accessory) and give it a profile.</p>
         <div class="art" style="display:flex;gap:8px;flex-wrap:wrap">
-          <span class="chip"><span class="ph working"></span> Gabin · Gameplay</span><span class="chip"><span class="ph thinking"></span> Léa · Modeleuse 3D</span><span class="chip"><span class="ph paused"></span> Nathan · Testeur</span><span class="chip"><span class="ph idle"></span> Chloé · Images</span>
+          <span class="chip"><span class="ph working"></span> Gabin · Gameplay</span><span class="chip"><span class="ph thinking"></span> Léa · 3D modeler</span><span class="chip"><span class="ph paused"></span> Nathan · Tester</span><span class="chip"><span class="ph idle"></span> Chloé · Images</span>
         </div>
       </a>
-      <a class="card spot w2 reveal d1" href="fonctionnalites.html#studio" style="color:inherit">
+      <a class="card spot w2 reveal d1" href="features.html#studio" style="color:inherit">
         <div class="ico">🎮</div>
-        <h3>Branché sur Studio</h3>
-        <p>Rojo, le plugin VibeBlox et des tests Play automatiques. Un agent à la fois, dans l’ordre d’arrivée.</p>
+        <h3>Plugged into Studio</h3>
+        <p>Rojo, the VibeBlox plugin and automatic Play tests. One agent at a time, in order of arrival.</p>
       </a>
-      <a class="card spot w2 reveal" href="fonctionnalites.html#atelier" style="color:inherit">
+      <a class="card spot w2 reveal" href="features.html#workshop" style="color:inherit">
         <div class="ico">✨</div>
-        <h3>Atelier</h3>
-        <p>Des modèles faits dans Blender à partir de photos de référence, texturés, droits, en un seul fichier.</p>
+        <h3>Workshop</h3>
+        <p>Models made in Blender from reference photos: textured, upright, in a single file.</p>
         <div class="art"><div class="cube" style="margin:6px 0 0 8px"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
       </a>
-      <a class="card spot w2 reveal d1" href="fonctionnalites.html#dictee" style="color:inherit">
+      <a class="card spot w2 reveal d1" href="features.html#dictation" style="color:inherit">
         <div class="ico">🎙️</div>
-        <h3>Parle, il écrit</h3>
-        <p>Maintiens Ctrl + Espace : dictée française qui garde les mots anglais de Roblox (RemoteEvent, DataStore…).</p>
+        <h3>Speak, it types</h3>
+        <p>Hold Ctrl + Space: dictation in English or French that keeps Roblox terms (RemoteEvent, DataStore…).</p>
         <div class="art"><span class="pill"><span class="dotc"></span><span class="bars"><i style="--h:40;--d:1"></i><i style="--h:80;--d:2"></i><i style="--h:55;--d:3"></i><i style="--h:95;--d:4"></i><i style="--h:60;--d:5"></i><i style="--h:30;--d:6"></i><i style="--h:70;--d:7"></i><i style="--h:45;--d:8"></i></span><span class="dotc"></span></span></div>
       </a>
-      <a class="card spot w2 reveal d2" href="fonctionnalites.html#monjeu" style="color:inherit">
+      <a class="card spot w2 reveal d2" href="features.html#mygame" style="color:inherit">
         <div class="ico">📈</div>
-        <h3>Mon jeu &amp; Tous mes jeux</h3>
-        <p>Joueurs en direct, CCU, rétention, argent, appareils, pays, objectifs et bilan de la semaine écrit par le chef.</p>
+        <h3>My game &amp; All my games</h3>
+        <p>Live players, CCU, retention, money, devices, countries, goals and a weekly review written by the lead.</p>
       </a>
-      <a class="card spot w3 reveal" href="fonctionnalites.html#telephone" style="color:inherit">
+      <a class="card spot w3 reveal" href="features.html#phone" style="color:inherit">
         <div class="ico">📱</div>
-        <h3>Ton QG dans la poche</h3>
-        <p>L’appli téléphone reçoit la synthèse du chef, ses questions à choix et les statistiques en direct de tous tes jeux. Réponds, envoie une photo, donne une nouvelle tâche depuis le canapé.</p>
+        <h3>Your HQ in your pocket</h3>
+        <p>The phone app receives the lead’s summary, its multiple-choice questions and live stats for all your games. Answer, send a photo, give a new task from the couch.</p>
       </a>
-      <a class="card spot w3 reveal d1" href="fonctionnalites.html#discord" style="color:inherit">
+      <a class="card spot w3 reveal d1" href="features.html#discord" style="color:inherit">
         <div class="ico">📣</div>
-        <h3>Annonces Discord validées par l’équipe</h3>
-        <p>Nouvelle version, record de joueurs, objectif atteint : un agent rédige l’annonce, ton équipe l’accepte, la programme ou demande une modification. Rien ne part sans validation.</p>
+        <h3>Discord announcements approved by your team</h3>
+        <p>New version, player record, goal reached: an agent writes the announcement, your team accepts it, schedules it or asks for changes. Nothing goes out without approval.</p>
       </a>
     </div>
   </div>
 </section>
 
-<!-- ============ IA au choix ============ -->
+<!-- ============ Your choice of AI ============ -->
 <section class="block">
   <div class="wrap">
     <div class="head reveal">
-      <span class="eyebrow">Tes IA, ton choix</span>
-      <h2>VibeBlox ne fournit aucune IA. <span class="grad">Il fait travailler les tiennes.</span></h2>
-      <p>Tu branches les programmes d’agents que tu utilises déjà, avec ton propre abonnement, payé directement à Anthropic ou à OpenAI. Ou une IA locale, gratuite, qui tourne sur ta carte graphique. Rien de tout ça n’est compris dans le prix de VibeBlox.</p>
+      <span class="eyebrow">Your AIs, your choice</span>
+      <h2>VibeBlox provides no AI. <span class="grad">It puts yours to work.</span></h2>
+      <p>You plug in the agent programs you already use, with your own subscription, paid directly to Anthropic or OpenAI. Or a free local AI that runs on your graphics card. None of this is included in the price of VibeBlox.</p>
     </div>
     <div class="engines">
       <div class="card engine spot reveal">
         <div class="logo" style="background:rgba(217,119,87,.18);color:#d97757">C</div>
         <h3>Claude Code</h3>
-        <p class="muted">Le plus solide pour le code et la logique du jeu. Idéal en chef d’équipe.</p>
-        <ul><li>Abonnement Claude (Pro ou Max)</li><li>Modèle et effort choisis par agent</li><li>Skills VibeBlox : maps, interfaces, images</li></ul>
+        <p class="muted">The strongest for code and game logic. Ideal as team lead.</p>
+        <ul><li>Claude subscription (Pro or Max)</li><li>Model and effort chosen per agent</li><li>VibeBlox skills: maps, interfaces, images</li></ul>
       </div>
       <div class="card engine spot reveal d1">
         <div class="logo" style="background:rgba(140,122,230,.18);color:#bdafe3">X</div>
         <h3>Codex</h3>
-        <p class="muted">Excellent pour le graphisme, les interfaces et la génération d’images.</p>
-        <ul><li>Abonnement ChatGPT</li><li>Icônes et miniatures dans le style des jeux proches</li><li>Recherche web pour les références</li></ul>
+        <p class="muted">Excellent for graphics, interfaces and image generation.</p>
+        <ul><li>ChatGPT subscription</li><li>Icons and thumbnails in the style of similar games</li><li>Web search for references</li></ul>
       </div>
       <div class="card engine spot reveal d2">
         <div class="logo" style="background:rgba(161,201,155,.16);color:var(--green)">⌂</div>
-        <h3>IA locale</h3>
-        <p class="muted">Installée en un clic depuis Paramètres, réglée pour ta carte graphique.</p>
-        <ul><li>Gratuite, sans compte</li><li>Rien ne sort de ton PC</li><li>Parfaite pour les petites tâches</li></ul>
+        <h3>Local AI</h3>
+        <p class="muted">Installed in one click from Settings, tuned for your graphics card.</p>
+        <ul><li>Free, no account</li><li>Nothing leaves your PC</li><li>Perfect for small tasks</li></ul>
       </div>
     </div>
-    <p class="faint reveal" style="margin-top:22px;font-size:14px">Les jauges en haut de la fenêtre montrent ce qu’il te reste sur tes abonnements, et le QG compte les jetons consommés par chaque demande.</p>
+    <p class="faint reveal" style="margin-top:22px;font-size:14px">The gauges at the top of the window show what you have left on your subscriptions, and the HQ counts the tokens used by each request.</p>
   </div>
 </section>
 
-<!-- ============ Pendant que tu joues ============ -->
+<!-- ============ While you play ============ -->
 <section class="block tight">
-  <div class="wrap split" id="nuit">
+  <div class="wrap split" id="night">
     <div class="reveal">
-      <span class="eyebrow">Pendant que tu joues</span>
-      <h2>Ils travaillent. <span class="grad">Toi, tu es prévenu.</span></h2>
-      <p class="lead">Les agents ne prennent jamais ta souris ni ton clavier : Studio peut rester en arrière-plan pendant que tu joues ou que tu regardes une vidéo. Seul le chef te prévient, avec la demande d’origine et ce qui a été fait.</p>
-      <ul class="muted" style="padding-left:20px">
-        <li>Les questions à choix arrivent avec des cases à cocher.</li>
-        <li>VibeBlox redémarre tout seul après un plantage, et les agents reprennent leur tâche.</li>
-        <li>Les mises à jour s’installent en un clic, sans rien perdre.</li>
-      </ul>
+      <span class="eyebrow">While you play</span>
+      <h2>They work. <span class="grad">You get notified.</span></h2>
+      <p class="lead">The agents never take your mouse or keyboard: Studio can stay in the background while you play or watch a video. Only the lead notifies you, with the original request and what was done.</p>
+      <ul class="muted" style="padding-left:20px"><li>Multiple-choice questions arrive with checkboxes.</li><li>VibeBlox restarts by itself after a crash, and the agents resume their task.</li><li>Updates install in one click, without losing anything.</li></ul>
     </div>
     <div class="reveal d2" style="display:grid;gap:14px;justify-items:end">
       <div class="toastm">
-        <div class="gi">T<i>✓</i></div>
-        <div><b>Margaux a terminé</b><small>Pelle Mania · Cheffe</small>
-          <div class="req">Tu lui as demandé : « Ajoute une boutique d’œufs avec 3 raretés »</div>
-          <div style="font-size:13.5px">Boutique en place, interface validée sur téléphone, œuf 3D animé. Le test Play est passé sans erreur.</div>
-          <div class="acts"><span class="p">Ouvrir</span><span>Répondre</span><span>Voir la vidéo</span></div></div>
+        <div class="gi">P<i>✓</i></div>
+        <div><b>Margaux is done</b><small>Pelle Mania · Lead</small>
+          <div class="req">You asked: “Add an egg shop with 3 rarities”</div>
+          <div style="font-size:13.5px">Shop in place, interface approved on phone, animated 3D egg. The Play test passed with no errors.</div>
+          <div class="acts"><span class="p">Open</span><span>Reply</span><span>Watch the video</span></div></div>
       </div>
       <div class="toastm" style="margin-right:40px">
-        <div class="gi" style="background:linear-gradient(135deg,#18a9a7,#8fc6ee)">C<i style="background:var(--orange);color:#2a170c">?</i></div>
-        <div><b>Margaux te pose une question</b><small>Gem Rush Tycoon · Cheffe</small>
-          <div style="font-size:13.5px;margin-top:4px">Le prix du pass VIP : 199 ou 299 Robux ?</div>
-          <div class="acts"><span>199 Robux</span><span>299 Robux</span><span class="p">Répondre</span></div></div>
+        <div class="gi" style="background:linear-gradient(135deg,#18a9a7,#8fc6ee)">G<i style="background:var(--orange);color:#2a170c">?</i></div>
+        <div><b>Margaux has a question</b><small>Gem Rush Tycoon · Lead</small>
+          <div style="font-size:13.5px;margin-top:4px">The price of the VIP pass: 199 or 299 Robux?</div>
+          <div class="acts"><span>199 Robux</span><span>299 Robux</span><span class="p">Reply</span></div></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ Avis ============ -->
-<section class="block tight" id="avis">
+<!-- ============ Reviews ============ -->
+<section class="block tight" id="reviews">
   <div class="wrap">
     <div class="head center reveal">
-      <span class="eyebrow">Avis</span>
-      <h2>Ce qu’en disent <span class="grad">les créateurs</span></h2>
-      <p>Des développeurs seuls, des petites équipes et des groupes Roblox qui travaillent avec VibeBlox.</p>
+      <span class="eyebrow">Reviews</span>
+      <h2>What <span class="grad">creators</span> say</h2>
+      <p>Solo developers, small teams and Roblox groups who work with VibeBlox.</p>
     </div>
     <div data-reviews></div>
   </div>
 </section>
 
-<!-- ============ Tarifs (aperçu) ============ -->
+<!-- ============ Pricing (preview) ============ -->
 <section class="block">
   <div class="wrap">
     <div class="head center reveal">
-      <span class="eyebrow">Tarifs</span>
-      <h2>Paie une fois, <span class="grad">garde-le pour toujours.</span></h2>
-      <p>Un accès permanent pour chaque besoin : seul, en équipe ou pour tout un groupe Roblox. Essai gratuit, sans carte bancaire.</p>
+      <span class="eyebrow">Pricing</span>
+      <h2>Pay once, <span class="grad">keep it forever.</span></h2>
+      <p>A lifetime license for every need: solo, as a team or for a whole Roblox group. Free trial, no credit card.</p>
     </div>
     <div style="margin-bottom:40px"><div class="noai reveal">
       <div class="i">🔌</div>
-      <div><h3>VibeBlox ne fournit aucune IA.</h3>
-        <p>Il fait travailler ensemble <b>les IA que tu as déjà, avec tes propres abonnements</b> : Claude Code avec ton abonnement Claude, Codex avec ton abonnement ChatGPT, ou une IA locale gratuite qui tourne sur ton PC. <b>Les prix de VibeBlox ne comprennent aucun abonnement IA</b>, et VibeBlox ne prend rien sur tes jetons.</p>
-        <div class="apps"><span class="chip">Claude Code · ton abonnement Claude</span><span class="chip">Codex · ton abonnement ChatGPT</span><span class="chip">IA locale · gratuite</span></div></div>
+      <div><h3>VibeBlox provides no AI.</h3>
+        <p>It makes <b>the AIs you already have, with your own subscriptions</b> work together: Claude Code with your Claude subscription, Codex with your ChatGPT subscription, or a free local AI running on your PC. <b>VibeBlox prices include no AI subscription</b>, and VibeBlox takes nothing on your tokens.</p>
+        <div class="apps"><span class="chip">Claude Code · your Claude subscription</span><span class="chip">Codex · your ChatGPT subscription</span><span class="chip">Local AI · free</span></div></div>
     </div></div>
     <div class="plans" data-plans="teaser"></div>
-    <p class="center reveal" style="text-align:center;margin-top:30px"><a class="btn" href="tarifs.html">Comparer toutes les formules →</a></p>
+    <p class="center reveal" style="text-align:center;margin-top:30px"><a class="btn" href="pricing.html">Compare all plans →</a></p>
   </div>
 </section>
 
@@ -267,18 +264,19 @@
     <div class="cta-band reveal">
       <img class="floaty" src="assets/icone.png" alt="" style="left:6%;top:18%">
       <img class="floaty" src="assets/icone.png" alt="" style="right:7%;bottom:16%;width:48px;animation-delay:-3s">
-      <span class="eyebrow">Prêt ?</span>
-      <h2>Ouvre ton projet. <span class="grad">Ton équipe t’attend.</span></h2>
-      <p>Un petit fichier de 3 Ko télécharge et vérifie VibeBlox, puis l’installe dans le dossier de ton choix. Aucun droit administrateur, aucune installation de Python.</p>
+      <span class="eyebrow">Ready?</span>
+      <h2>Open your project. <span class="grad">Your team is waiting.</span></h2>
+      <p>A tiny 3 KB file downloads and verifies VibeBlox, then installs it in the folder of your choice. No admin rights, no Python to install.</p>
       <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-        <a class="btn primary big" href="telecharger.html">Télécharger pour Windows</a>
-        <a class="btn big" href="guide.html">Lire le guide</a>
+        <a class="btn primary big" href="download.html">Download for Windows</a>
+        <a class="btn big" href="guide.html">Read the guide</a>
       </div>
     </div>
   </div>
 </section>
 
 </main>
+<script src="js/lang.js"></script>
 <script src="js/data.js"></script>
 <script src="js/mock.js"></script>
 <script src="js/site.js"></script>

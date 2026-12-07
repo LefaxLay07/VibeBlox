@@ -1,9 +1,19 @@
-// The in-app guide (src/guide_text.py, copied into data.js) as pages: chapters on the left, search, previous / next.
+// The in-app guide (src/guide_text.py, built into js/guide/<lang>.js) as pages: chapters on the left, search, previous / next.
 (function () {
   const G = window.GUIDE || [];
   const toc = document.getElementById('gtoc'), page = document.getElementById('gpage'), search = document.getElementById('gsearch');
   const esc = s => s.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
   const fold = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const T = {
+    chapter: (i, n) => L({en: `Chapter ${i} of ${n}`, fr: `Chapitre ${i} sur ${n}`, es: `Capítulo ${i} de ${n}`, ru: `Глава ${i} из ${n}`, zh: `第 ${i} 章，共 ${n} 章`, ja: `第 ${i} 章 / 全 ${n} 章`}),
+    search: {en: 'Search', fr: 'Recherche', es: 'Búsqueda', ru: 'Поиск', zh: '搜索', ja: '検索'},
+    results: n => L({en: `${n} result${n > 1 ? 's' : ''}`, fr: `${n} résultat${n > 1 ? 's' : ''}`, es: `${n} resultado${n > 1 ? 's' : ''}`, ru: `Найдено: ${n}`, zh: `${n} 个结果`, ja: `${n} 件の結果`}),
+    none: {en: 'No results', fr: 'Aucun résultat', es: 'Sin resultados', ru: 'Ничего не найдено', zh: '没有结果', ja: '結果がありません'},
+    for: q => L({en: `for “${q}”`, fr: `pour « ${q} »`, es: `para «${q}»`, ru: `по запросу «${q}»`, zh: `搜索“${q}”`, ja: `「${q}」の検索結果`}),
+    other: {en: 'Try another word: “Studio”, “agent”, “phone”, “sync”…', fr: 'Essaie un autre mot : « Studio », « agent », « téléphone », « synchro »…',
+      es: 'Prueba con otra palabra: «Studio», «agente», «móvil», «sincronización»…', ru: 'Попробуй другое слово: «Studio», «агент», «телефон», «синхронизация»…',
+      zh: '换个词试试：“Studio”“代理”“手机”“同步”…', ja: '別の言葉で試してください：「Studio」「エージェント」「スマホ」「同期」…'},
+    download: {en: 'Download VibeBlox →', fr: 'Télécharger VibeBlox →', es: 'Descargar VibeBlox →', ru: 'Скачать VibeBlox →', zh: '下载 VibeBlox →', ja: 'VibeBlox をダウンロード →'}};
   const ICONS = {home: '🏠', folder: '📁', terminal: '🤖', hq: '🧭', settings: '⚙️', play: '🎮', library: '📚', chart: '📈', phone: '📱', chat: '📣', help: '🛟', info: 'ⓘ'};
 
   // Small inline formatting: `code`, file names and paths stay readable.
@@ -23,11 +33,11 @@
     const i = Math.max(0, G.findIndex(c => c.id === id));
     const c = G[i], prev = G[i - 1], next = G[i + 1];
     toc.querySelectorAll('a').forEach(a => a.classList.toggle('on', a.dataset.id === c.id));
-    page.innerHTML = `<span class="eyebrow">Chapitre ${i + 1} sur ${G.length}</span><h2>${esc(c.title)}</h2>
+    page.innerHTML = `<span class="eyebrow">${T.chapter(i + 1, G.length)}</span><h2>${esc(c.title)}</h2>
       <p class="intro">${fmt(c.intro)}</p>
       ${c.sections.map((s, k) => `<h3 id="${c.id}-${k}">${esc(s.title)}</h3>${s.blocks.map(block).join('')}`).join('')}
       <div class="gnav">${prev ? `<a class="btn" href="#${prev.id}">← ${esc(prev.title)}</a>` : '<span></span>'}
-        ${next ? `<a class="btn primary" href="#${next.id}">${esc(next.title)} →</a>` : '<a class="btn primary" href="telecharger.html">Télécharger VibeBlox →</a>'}</div>`;
+        ${next ? `<a class="btn primary" href="#${next.id}">${esc(next.title)} →</a>` : `<a class="btn primary" href="download.html">${L(T.download)}</a>`}</div>`;
     if (focus) page.closest('.guide').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
   }
 
@@ -43,10 +53,10 @@
     const hits = index.filter(r => { const t = fold(r.s.title + ' ' + r.text); return words.every(w => t.includes(w)); }).slice(0, 30);
     const mark = s => { let h = esc(s); for (const w of words) h = h.replace(new RegExp('(' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi'), '<mark>$1</mark>'); return h; };
     toc.querySelectorAll('a').forEach(a => a.classList.remove('on'));
-    page.innerHTML = `<span class="eyebrow">Recherche</span><h2>${hits.length ? hits.length + ' résultat' + (hits.length > 1 ? 's' : '') : 'Aucun résultat'}</h2>
-      <p class="intro">pour « ${esc(q)} »</p>
+    page.innerHTML = `<span class="eyebrow">${L(T.search)}</span><h2>${hits.length ? T.results(hits.length) : L(T.none)}</h2>
+      <p class="intro">${T.for(esc(q))}</p>
       <div class="results">${hits.map(r => `<a href="#${r.c.id}" data-k="${r.k}"><b>${esc(r.c.title)} › ${esc(r.s.title)}</b><small>${mark(r.text)}</small></a>`).join('')}</div>
-      ${hits.length ? '' : '<p class="muted">Essaie un autre mot : « Studio », « agent », « téléphone », « synchro »…</p>'}`;
+      ${hits.length ? '' : `<p class="muted">${L(T.other)}</p>`}`;
   }
 
   let typing;

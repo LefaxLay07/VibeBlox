@@ -647,3 +647,37 @@ footer{border-top:1px solid rgba(255,255,255,.06);padding:60px 0 40px;margin-top
 .rv figcaption small{color:var(--faint);font-size:12.5px}
 .rgive{text-align:center;margin-top:18px}
 @media (max-width:760px){.rsum{margin-top:-20px}.rv{padding:18px}}
+
+/* ---------- Languages: menu with flags, suggestion, scripts ---------- */
+.flag{width:21px;height:14px;border-radius:3px;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.14);display:block}
+.langs{position:relative}
+.lang-btn{display:flex;align-items:center;gap:7px;height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--glass-line);
+  background:rgba(255,255,255,.05);color:var(--text);font:600 13px var(--body);cursor:pointer;transition:background .15s}
+.lang-btn:hover,.langs.open .lang-btn{background:rgba(255,255,255,.1)}
+.lang-btn i{font-style:normal;font-size:10px;color:var(--faint);transition:transform .2s}
+.langs.open .lang-btn i{transform:rotate(180deg)}
+.lang-menu{position:absolute;right:0;top:calc(100% + 10px);min-width:190px;padding:6px;border-radius:18px;background:rgba(26,23,21,.96);
+  border:1px solid var(--glass-line);box-shadow:inset 0 1px 0 var(--glass-hi),0 18px 46px rgba(0,0,0,.55);
+  opacity:0;transform:translateY(-6px) scale(.98);transform-origin:top right;pointer-events:none;transition:opacity .16s,transform .16s;z-index:60}
+.langs.open .lang-menu{opacity:1;transform:none;pointer-events:auto}
+.lang-menu a{display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:12px;color:var(--muted);font-size:14.5px;font-weight:600}
+.lang-menu a:hover{background:rgba(255,255,255,.07);color:var(--text)}
+.lang-menu a.on{color:var(--text);background:rgba(240,155,115,.12)}
+.lang-menu a b{margin-left:auto;color:var(--orange)}
+.lang-hint{position:fixed;left:50%;top:86px;transform:translate(-50%,-14px);z-index:45;display:flex;align-items:center;gap:12px;
+  padding:8px 8px 8px 16px;border-radius:999px;background:rgba(26,23,21,.94);border:1px solid var(--glass-line);
+  box-shadow:inset 0 1px 0 var(--glass-hi),0 14px 40px rgba(0,0,0,.5);font-size:14px;opacity:0;transition:opacity .3s,transform .3s;max-width:calc(100% - 24px)}
+.lang-hint.in{opacity:1;transform:translate(-50%,0)}
+.lang-hint button{width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.06);color:var(--muted);cursor:pointer;flex:none}
+.lang-hint button:hover{color:var(--text);background:rgba(255,255,255,.12)}
+.price b .cur.pre{margin:0 3px 0 0}
+@media (max-width:1180px){.nav .links a{padding:7px 11px;font-size:14px}}
+@media (max-width:900px){.lang-btn span{display:none}.lang-btn{padding:0 11px}.lang-hint{top:78px;font-size:13px}.lang-hint span{min-width:0}}
+@media (max-width:480px){.lang-hint{flex-wrap:wrap;justify-content:center;border-radius:20px;padding:10px 12px;width:calc(100% - 24px)}}
+/* Cyrillic and Chinese/Japanese: fonts that have the letters, no tight tracking for ideograms. */
+:lang(ru){--display:"Segoe UI",system-ui,sans-serif}
+:lang(zh){--display:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-serif;--body:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-serif}
+:lang(ja){--display:"Yu Gothic UI","Meiryo UI","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;--body:"Yu Gothic UI","Meiryo UI","Hiragino Sans","Noto Sans JP",system-ui,sans-serif}
+:lang(zh) :is(h1,h2,h3,h4),:lang(ja) :is(h1,h2,h3,h4){letter-spacing:0;line-height:1.25}
+:lang(zh) .eyebrow,:lang(ja) .eyebrow{letter-spacing:.5px}
+:lang(zh),:lang(ja){line-break:strict}

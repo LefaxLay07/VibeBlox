@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add('js')</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VibeBlox · あなたの Roblox ゲームの本部</title>
+<meta name="description" content="VibeBlox は、Roblox プロジェクト、Roblox Studio、そして AI エージェントのチーム（Claude Code、Codex、ローカル AI）を 3D の本部にまとめます。コード、モデリング、テスト、公開まで一緒に進めます。">
+<meta name="theme-color" content="#131210">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+<script type="importmap">{"imports":{"three":"../assets/vendor/three/three.module.js"}}</script>
+<link rel="alternate" hreflang="en" href="https://lefaxlay07.github.io/VibeBlox/site/index.html">
+<link rel="alternate" hreflang="fr" href="https://lefaxlay07.github.io/VibeBlox/site/fr/index.html">
+<link rel="alternate" hreflang="es" href="https://lefaxlay07.github.io/VibeBlox/site/es/index.html">
+<link rel="alternate" hreflang="ru" href="https://lefaxlay07.github.io/VibeBlox/site/ru/index.html">
+<link rel="alternate" hreflang="zh-CN" href="https://lefaxlay07.github.io/VibeBlox/site/zh/index.html">
+<link rel="alternate" hreflang="ja" href="https://lefaxlay07.github.io/VibeBlox/site/ja/index.html">
+<link rel="alternate" hreflang="x-default" href="https://lefaxlay07.github.io/VibeBlox/site/index.html">
+<script>(function(){try{var s=localStorage.getItem('vb-lang'),c='ja';if(s&&s!==c&&/^(en|fr|es|ru|zh|ja)$/.test(s)){var f=location.pathname.split('/').pop()||'index.html';location.replace('../'+(s==='en'?'':s+'/')+f+location.search+location.hash)}}catch(e){}})()</script>
+</head>
+<body data-page="home">
+<main id="main">
+
+<!-- ============ HERO: the HQ in 3D ============ -->
+<section class="hero">
+  <div class="hero-scene" data-qg></div>
+  <div class="tags" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="chip hot" style="margin-bottom:22px"><span class="ph working"></span> アーリーアクセス · バージョン <span data-version></span></span>
+      <h1>あなたの Roblox ゲームを、<span class="grad">AI チームが作ります。</span></h1>
+      <p class="lead">VibeBlox は、あなたのプロジェクト、Roblox Studio、そしてすでに使っている AI（Claude Code、Codex、ローカル AI。契約はあなた自身のもの）を 3D の本部にまとめます。ミッションを出すと、リーダーが分担し、チームがコード・モデリング・Studio でのテストを行い、最後にまとめを届けます。</p>
+      <div class="actions">
+        <a class="btn primary big" href="download.html">無料で試す</a>
+        <a class="btn big" href="#story">仕組みを見る</a>
+      </div>
+      <form class="mission card" id="mission" autocomplete="off">
+        <span aria-hidden="true">🎯</span>
+        <label class="skip" for="mission-text">チームへのミッション</label>
+        <input id="mission-text" maxlength="140" placeholder="チームにミッションを出そう…">
+        <button class="btn primary" type="submit">リーダーに送る ➤</button>
+      </form>
+      <div class="ideas">
+        <button data-m="レアリティ 3 段階のタマゴショップを追加して">🥚 タマゴショップ</button>
+        <button data-m="ダンジョン用に炎の剣を作って">🗡️ 炎の剣</button>
+        <button data-m="ゲームのアイコンとサムネイル 3 枚を作って">🎨 ゲームアイコン</button>
+        <button data-m="スマホでチュートリアルをテストして">📱 スマホでテスト</button>
+      </div>
+    </div>
+  </div>
+  <div class="feed" aria-live="polite"></div>
+  <div class="scroll-hint"><i></i>スクロール</div>
+</section>
+
+<!-- ============ What the team does ============ -->
+<div class="strip" aria-hidden="true">
+  <div class="marquee"><span>Luau のコードを書く</span><span>Blender でモデルを作る</span><span>プレイヤーとして Play テスト</span><span>テストを録画する</span><span>UI をデザインする</span><span>アイコンとサムネイルを作る</span><span>キャラクターを動かす</span><span>フリー素材の音を探す</span><span>マップをチェックする</span><span>ゲームの統計を読む</span><span>Discord で更新を告知する</span><span>スマホに知らせる</span></div>
+</div>
+
+<!-- ============ Story: one mission, end to end ============ -->
+<section class="block" id="story">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">ひとつのミッションを最初から最後まで</span>
+      <h2>アイデアからテスト済みのゲームまで、<span class="grad">VibeBlox の中だけで。</span></h2>
+      <p>「レアリティ 3 段階のタマゴショップを追加して」と書くと、こうなります。ウィンドウのタブをクリックしてみてください。これがアプリの画面です。</p>
+    </div>
+    <div class="story" data-story>
+      <div class="steps">
+        <div class="step on" data-s="agents">
+          <div class="num"><i>1</i> チームが動き出す</div>
+          <h3>エージェントごとにパネル、名前、役割があります。</h3>
+          <p>リーダーの Margaux が依頼を分け、それぞれを適任のエージェントに任せます。スクリプトは Gabin、UI は Hugo、モデルは Léa。状態はひと目でわかります。</p>
+          <ul><li><span class="ph working"></span> 緑の点滅：作業中</li><li><span class="ph thinking"></span> オレンジの回転：考え中</li><li><span class="ph paused"></span> 一時停止：Studio の順番待ち</li></ul>
+          <div class="mobile-shot"></div>
+        </div>
+        <div class="step" data-s="chef">
+          <div class="num"><i>2</i> あなたへのまとめは 1 通だけ</div>
+          <h3>声がかかるのは、すべて終わったときの 1 回だけ。</h3>
+          <p>エージェントの報告はリーダーの会話にたたまれます。最後に「完了した作業」のまとめが緑の枠でチームの画像付きで届き、PC やスマホに通知が来ます。</p>
+          <div class="mobile-shot"></div>
+        </div>
+        <div class="step" data-s="atelier">
+          <div class="num"><i>3</i> ワークショップが的確に質問</div>
+          <h3>作りたいものを書くと、AI が足りない点を質問します。</h3>
+          <p>画像、3D モデル、アイコン、UI、アニメーション、サウンド。ワークショップが選択肢（スタイル、サイズ、プロジェクト内の既存テクスチャ）を示し、専用エージェントがチームの手をわずらわせずに作ります。</p>
+          <div class="mobile-shot"></div>
+        </div>
+        <div class="step" data-s="library">
+          <div class="num"><i>4</i> すべてはライブラリを通る</div>
+          <h3>Studio に入る前に、すべての作品を確認できます。</h3>
+          <p>回転する 3D モデル、アバターで再生されるアニメーション、波形付きのサウンド、PC・スマホ・コンソールを再現するラボでの UI。「+2」のバッジで新着がわかります。モデルを右クリックすれば、アニメーション、サウンド追加、作り直しも。</p>
+          <div class="mobile-shot"></div>
+        </div>
+        <div class="step" data-s="studio">
+          <div class="num"><i>5</i> 本物のプレイヤーのようにテスト</div>
+          <h3>エージェントが Play を起動し、クリックし、歩き、録画します。</h3>
+          <p>本物のクリックとキー入力をバックグラウンドで Studio に送るので、あなたのマウスとキーボードは奪われません。テストはすべて録画され、ステップごとのチャプター付きでライブラリ › 動画に保存されます。</p>
+          <div class="mobile-shot"></div>
+        </div>
+        <div class="step" data-s="game">
+          <div class="num"><i>6</i> プレイヤーの反応もわかる</div>
+          <h3>マイゲーム：プレイヤー、D1 リテンション、Robux、レビュー、競合。</h3>
+          <p>ワンクリックで入るモジュールが、公開中のゲームで起きていることを計測します。どの数字でも「なぜ？」を押せば、リーダーがデータとコードを調べて原因を探します。</p>
+          <div class="mobile-shot"></div>
+        </div>
+      </div>
+      <div class="sticky"><div data-mock="agents chef atelier library studio game" data-active="agents"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Bento ============ -->
+<section class="block tight">
+  <div class="wrap">
+    <div class="head center reveal">
+      <span class="eyebrow">すべてをひとつに</span>
+      <h2>見た目のためではなく、<span class="grad">ゲームを出すために。</span></h2>
+      <p>VibeBlox の各タブが、これまで手作業で使い分けていたツールを置き換えます。</p>
+    </div>
+    <div class="bento">
+      <a class="card spot w4 reveal" href="features.html#hq" style="color:inherit">
+        <div class="glow"></div>
+        <div class="ico">🏢</div>
+        <h3>本部、3D のオープンオフィス</h3>
+        <p>ブロックのアバターがチームごとに机に並びます。誰が作業中で、誰が考え中で、誰が待っているかがわかります。エージェントごとに名前・服装・アクセサリーを選び、プロフィールを設定できます。</p>
+        <div class="art" style="display:flex;gap:8px;flex-wrap:wrap">
+          <span class="chip"><span class="ph working"></span> Gabin · Gameplay</span><span class="chip"><span class="ph thinking"></span> Léa · 3D モデラー</span><span class="chip"><span class="ph paused"></span> Nathan · テスター</span><span class="chip"><span class="ph idle"></span> Chloé · 画像</span>
+        </div>
+      </a>
+      <a class="card spot w2 reveal d1" href="features.html#studio" style="color:inherit">
+        <div class="ico">🎮</div>
+        <h3>Studio と直結</h3>
+        <p>Rojo、VibeBlox プラグイン、自動 Play テスト。エージェントは到着順にひとりずつ。</p>
+      </a>
+      <a class="card spot w2 reveal" href="features.html#workshop" style="color:inherit">
+        <div class="ico">✨</div>
+        <h3>ワークショップ</h3>
+        <p>参考写真をもとに Blender で作るモデル。テクスチャ付き、まっすぐ、1 ファイルで。</p>
+        <div class="art"><div class="cube" style="margin:6px 0 0 8px"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      </a>
+      <a class="card spot w2 reveal d1" href="features.html#dictation" style="color:inherit">
+        <div class="ico">🎙️</div>
+        <h3>話せば、書いてくれる</h3>
+        <p>Ctrl + Space を押したまま話すだけ。英語・フランス語の音声入力で、Roblox の用語（RemoteEvent、DataStore…）もそのまま。</p>
+        <div class="art"><span class="pill"><span class="dotc"></span><span class="bars"><i style="--h:40;--d:1"></i><i style="--h:80;--d:2"></i><i style="--h:55;--d:3"></i><i style="--h:95;--d:4"></i><i style="--h:60;--d:5"></i><i style="--h:30;--d:6"></i><i style="--h:70;--d:7"></i><i style="--h:45;--d:8"></i></span><span class="dotc"></span></span></div>
+      </a>
+      <a class="card spot w2 reveal d2" href="features.html#mygame" style="color:inherit">
+        <div class="ico">📈</div>
+        <h3>マイゲーム &amp; すべてのゲーム</h3>
+        <p>リアルタイムのプレイヤー、CCU、リテンション、収益、デバイス、国、目標、そしてリーダーが書く週間レビュー。</p>
+      </a>
+      <a class="card spot w3 reveal" href="features.html#phone" style="color:inherit">
+        <div class="ico">📱</div>
+        <h3>本部をポケットに</h3>
+        <p>スマホアプリに、リーダーのまとめ、選択式の質問、全ゲームのリアルタイム統計が届きます。ソファから返信も、写真送信も、新しいタスクの指示も。</p>
+      </a>
+      <a class="card spot w3 reveal d1" href="features.html#discord" style="color:inherit">
+        <div class="ico">📣</div>
+        <h3>チームが承認する Discord 告知</h3>
+        <p>新バージョン、プレイヤー数の記録、目標達成。エージェントが告知文を書き、チームが承認・予約・修正依頼を行います。承認なしには何も送られません。</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Your choice of AI ============ -->
+<section class="block">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">AI はあなたが選ぶ</span>
+      <h2>VibeBlox は AI を提供しません。<span class="grad">あなたの AI を働かせます。</span></h2>
+      <p>すでに使っているエージェントプログラムを、あなた自身の契約（Anthropic や OpenAI に直接支払い）でつなぎます。グラフィックカードで動く無料のローカル AI も使えます。どれも VibeBlox の価格には含まれません。</p>
+    </div>
+    <div class="engines">
+      <div class="card engine spot reveal">
+        <div class="logo" style="background:rgba(217,119,87,.18);color:#d97757">C</div>
+        <h3>Claude Code</h3>
+        <p class="muted">コードとゲームロジックに最も強く、チームリーダーに最適。</p>
+        <ul><li>Claude の契約（Pro または Max）</li><li>エージェントごとにモデルと推論の強さを選択</li><li>VibeBlox のスキル：マップ、UI、画像</li></ul>
+      </div>
+      <div class="card engine spot reveal d1">
+        <div class="logo" style="background:rgba(140,122,230,.18);color:#bdafe3">X</div>
+        <h3>Codex</h3>
+        <p class="muted">グラフィック、UI、画像生成に優れています。</p>
+        <ul><li>ChatGPT の契約</li><li>似たゲームのスタイルでアイコンとサムネイルを作成</li><li>Web 検索で参考資料を探す</li></ul>
+      </div>
+      <div class="card engine spot reveal d2">
+        <div class="logo" style="background:rgba(161,201,155,.16);color:var(--green)">⌂</div>
+        <h3>ローカル AI</h3>
+        <p class="muted">設定からワンクリックでインストール。グラフィックカードに合わせて調整。</p>
+        <ul><li>無料、アカウント不要</li><li>データは PC の外に出ません</li><li>小さなタスクにぴったり</li></ul>
+      </div>
+    </div>
+    <p class="faint reveal" style="margin-top:22px;font-size:14px">ウィンドウ上部のゲージで契約の残量がわかり、本部はリクエストごとのトークン消費を数えます。</p>
+  </div>
+</section>
+
+<!-- ============ While you play ============ -->
+<section class="block tight">
+  <div class="wrap split" id="night">
+    <div class="reveal">
+      <span class="eyebrow">あなたが遊んでいる間に</span>
+      <h2>彼らが働き、<span class="grad">あなたには知らせが届く。</span></h2>
+      <p class="lead">エージェントがマウスやキーボードを奪うことはありません。ゲームや動画を楽しむ間も Studio は裏で動けます。通知してくるのはリーダーだけ。元の依頼と完了した作業を添えて。</p>
+      <ul class="muted" style="padding-left:20px"><li>選択式の質問はチェックボックス付きで届きます。</li><li>クラッシュしても VibeBlox は自動で再起動し、エージェントは作業を再開します。</li><li>アップデートはワンクリック。何も失いません。</li></ul>
+    </div>
+    <div class="reveal d2" style="display:grid;gap:14px;justify-items:end">
+      <div class="toastm">
+        <div class="gi">P<i>✓</i></div>
+        <div><b>Margaux が完了しました</b><small>Pelle Mania · リーダー</small>
+          <div class="req">あなたの依頼：「レアリティ 3 段階のタマゴショップを追加して」</div>
+          <div style="font-size:13.5px">ショップ完成、UI はスマホで確認済み、3D のタマゴはアニメーション付き。Play テストはエラーなしで通過。</div>
+          <div class="acts"><span class="p">開く</span><span>返信</span><span>動画を見る</span></div></div>
+      </div>
+      <div class="toastm" style="margin-right:40px">
+        <div class="gi" style="background:linear-gradient(135deg,#18a9a7,#8fc6ee)">G<i style="background:var(--orange);color:#2a170c">?</i></div>
+        <div><b>Margaux から質問です</b><small>Gem Rush Tycoon · リーダー</small>
+          <div style="font-size:13.5px;margin-top:4px">VIP パスの価格は 199 Robux と 299 Robux のどちら？</div>
+          <div class="acts"><span>199 Robux</span><span>299 Robux</span><span class="p">返信</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Reviews ============ -->
+<section class="block tight" id="reviews">
+  <div class="wrap">
+    <div class="head center reveal">
+      <span class="eyebrow">レビュー</span>
+      <h2><span class="grad">クリエイター</span>の声</h2>
+      <p>VibeBlox を使う個人開発者、小さなチーム、Roblox グループ。</p>
+    </div>
+    <div data-reviews></div>
+  </div>
+</section>
+
+<!-- ============ Pricing (preview) ============ -->
+<section class="block">
+  <div class="wrap">
+    <div class="head center reveal">
+      <span class="eyebrow">料金</span>
+      <h2>一度の支払いで、<span class="grad">ずっと使える。</span></h2>
+      <p>個人でも、チームでも、Roblox グループ全体でも使える買い切りライセンス。無料体験、クレジットカード不要。</p>
+    </div>
+    <div style="margin-bottom:40px"><div class="noai reveal">
+      <div class="i">🔌</div>
+      <div><h3>VibeBlox は AI を提供しません。</h3>
+        <p><b>あなたがすでに持っている AI を、あなた自身の契約で</b>連携させます。Claude Code は Claude の契約で、Codex は ChatGPT の契約で、あるいは PC で動く無料のローカル AI で。<b>VibeBlox の価格に AI の契約は含まれず</b>、トークンから手数料を取ることもありません。</p>
+        <div class="apps"><span class="chip">Claude Code · あなたの Claude 契約</span><span class="chip">Codex · あなたの ChatGPT 契約</span><span class="chip">ローカル AI · 無料</span></div></div>
+    </div></div>
+    <div class="plans" data-plans="teaser"></div>
+    <p class="center reveal" style="text-align:center;margin-top:30px"><a class="btn" href="pricing.html">すべてのプランを比較 →</a></p>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="block tight">
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <img class="floaty" src="../assets/icone.png" alt="" style="left:6%;top:18%">
+      <img class="floaty" src="../assets/icone.png" alt="" style="right:7%;bottom:16%;width:48px;animation-delay:-3s">
+      <span class="eyebrow">準備はいい？</span>
+      <h2>プロジェクトを開こう。<span class="grad">チームが待っています。</span></h2>
+      <p>3 KB の小さなファイルが VibeBlox をダウンロード・検証し、好きなフォルダーにインストールします。管理者権限も Python のインストールも不要です。</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <a class="btn primary big" href="download.html">Windows 版をダウンロード</a>
+        <a class="btn big" href="guide.html">ガイドを読む</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<script src="../js/lang.js"></script>
+<script src="../js/data.js"></script>
+<script src="../js/mock.js"></script>
+<script src="../js/site.js"></script>
+<script src="../js/plans.js"></script>
+<script src="../js/reviews.js"></script>
+<script type="module" src="../js/qg.js"></script>
+</body>
+</html>
