@@ -17,7 +17,7 @@ window.GUIDE = [
       "Mon jeu : les statistiques de ton jeu publié (joueurs, retour, argent, avis…).",
       "Notes, Graphify : les notes du projet et la carte du code, pour que les agents s’y retrouvent.",
       "Équipe : qui a confié quoi à qui, et les comptes rendus.",
-      "Versions : l’historique Git du projet. Projet : Rojo, Studio, la synchro d’équipe."
+      "Versions : l’historique Git du projet. Projet : le serveur de fichiers, Studio, la synchro d’équipe."
      ]
     ]
    },
@@ -26,7 +26,7 @@ window.GUIDE = [
     "blocks": [
      [
       "1. Ouvre ou crée un projet depuis l’Accueil.",
-      "2. Relie Roblox Studio (Rojo et le plugin VibeBlox), page Projet.",
+      "2. Relie Roblox Studio (le plugin VibeBlox se connecte tout seul), page Projet.",
       "3. Ajoute un agent (page Agents) ou écris une mission dans le QG."
      ],
      {
@@ -45,7 +45,7 @@ window.GUIDE = [
    {
     "title": "Ouvrir ou créer",
     "blocks": [
-     "Accueil › Ouvrir un projet : choisis le dossier du jeu (celui qui contient default.project.json). Accueil › Nouveau projet : VibeBlox crée un projet Rojo vide.",
+     "Accueil › Ouvrir un projet : choisis le dossier du jeu (celui qui contient default.project.json). Accueil › Nouveau projet : VibeBlox crée un projet vide (au format Rojo, sans avoir besoin de Rojo).",
      {
       "warn": "Si ton jeu est un clone Git dans un sous-dossier, ouvre ce sous-dossier, pas le dossier du dessus : sinon la synchro et les statistiques ne parlent pas au bon dépôt."
      }
@@ -56,7 +56,7 @@ window.GUIDE = [
     "blocks": [
      "Paramètres › Outils montre ce qui manque, avec un bouton Installer :",
      [
-      "Git (versions et synchro d’équipe), Node.js (outils des agents), Rojo (fichiers vers Studio).",
+      "Git (versions et synchro d’équipe). Node.js est inclus dans VibeBlox et Rojo n’est plus nécessaire.",
       "Claude Code, Codex ou OpenCode : au moins un programme d’agent. Il faut ensuite te connecter à ton compte (abonnement Claude ou ChatGPT) dans son terminal, une seule fois.",
       "luau-lsp : vérification des types Luau, utilisée par les agents avant leurs tests.",
       "IA locale (Paramètres › Agents IA) : un agent qui tourne sur ta carte graphique, sans abonnement."
@@ -66,13 +66,14 @@ window.GUIDE = [
    {
     "title": "Relier Roblox Studio",
     "blocks": [
-     "Page Projet › Rojo : clique sur Démarrer. Rojo sert les fichiers du projet au Studio de ce PC.",
+     "Page Projet › Serveur de fichiers : il démarre tout seul avec le projet. VibeBlox a son propre serveur, rien à installer ; « Rojo installé » reste possible si un projet en a besoin.",
      [
-      "Qui connecte Rojo au jeu ? « Moi » si tu travailles seul ou si c’est toi qui synchronises. « Un coéquipier » en Team Create quand quelqu’un d’autre le fait déjà.",
+      "Qui synchronise la place ? « Moi » si tu travailles seul ou si c’est toi qui synchronises. « Un coéquipier » en Team Create quand quelqu’un d’autre le fait déjà.",
       "Le plugin VibeBlox est installé tout seul au démarrage de VibeBlox. Après une mise à jour, redémarre Studio.",
       "Ouvre la place du jeu dans Studio : le plugin VibeBlox s’y relie et synchronise les fichiers tout seul. Plus besoin du plugin Rojo ni du bouton Connect.",
       "La première synchro d’une place ne demande ton accord que si elle change ou supprime quelque chose dans Studio, et elle le sauvegarde d’abord.",
-      "Dans Studio, onglet Plugins › VibeBlox : le panneau dit si les agents voient ce Studio et où en est la synchro. Avec plusieurs projets ouverts, clique sur le bon projet : le choix est retenu pour cette place."
+      "Dans Studio, onglet Plugins › VibeBlox : le panneau dit si les agents voient ce Studio et où en est la synchro. Avec plusieurs projets ouverts, clique sur le bon projet : le choix est retenu pour cette place.",
+      "Onglet Connexion du même panneau : l’adresse et le port du serveur, avec Connecter, Déconnecter et Tester, si la synchro ne démarre pas toute seule ou pour un serveur lancé à la main. Le choix est retenu pour cette place ; « Revenir au port de VibeBlox » l’annule."
      ],
      {
       "tip": "Le point vert « Studio connecté » de la page Projet veut dire que les agents peuvent lire, modifier et tester la place."

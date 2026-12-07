@@ -17,7 +17,7 @@ window.GUIDE = [
       "My game: the stats of your published game (players, retention, money, reviews…).",
       "Notes, Graphify: the project notes and the map of the code, so the agents find their way.",
       "Team: who handed what to whom, and the reports.",
-      "Versions: the project’s Git history. Project: Rojo, Studio, team sync."
+      "Versions: the project’s Git history. Project: the file server, Studio, the team sync."
      ]
     ]
    },
@@ -26,7 +26,7 @@ window.GUIDE = [
     "blocks": [
      [
       "1. Open or create a project from Home.",
-      "2. Link Roblox Studio (Rojo and the VibeBlox plugin), Project page.",
+      "2. Link Roblox Studio (the VibeBlox plugin connects by itself), Project page.",
       "3. Add an agent (Agents page) or write a mission in the HQ."
      ],
      {
@@ -45,7 +45,7 @@ window.GUIDE = [
    {
     "title": "Open or create",
     "blocks": [
-     "Home › Open a project: pick the game’s folder (the one that contains default.project.json). Home › New project: VibeBlox creates an empty Rojo project.",
+     "Home › Open a project: choose the game’s folder (the one with default.project.json). Home › New project: VibeBlox creates an empty project (in Rojo’s format, without needing Rojo).",
      {
       "warn": "If your game is a Git clone in a subfolder, open that subfolder, not the folder above it: otherwise sync and stats talk to the wrong repository."
      }
@@ -56,7 +56,7 @@ window.GUIDE = [
     "blocks": [
      "Settings › Tools shows what is missing, with an Install button:",
      [
-      "Git (versions and team sync), Node.js (agent tools), Rojo (files to Studio).",
+      "Git (versions and team sync). Node.js is included in VibeBlox and Rojo is no longer needed.",
       "Claude Code, Codex or OpenCode: at least one agent program. Then sign in to your account (Claude or ChatGPT subscription) in its terminal, once.",
       "luau-lsp: Luau type checking, used by the agents before their tests.",
       "Local AI (Settings › AI agents): an agent that runs on your graphics card, with no subscription."
@@ -66,13 +66,14 @@ window.GUIDE = [
    {
     "title": "Link Roblox Studio",
     "blocks": [
-     "Projet page › Rojo: click Start. Rojo serves the project's files to the Studio on this PC.",
+     "Project page › File server: it starts by itself with the project. VibeBlox has its own server, nothing to install; “Installed Rojo” is still possible if a project needs it.",
      [
-      "Who connects Rojo to the game? “Me” if you work alone or if you are the one who syncs. “A teammate” in Team Create when someone else already does it.",
+      "Who syncs the place? “Me” if you work alone or if you are the one who syncs. “A teammate” in Team Create when someone else already does it.",
       "The VibeBlox plugin installs itself when VibeBlox starts. After an update, restart Studio.",
       "Open the game's place in Studio: the VibeBlox plugin links to it and syncs the files by itself. No more Rojo plugin or Connect button.",
       "The first sync of a place only asks for your approval if it would change or remove something in Studio, and it backs that up first.",
-      "In Studio, Plugins tab › VibeBlox: the panel says whether the agents can see this Studio and how the sync is going. With several projects open, click the right project: the choice is remembered for this place."
+      "In Studio, Plugins tab › VibeBlox: the panel says whether the agents can see this Studio and how the sync is going. With several projects open, click the right project: the choice is remembered for this place.",
+      "Connection tab of the same panel: the server’s address and port, with Connect, Disconnect and Test, if the sync doesn’t start by itself or for a server started by hand. The choice is kept for this place; “Back to VibeBlox’s port” undoes it."
      ],
      {
       "tip": "The green “Studio connected” dot on the Project page means the agents can read, edit and test the place."
