@@ -77,6 +77,24 @@ window.GUIDE = [
      ],
      {
       "tip": "Le point vert « Studio connecté » de la page Projet veut dire que les agents peuvent lire, modifier et tester la place."
+     },
+     {
+      "tip": "Bouton « Ouvrir dans Studio » en haut de la page Projet : Studio s’ouvre directement sur le jeu de test, le jeu Online ou une place .rbxl du projet, sans passer par sa page d’accueil."
+     }
+    ]
+   },
+   {
+    "title": "Jeu de test et jeu Online",
+    "blocks": [
+     "L’équipe et les agents travaillent dans un jeu de test privé. Les joueurs jouent au jeu Online, qui ne change que quand tu publies une version.",
+     [
+      "Page Projet › Version Online : indique les deux jeux (ID de la place, ou lien du jeu) et, une seule fois, les valeurs qui changent de l’un à l’autre (game passes, produits, badges). Le module VibeBloxEnvironment donne au jeu la bonne valeur selon l’endroit où il tourne.",
+      "Dans Studio, onglet Online du plugin VibeBlox : ce qui a changé depuis la dernière version Online, en arbre, puis les vérifications (types des scripts, map, un court test).",
+      "« Publier sur le jeu Online » (deux clics) : VibeBlox copie la dernière version enregistrée du jeu de test dans le jeu Online par Open Cloud, garde une copie de l’ancienne version sur ton PC et note la version.",
+      "« Revenir à la version d’avant » remet la version Online précédente en deux clics."
+     ],
+     {
+      "warn": "Les agents ne publient jamais : seuls le plugin et la page Projet le font. Il faut une clé Open Cloud de ton compte, enregistrée chiffrée sur ton PC (page Projet › Version Online)."
      }
     ]
    },

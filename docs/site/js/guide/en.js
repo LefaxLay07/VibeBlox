@@ -77,6 +77,24 @@ window.GUIDE = [
      ],
      {
       "tip": "The green “Studio connected” dot on the Project page means the agents can read, edit and test the place."
+     },
+     {
+      "tip": "“Open in Studio” button at the top of the Project page: Studio opens straight on the test game, the Online game or a .rbxl place of the project, without going through its home page."
+     }
+    ]
+   },
+   {
+    "title": "Test game and Online game",
+    "blocks": [
+     "The team and the agents work in a private test game. Players play the Online game, which only changes when you publish a version.",
+     [
+      "Project page › Online version: enter the two games (place ID, or game link) and, once, the values that differ from one to the other (game passes, products, badges). The VibeBloxEnvironment module gives the game the right value for where it runs.",
+      "In Studio, Online tab of the VibeBlox plugin: what changed since the last Online version, as a tree, then the checks (script types, map, a short test).",
+      "“Publish to the Online game” (two clicks): VibeBlox copies the test game’s last saved version into the Online game through Open Cloud, keeps a copy of the old version on your PC and records the version.",
+      "“Go back to the previous version” brings back the previous Online version in two clicks."
+     ],
+     {
+      "warn": "Agents never publish: only the plugin and the Project page do. You need an Open Cloud key of your account, saved encrypted on your PC (Project page › Online version)."
      }
     ]
    },
