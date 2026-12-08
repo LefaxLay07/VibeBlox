@@ -334,7 +334,7 @@ window.GUIDE = [
     "title": "Lo que encontrarás",
     "blocks": [
      [
-      "Resumen, jugadores en directo, retención D1/D7/D30, dinero, dispositivos y países, opiniones, pruebas A/B.",
+      "Resumen, jugadores en directo, retención D1/D7/D30, dinero, dispositivos y países, opiniones.",
       "Objetivos (compartidos con los compañeros) y resumen de la semana escrito por el jefe.",
       "«¿Por qué?» en cada cifra: el jefe busca la causa en los datos y el código.",
       "Inicio › Todos mis juegos: todos tus juegos uno al lado del otro."

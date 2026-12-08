@@ -334,7 +334,7 @@ window.GUIDE = [
     "title": "Ce qu’on y trouve",
     "blocks": [
      [
-      "Résumé, joueurs en direct, retour J1/J7/J30, argent, appareils et pays, avis, tests A/B.",
+      "Résumé, joueurs en direct, retour J1/J7/J30, argent, appareils et pays, avis.",
       "Objectifs (partagés avec les coéquipiers) et bilan de la semaine écrit par le chef.",
       "« Pourquoi ? » sur chaque chiffre : le chef cherche la cause dans les données et le code.",
       "Accueil › Tous mes jeux : tous tes jeux côte à côte."

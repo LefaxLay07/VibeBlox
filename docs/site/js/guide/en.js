@@ -334,7 +334,7 @@ window.GUIDE = [
     "title": "What you’ll find there",
     "blocks": [
      [
-      "Summary, live players, D1/D7/D30 retention, money, devices and countries, reviews, A/B tests.",
+      "Summary, live players, D1/D7/D30 retention, money, devices and countries, reviews.",
       "Goals (shared with teammates) and a weekly review written by the lead.",
       "“Why?” on every number: the lead looks for the cause in the data and the code.",
       "Home › All my games: all your games side by side."

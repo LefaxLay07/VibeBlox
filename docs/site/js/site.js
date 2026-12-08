@@ -14,7 +14,8 @@
     cta: {en: 'Try it free', fr: 'Essayer gratuitement', es: 'Pruébalo gratis', ru: 'Попробовать бесплатно', zh: '免费试用', ja: '無料で試す'},
     skip: {en: 'Skip to content', fr: 'Aller au contenu', es: 'Ir al contenido', ru: 'Перейти к содержимому', zh: '跳到正文', ja: '本文へ移動'},
     lang: {en: 'Language', fr: 'Langue', es: 'Idioma', ru: 'Язык', zh: '语言', ja: '言語'},
-    close: {en: 'Close', fr: 'Fermer', es: 'Cerrar', ru: 'Закрыть', zh: '关闭', ja: '閉じる'}};
+    close: {en: 'Close', fr: 'Fermer', es: 'Cerrar', ru: 'Закрыть', zh: '关闭', ja: '閉じる'},
+    account: {en: 'Account', fr: 'Compte', es: 'Cuenta', ru: 'Аккаунт', zh: '账户', ja: 'アカウント'}};
 
   // ---- Navigation ----
   const nav = document.createElement('nav');
@@ -27,6 +28,7 @@
       <button class="lang-btn" aria-haspopup="true" aria-expanded="false" aria-label="${L(T.lang)}: ${here.name}">${flag(here.flag)}<span>${here.code.toUpperCase()}</span><i>▾</i></button>
       <div class="lang-menu" role="menu">${LANGS.map(l => `<a role="menuitem" href="${pageIn(l.code)}" data-lang="${l.code}" lang="${l.code}" class="${l.code === lang ? 'on' : ''}">${flag(l.flag)}<span>${l.name}</span>${l.code === lang ? '<b>✓</b>' : ''}</a>`).join('')}</div>
     </div>
+    <a class="acct-link${page === 'account' ? ' on' : ''}" href="account.html" title="${L(T.account)}"><span aria-hidden="true">👤</span><span>${L(T.account)}</span></a>
     <a class="btn primary cta" href="download.html">${L(T.cta)}</a>
     <button class="burger" aria-label="Menu" aria-expanded="false"><span></span></button>`;
   document.body.prepend(nav);
@@ -95,6 +97,10 @@
     studio: {en: 'Tests in Studio', fr: 'Tests dans Studio', es: 'Pruebas en Studio', ru: 'Тесты в Studio', zh: 'Studio 内测试', ja: 'Studio でのテスト'},
     game: {en: 'My game', fr: 'Mon jeu', es: 'Mi juego', ru: 'Моя игра', zh: '我的游戏', ja: 'マイゲーム'},
     phone: {en: 'Phone app', fr: 'Appli téléphone', es: 'App para el móvil', ru: 'Приложение для телефона', zh: '手机应用', ja: 'スマホアプリ'},
+    terms: {en: 'Terms of use', fr: 'Conditions d’utilisation', es: 'Condiciones de uso', ru: 'Условия использования', zh: '使用条款', ja: '利用規約'},
+    sales: {en: 'Terms of sale', fr: 'Conditions de vente', es: 'Condiciones de venta', ru: 'Условия продажи', zh: '销售条款', ja: '販売条件'},
+    privacy: {en: 'Privacy', fr: 'Confidentialité', es: 'Privacidad', ru: 'Конфиденциальность', zh: '隐私', ja: 'プライバシー'},
+    notice: {en: 'Legal notice', fr: 'Mentions légales', es: 'Aviso legal', ru: 'Правовая информация', zh: '法律声明', ja: '法的表示'},
     made: {en: 'Made in France, with lots of bricks.', fr: 'Fait en France, avec beaucoup de briques.', es: 'Hecho en Francia, con muchos ladrillos.',
       ru: 'Сделано во Франции из множества кирпичиков.', zh: '法国制造，用了很多积木。', ja: 'フランス製、ブロックたっぷり。'},
     legal: {en: 'VibeBlox is not affiliated with Roblox Corporation. Roblox and Roblox Studio are trademarks of Roblox Corporation. Claude is a trademark of Anthropic; Codex and ChatGPT of OpenAI.',
@@ -112,6 +118,7 @@
       <div><h4>${L(F.learn)}</h4><a href="guide.html">${L(F.fullGuide)}</a><a href="guide.html#setup">${L(F.setup)}</a><a href="guide.html#agents">${L(F.agents)}</a><a href="pricing.html#faq">${L(F.faq)}</a></div>
       <div><h4>${L(F.discover)}</h4><a href="features.html#hq">${L(F.hq)}</a><a href="features.html#studio">${L(F.studio)}</a><a href="features.html#mygame">${L(F.game)}</a><a href="features.html#phone">${L(F.phone)}</a></div>
     </div>
+    <div class="legal-links"><a href="account.html">${L(T.account)}</a><a href="terms.html">${L(F.terms)}</a><a href="sales.html">${L(F.sales)}</a><a href="privacy.html">${L(F.privacy)}</a><a href="legal.html">${L(F.notice)}</a></div>
     <div class="legal"><span>© ${new Date().getFullYear()} VibeBlox. ${L(F.made)}</span>
       <span>${L(F.legal)}</span></div></div>`;
   document.body.append(foot);

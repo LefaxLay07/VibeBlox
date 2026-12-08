@@ -10,11 +10,9 @@
      note: {en: '14 days, no credit card', fr: '14 jours, sans carte bancaire', es: '14 días, sin tarjeta', ru: '14 дней, без банковской карты', zh: '14 天，无需银行卡', ja: '14 日間、クレジットカード不要'},
      cta: {en: 'Start the trial', fr: 'Commencer l’essai', es: 'Empezar la prueba', ru: 'Начать пробный период', zh: '开始试用', ja: '体験を始める'},
      list: [
+       {en: '<b>Everything in Creator for 14 days, except:</b>', fr: '<b>Tout Créateur pendant 14 jours, sauf :</b>', es: '<b>Todo lo de Creador durante 14 días, salvo:</b>', ru: '<b>Всё из «Создателя» на 14 дней, кроме:</b>', zh: '<b>14 天内享有创作者全部功能，除了：</b>', ja: '<b>14 日間クリエイターのすべて。ただし：</b>'},
        {en: '1 project, 2 agents at once', fr: '1 projet, 2 agents en même temps', es: '1 proyecto, 2 agentes a la vez', ru: '1 проект, 2 агента одновременно', zh: '1 个项目，同时 2 个代理', ja: 'プロジェクト 1 つ、同時に 2 エージェント'},
-       {en: 'Conversation, voice dictation (Fast)', fr: 'Conversation, dictée vocale (Rapide)', es: 'Conversación, dictado por voz (Rápido)', ru: 'Разговор, голосовая диктовка (Быстрая)', zh: '对话、语音听写（快速）', ja: '会話、音声入力（高速）'},
-       {en: 'Studio plugin, Run tests, 5 Play tests a day', fr: 'Plugin Studio, tests Run, 5 tests Play par jour', es: 'Plugin de Studio, pruebas Run, 5 pruebas Play al día', ru: 'Плагин Studio, Run-тесты, 5 Play-тестов в день', zh: 'Studio 插件、Run 测试、每天 5 次 Play 测试', ja: 'Studio プラグイン、Run テスト、Play テストは 1 日 5 回'},
-       {en: 'Workshop: 10 creations', fr: 'Atelier : 10 créations', es: 'Taller: 10 creaciones', ru: 'Мастерская: 10 работ', zh: '工坊：10 件作品', ja: 'ワークショップ：10 作品'},
-       {en: 'My game: Summary and Now (7 days)', fr: 'Mon jeu : Résumé et Maintenant (7 jours)', es: 'Mi juego: Resumen y Ahora (7 días)', ru: 'Моя игра: Сводка и Сейчас (7 дней)', zh: '我的游戏：概览和现在（7 天）', ja: 'マイゲーム：概要と現在（7 日間）'},
+       {en: 'Lead, Workshop, Blender, recorded Play tests, full My game: all there', fr: 'Chef, Atelier, Blender, tests Play filmés, Mon jeu complet : tout y est', es: 'Jefe, Taller, Blender, pruebas Play grabadas, Mi juego completo: todo incluido', ru: 'Руководитель, Мастерская, Blender, Play-тесты с видео, полная «Моя игра»: всё есть', zh: '主管、工坊、Blender、录像的 Play 测试、完整的“我的游戏”：全都有', ja: 'リーダー、ワークショップ、Blender、録画付き Play テスト、マイゲーム全機能：すべて使えます'},
        {en: 'Your projects and settings kept if you continue', fr: 'Tes projets et réglages gardés si tu continues', es: 'Tus proyectos y ajustes se conservan si continúas', ru: 'Проекты и настройки сохраняются, если продолжишь', zh: '继续使用时保留你的项目和设置', ja: '続ける場合はプロジェクトと設定をそのまま'}]},
     {id: 'createur', icon: '🧱', once: 49, monthly: 9.99,
      name: {en: 'Creator', fr: 'Créateur', es: 'Creador', ru: 'Создатель', zh: '创作者', ja: 'クリエイター'},
@@ -22,13 +20,13 @@
        ru: 'Для разработчика-одиночки, который хочет двигаться гораздо быстрее.', zh: '给想大幅提速的独立开发者。', ja: 'もっと速く進みたい個人開発者に。'},
      cta: {en: 'Choose Creator', fr: 'Choisir Créateur', es: 'Elegir Creador', ru: 'Выбрать «Создатель»', zh: '选择创作者', ja: 'クリエイターを選ぶ'},
      list: [
-       {en: '<b>Everything in Trial, plus:</b>', fr: '<b>Tout l’Essai, plus :</b>', es: '<b>Todo lo de Prueba, y además:</b>', ru: '<b>Всё из «Пробного», плюс:</b>', zh: '<b>包含试用版全部功能，另加：</b>', ja: '<b>体験版のすべてに加えて：</b>'},
+       {en: '<b>Everything in the Trial, with no time limit:</b>', fr: '<b>Tout l’Essai, sans limite de temps :</b>', es: '<b>Todo lo de Prueba, sin límite de tiempo:</b>', ru: '<b>Всё из «Пробного», без ограничения по времени:</b>', zh: '<b>包含试用版全部功能，不限时间：</b>', ja: '<b>体験版のすべてを期限なしで：</b>'},
        {en: 'Unlimited projects, 6 agents at once', fr: 'Projets illimités, 6 agents en même temps', es: 'Proyectos ilimitados, 6 agentes a la vez', ru: 'Неограниченно проектов, 6 агентов одновременно', zh: '项目不限，同时 6 个代理', ja: 'プロジェクト無制限、同時に 6 エージェント'},
        {en: 'Lead who delegates, customizable HQ', fr: 'Chef qui délègue, QG personnalisable', es: 'Jefe que delega, cuartel personalizable', ru: 'Руководитель распределяет задачи, штаб можно настроить', zh: '会分派任务的主管，可自定义的总部', ja: '仕事を割り振るリーダー、カスタマイズできる本部'},
        {en: 'Unlimited Workshop, full Library, Blender', fr: 'Atelier illimité, Bibliothèque complète, Blender', es: 'Taller ilimitado, Biblioteca completa, Blender', ru: 'Безлимитная Мастерская, полная Библиотека, Blender', zh: '工坊不限量、完整资源库、Blender', ja: 'ワークショップ無制限、ライブラリ全機能、Blender'},
        {en: 'Unlimited, recorded Play tests', fr: 'Tests Play illimités et filmés', es: 'Pruebas Play ilimitadas y grabadas', ru: 'Безлимитные Play-тесты с видеозаписью', zh: 'Play 测试不限次数且录像', ja: 'Play テスト無制限・録画付き'},
        {en: 'Full My game over 90 days, “Why?” to the lead', fr: 'Mon jeu complet sur 90 jours, « Pourquoi ? » au chef', es: 'Mi juego completo en 90 días, «¿Por qué?» al jefe', ru: 'Полная «Моя игра» за 90 дней, «Почему?» руководителю', zh: '完整的“我的游戏”（90 天），向主管问“为什么？”', ja: 'マイゲーム全機能（90 日）、リーダーへの「なぜ？」'},
-       {en: 'Graphify, Notes, Accurate dictation', fr: 'Graphify, Notes, dictée Précis', es: 'Graphify, Notas, dictado Preciso', ru: 'Graphify, Заметки, точная диктовка', zh: 'Graphify、笔记、精准听写', ja: 'Graphify、メモ、高精度の音声入力'}]},
+       {en: 'Graphify, Notes, Fast dictation', fr: 'Graphify, Notes, dictée Rapide', es: 'Graphify, Notas, dictado Rápido', ru: 'Graphify, Заметки, быстрая диктовка', zh: 'Graphify、笔记、快速听写', ja: 'Graphify、ノート、高速音声入力'}]},
     {id: 'studio', icon: '🏢', best: true, once: 119, monthly: 24.99,
      name: {en: 'Studio', fr: 'Studio', es: 'Studio', ru: 'Студия', zh: '工作室', ja: 'スタジオ'},
      for: {en: 'For a small team that ships and tracks several games.', fr: 'Pour une petite équipe qui publie et suit plusieurs jeux.', es: 'Para un equipo pequeño que publica y sigue varios juegos.',
@@ -36,23 +34,25 @@
      cta: {en: 'Choose Studio', fr: 'Choisir Studio', es: 'Elegir Studio', ru: 'Выбрать «Студию»', zh: '选择工作室', ja: 'スタジオを選ぶ'},
      list: [
        {en: '<b>Everything in Creator, plus:</b>', fr: '<b>Tout Créateur, plus :</b>', es: '<b>Todo lo de Creador, y además:</b>', ru: '<b>Всё из «Создателя», плюс:</b>', zh: '<b>包含创作者全部功能，另加：</b>', ja: '<b>クリエイターのすべてに加えて：</b>'},
-       {en: '3 PCs, 15 agents at once', fr: '3 PC, 15 agents en même temps', es: '3 PC, 15 agentes a la vez', ru: '3 ПК, 15 агентов одновременно', zh: '3 台电脑，同时 15 个代理', ja: 'PC 3 台、同時に 15 エージェント'},
+       {en: '15 agents at once', fr: '15 agents en même temps', es: '15 agentes a la vez', ru: '15 агентов одновременно', zh: '同时 15 个代理', ja: '同時に 15 エージェント'},
+       {en: 'Accurate dictation (long sentences, English words)', fr: 'Dictée Précis (phrases longues, mots anglais)', es: 'Dictado Preciso (frases largas, palabras en inglés)', ru: 'Точная диктовка (длинные фразы, английские слова)', zh: '精准听写（长句、英文单词）', ja: '高精度の音声入力（長い文、英単語）'},
+       {en: 'Test game → Online game: compare, publish, roll back', fr: 'Jeu de test → jeu Online : comparer, publier, revenir en arrière', es: 'Juego de prueba → juego Online: comparar, publicar, volver atrás', ru: 'Тестовая игра → онлайн-игра: сравнение, публикация, откат', zh: '测试游戏 → 正式游戏：对比、发布、回滚', ja: 'テスト用ゲーム → 本番ゲーム：比較、公開、ロールバック'},
        {en: 'Team sync (GitHub, Team Create)', fr: 'Synchro d’équipe (GitHub, Team Create)', es: 'Sincronización del equipo (GitHub, Team Create)', ru: 'Командная синхронизация (GitHub, Team Create)', zh: '团队同步（GitHub、Team Create）', ja: 'チーム同期（GitHub、Team Create）'},
        {en: 'All my games, lifetime history, competitors', fr: 'Tous mes jeux, depuis le début, concurrents', es: 'Todos mis juegos, desde el principio, competidores', ru: 'Все мои игры, вся история, конкуренты', zh: '我的所有游戏，完整历史，竞品', ja: 'すべてのゲーム、全期間、競合'},
        {en: 'Shared goals and weekly review', fr: 'Objectifs et bilan de la semaine partagés', es: 'Objetivos y resumen semanal compartidos', ru: 'Общие цели и итоги недели', zh: '共享的目标和每周总结', ja: '共有の目標と週間レビュー'},
        {en: 'Phone app', fr: 'Appli téléphone', es: 'App para el móvil', ru: 'Приложение для телефона', zh: '手机应用', ja: 'スマホアプリ'},
        {en: 'Discord announcements (1 server), image batches', fr: 'Annonces Discord (1 serveur), lots d’images', es: 'Anuncios de Discord (1 servidor), lotes de imágenes', ru: 'Анонсы в Discord (1 сервер), пакеты изображений', zh: 'Discord 公告（1 个服务器）、批量出图', ja: 'Discord 告知（1 サーバー）、画像の一括生成'}]},
-    {id: 'groupe', icon: '👑', once: 299, monthly: 54.99,
+    {id: 'groupe', icon: '👑', once: 249, monthly: 44.99,
      name: {en: 'Group', fr: 'Groupe', es: 'Grupo', ru: 'Группа', zh: '群组', ja: 'グループ'},
      for: {en: 'For a Roblox group with several games and a community.', fr: 'Pour un groupe Roblox avec plusieurs jeux et une communauté.', es: 'Para un grupo de Roblox con varios juegos y una comunidad.',
        ru: 'Для группы Roblox с несколькими играми и сообществом.', zh: '给拥有多款游戏和社区的 Roblox 群组。', ja: '複数のゲームとコミュニティを持つ Roblox グループに。'},
      cta: {en: 'Choose Group', fr: 'Choisir Groupe', es: 'Elegir Grupo', ru: 'Выбрать «Группу»', zh: '选择群组', ja: 'グループを選ぶ'},
      list: [
        {en: '<b>Everything in Studio, plus:</b>', fr: '<b>Tout Studio, plus :</b>', es: '<b>Todo lo de Studio, y además:</b>', ru: '<b>Всё из «Студии», плюс:</b>', zh: '<b>包含工作室全部功能，另加：</b>', ja: '<b>スタジオのすべてに加えて：</b>'},
-       {en: '10 PCs, unlimited agents', fr: '10 PC, agents illimités', es: '10 PC, agentes ilimitados', ru: '10 ПК, неограниченно агентов', zh: '10 台电脑，代理不限', ja: 'PC 10 台、エージェント無制限'},
+       {en: 'Unlimited agents', fr: 'Agents illimités', es: 'Agentes ilimitados', ru: 'Неограниченно агентов', zh: '代理不限', ja: 'エージェント無制限'},
        {en: 'Unlimited Discord servers and Discord agent', fr: 'Serveurs Discord illimités et agent Discord', es: 'Servidores de Discord ilimitados y agente de Discord', ru: 'Неограниченно серверов Discord и Discord-агент', zh: 'Discord 服务器不限，Discord 代理', ja: 'Discord サーバー無制限と Discord エージェント'},
        {en: 'Offline history of your stats', fr: 'Historique hors ligne de tes statistiques', es: 'Historial sin conexión de tus estadísticas', ru: 'Офлайн-история статистики', zh: '离线保存的数据历史', ja: '統計のオフライン履歴'},
-       {en: 'Several live readers, A/B tests', fr: 'Plusieurs lecteurs en temps réel, tests A/B', es: 'Varios lectores en tiempo real, pruebas A/B', ru: 'Несколько читателей в реальном времени, A/B-тесты', zh: '多人实时查看、A/B 测试', ja: '複数人でのリアルタイム閲覧、A/B テスト'},
+       {en: 'Several live readers on the same game', fr: 'Plusieurs lecteurs en temps réel sur le même jeu', es: 'Varios lectores en tiempo real del mismo juego', ru: 'Несколько читателей в реальном времени для одной игры', zh: '同一游戏可有多个实时读取者', ja: '同じゲームを複数人でリアルタイムに読み取り'},
        {en: 'Invoice in the group’s name, priority support', fr: 'Facture au nom du groupe, support prioritaire', es: 'Factura a nombre del grupo, soporte prioritario', ru: 'Счёт на имя группы, приоритетная поддержка', zh: '以群组名义开票、优先支持', ja: 'グループ名義の請求書、優先サポート'},
        {en: 'Early access to new features', fr: 'Nouveautés en avant-première', es: 'Novedades en primicia', ru: 'Ранний доступ к новинкам', zh: '抢先体验新功能', ja: '新機能を先行体験'}]}];
 
@@ -63,9 +63,12 @@
   const UNL = {en: 'Unlimited', fr: 'Illimité', es: 'Ilimitado', ru: 'Без ограничений', zh: '不限', ja: '無制限'};
   const UNLS = {en: 'Unlimited', fr: 'Illimités', es: 'Ilimitadas', ru: 'Без ограничений', zh: '不限', ja: '無制限'};
   const CUSTOM = {en: 'Customizable', fr: 'Personnalisable', es: 'Personalizable', ru: 'Настраиваемый', zh: '可自定义', ja: 'カスタマイズ可'};
+  const FAST = {en: 'Fast', fr: 'Rapide', es: 'Rápido', ru: 'Быстрая', zh: '快速', ja: '高速'};
   const BOTH = {en: 'Fast + Accurate', fr: 'Rapide + Précis', es: 'Rápido + Preciso', ru: 'Быстрая + точная', zh: '快速 + 精准', ja: '高速 + 高精度'};
   const FULL = {en: 'Full', fr: 'Complète', es: 'Completa', ru: 'Полная', zh: '完整', ja: 'すべて'};
   const SINCE = {en: 'Since the start', fr: 'Depuis le début', es: 'Desde el principio', ru: 'С самого начала', zh: '全部历史', ja: '全期間'};
+  const NOLIM = {en: 'No limit', fr: 'Sans limite', es: 'Sin límite', ru: 'Без ограничений', zh: '不限时', ja: '無期限'};
+  const D90 = {en: '90 days', fr: '90 jours', es: '90 días', ru: '90 дней', zh: '90 天', ja: '90 日'};
   const EMAIL = {en: 'E-mail', fr: 'E-mail', es: 'E-mail', ru: 'E-mail', zh: '邮件', ja: 'メール'};
   const COMPARE = [
     {en: 'Artificial intelligence', fr: 'Intelligence artificielle', es: 'Inteligencia artificial', ru: 'Искусственный интеллект', zh: '人工智能', ja: '人工知能'},
@@ -73,37 +76,41 @@
     [{en: 'With your Claude (Claude Code) or ChatGPT (Codex) subscription', fr: 'Avec ton abonnement Claude (Claude Code) ou ChatGPT (Codex)', es: 'Con tu suscripción a Claude (Claude Code) o ChatGPT (Codex)', ru: 'С твоей подпиской Claude (Claude Code) или ChatGPT (Codex)', zh: '使用你的 Claude（Claude Code）或 ChatGPT（Codex）订阅', ja: 'あなたの Claude（Claude Code）または ChatGPT（Codex）の契約で'}, true, true, true, true],
     [{en: 'Free local AI on your graphics card', fr: 'IA locale gratuite sur ta carte graphique', es: 'IA local gratuita en tu tarjeta gráfica', ru: 'Бесплатный локальный ИИ на твоей видеокарте', zh: '在你显卡上运行的免费本地 AI', ja: 'グラフィックカードで動く無料のローカル AI'}, true, true, true, true],
     {en: 'Your team of agents', fr: 'Ton équipe d’agents', es: 'Tu equipo de agentes', ru: 'Твоя команда агентов', zh: '你的代理团队', ja: 'エージェントのチーム'},
-    [{en: 'Agents at once', fr: 'Agents en même temps', es: 'Agentes a la vez', ru: 'Агентов одновременно', zh: '同时运行的代理', ja: '同時に動くエージェント'}, '2', '6', '15', UNL],
+    [{en: 'Agents at once, all projects together', fr: 'Agents en même temps, tous projets confondus', es: 'Agentes a la vez, sumando todos los proyectos', ru: 'Агентов одновременно, во всех проектах вместе', zh: '同时运行的代理（所有项目合计）', ja: '同時に動くエージェント（全プロジェクト合計）'}, '2', '6', '15', UNL],
     [{en: 'Open projects', fr: 'Projets ouverts', es: 'Proyectos abiertos', ru: 'Открытых проектов', zh: '同时打开的项目', ja: '開けるプロジェクト'}, '1', UNL, UNL, UNL],
     [{en: 'Conversation, multiple-choice questions, single-agent mode', fr: 'Conversation, questions à choix, mode agent unique', es: 'Conversación, preguntas de opción múltiple, modo de agente único', ru: 'Разговор, вопросы с вариантами, режим одного агента', zh: '对话、选择题、单代理模式', ja: '会話、選択式の質問、単独エージェントモード'}, true, true, true, true],
-    [{en: 'Lead who delegates, summary, profiles and teams', fr: 'Chef qui délègue, synthèse, profils et pôles', es: 'Jefe que delega, resumen, perfiles y equipos', ru: 'Руководитель, итоги, профили и отделы', zh: '分派任务的主管、总结、档案与小组', ja: '割り振るリーダー、まとめ、プロフィールとチーム'}, false, true, true, true],
-    [{en: '3D HQ', fr: 'QG 3D', es: 'Cuartel 3D', ru: '3D-штаб', zh: '3D 总部', ja: '3D 本部'}, {en: 'Default', fr: 'Par défaut', es: 'Por defecto', ru: 'Стандартный', zh: '默认', ja: '標準'}, CUSTOM, CUSTOM, CUSTOM],
-    [{en: 'Voice dictation', fr: 'Dictée vocale', es: 'Dictado por voz', ru: 'Голосовая диктовка', zh: '语音听写', ja: '音声入力'}, {en: 'Fast', fr: 'Rapide', es: 'Rápido', ru: 'Быстрая', zh: '快速', ja: '高速'}, BOTH, BOTH, BOTH],
+    [{en: 'Lead who delegates, summary, profiles and teams', fr: 'Chef qui délègue, synthèse, profils et pôles', es: 'Jefe que delega, resumen, perfiles y equipos', ru: 'Руководитель, итоги, профили и отделы', zh: '分派任务的主管、总结、档案与小组', ja: '割り振るリーダー、まとめ、プロフィールとチーム'}, true, true, true, true],
+    [{en: '3D HQ', fr: 'QG 3D', es: 'Cuartel 3D', ru: '3D-штаб', zh: '3D 总部', ja: '3D 本部'}, CUSTOM, CUSTOM, CUSTOM, CUSTOM],
+    [{en: 'Voice dictation', fr: 'Dictée vocale', es: 'Dictado por voz', ru: 'Голосовая диктовка', zh: '语音听写', ja: '音声入力'}, FAST, FAST, BOTH, BOTH],
     'Studio',
-    [{en: 'Plugin, Rojo, inspection, Run tests', fr: 'Plugin, Rojo, inspection, tests Run', es: 'Plugin, Rojo, inspección, pruebas Run', ru: 'Плагин, Rojo, инспекция, Run-тесты', zh: '插件、Rojo、检查、Run 测试', ja: 'プラグイン、Rojo、インスペクト、Run テスト'}, true, true, true, true],
-    [{en: 'Play tests like a player', fr: 'Tests Play comme un joueur', es: 'Pruebas Play como un jugador', ru: 'Play-тесты как игрок', zh: '像玩家一样的 Play 测试', ja: 'プレイヤーのような Play テスト'}, {en: '5 / day', fr: '5 / jour', es: '5 / día', ru: '5 в день', zh: '每天 5 次', ja: '1 日 5 回'}, UNLS, UNLS, UNLS],
-    [{en: 'Test videos', fr: 'Vidéos des tests', es: 'Vídeos de las pruebas', ru: 'Видео тестов', zh: '测试视频', ja: 'テスト動画'}, false, true, true, true],
+    [{en: 'Plugin, built-in file sync (no Rojo), Run tests', fr: 'Plugin, synchro des fichiers intégrée (sans Rojo), tests Run', es: 'Plugin, sincronización de archivos integrada (sin Rojo), pruebas Run', ru: 'Плагин, встроенная синхронизация файлов (без Rojo), Run-тесты', zh: '插件、内置文件同步（无需 Rojo）、Run 测试', ja: 'プラグイン、内蔵のファイル同期（Rojo 不要）、Run テスト'}, true, true, true, true],
+    [{en: 'Play tests like a player', fr: 'Tests Play comme un joueur', es: 'Pruebas Play como un jugador', ru: 'Play-тесты как игрок', zh: '像玩家一样的 Play 测试', ja: 'プレイヤーのような Play テスト'}, UNLS, UNLS, UNLS, UNLS],
+    [{en: 'Test videos', fr: 'Vidéos des tests', es: 'Vídeos de las pruebas', ru: 'Видео тестов', zh: '测试视频', ja: 'テスト動画'}, true, true, true, true],
     [{en: 'One Studio shared by the team (queue)', fr: 'Un Studio partagé par l’équipe (file d’attente)', es: 'Un Studio compartido por el equipo (cola)', ru: 'Один Studio на всю команду (очередь)', zh: '团队共用一个 Studio（排队）', ja: 'チームで共有する Studio（順番待ち）'}, false, false, true, true],
+    {en: 'Publish', fr: 'Publier', es: 'Publicar', ru: 'Публикация', zh: '发布', ja: '公開'},
+    [{en: 'Test game and Online game: compare, check, publish, roll back', fr: 'Jeu de test et jeu Online : comparer, vérifier, publier, revenir en arrière', es: 'Juego de prueba y juego Online: comparar, verificar, publicar, volver atrás', ru: 'Тестовая и онлайн-игра: сравнение, проверка, публикация, откат', zh: '测试游戏与正式游戏：对比、检查、发布、回滚', ja: 'テスト用と本番のゲーム：比較、チェック、公開、ロールバック'}, false, false, true, true],
     {en: 'Create', fr: 'Créer', es: 'Crear', ru: 'Создание', zh: '创作', ja: '制作'},
-    [{en: 'Workshop: images, 3D, interfaces, sounds', fr: 'Atelier : images, 3D, interfaces, sons', es: 'Taller: imágenes, 3D, interfaces, sonidos', ru: 'Мастерская: изображения, 3D, интерфейсы, звуки', zh: '工坊：图片、3D、界面、音效', ja: 'ワークショップ：画像、3D、UI、サウンド'}, {en: '10 creations', fr: '10 créations', es: '10 creaciones', ru: '10 работ', zh: '10 件作品', ja: '10 作品'}, UNL, UNL, UNL],
-    [{en: 'Library', fr: 'Bibliothèque', es: 'Biblioteca', ru: 'Библиотека', zh: '资源库', ja: 'ライブラリ'}, {en: 'Read-only', fr: 'Lecture', es: 'Solo lectura', ru: 'Только просмотр', zh: '只读', ja: '閲覧のみ'}, FULL, FULL, FULL],
-    [{en: '3D models in Blender, interface lab', fr: 'Modèles 3D dans Blender, labo d’interfaces', es: 'Modelos 3D en Blender, laboratorio de interfaces', ru: '3D-модели в Blender, лаборатория интерфейсов', zh: 'Blender 3D 模型、界面实验室', ja: 'Blender の 3D モデル、UI ラボ'}, false, true, true, true],
-    [{en: 'Graphify, Notes, Luau checks', fr: 'Graphify, Notes, vérification Luau', es: 'Graphify, Notas, verificación Luau', ru: 'Graphify, Заметки, проверка Luau', zh: 'Graphify、笔记、Luau 检查', ja: 'Graphify、メモ、Luau チェック'}, false, true, true, true],
+    [{en: 'Workshop: images, 3D, interfaces, sounds', fr: 'Atelier : images, 3D, interfaces, sons', es: 'Taller: imágenes, 3D, interfaces, sonidos', ru: 'Мастерская: изображения, 3D, интерфейсы, звуки', zh: '工坊：图片、3D、界面、音效', ja: 'ワークショップ：画像、3D、UI、サウンド'}, UNL, UNL, UNL, UNL],
+    [{en: 'Library', fr: 'Bibliothèque', es: 'Biblioteca', ru: 'Библиотека', zh: '资源库', ja: 'ライブラリ'}, FULL, FULL, FULL, FULL],
+    [{en: '3D models in Blender, interface lab', fr: 'Modèles 3D dans Blender, labo d’interfaces', es: 'Modelos 3D en Blender, laboratorio de interfaces', ru: '3D-модели в Blender, лаборатория интерфейсов', zh: 'Blender 3D 模型、界面实验室', ja: 'Blender の 3D モデル、UI ラボ'}, true, true, true, true],
+    [{en: 'Graphify, Notes (Obsidian), Luau checks', fr: 'Graphify, Notes (Obsidian), vérification Luau', es: 'Graphify, Notas (Obsidian), verificación Luau', ru: 'Graphify, Заметки (Obsidian), проверка Luau', zh: 'Graphify、笔记（Obsidian）、Luau 检查', ja: 'Graphify、メモ（Obsidian）、Luau チェック'}, true, true, true, true],
     [{en: 'Image batches in the style of similar games', fr: 'Lots d’images dans le style des jeux proches', es: 'Lotes de imágenes al estilo de juegos similares', ru: 'Пакеты изображений в стиле похожих игр', zh: '按相似游戏风格批量出图', ja: '似たゲームのスタイルで画像を一括生成'}, false, false, true, true],
     {en: 'Track your games', fr: 'Suivre tes jeux', es: 'Seguir tus juegos', ru: 'Отслеживание игр', zh: '跟踪你的游戏', ja: 'ゲームを追う'},
-    [{en: 'My game: longest period', fr: 'Mon jeu : période la plus longue', es: 'Mi juego: periodo más largo', ru: 'Моя игра: самый длинный период', zh: '我的游戏：最长时间范围', ja: 'マイゲーム：最長の期間'}, {en: '7 days', fr: '7 jours', es: '7 días', ru: '7 дней', zh: '7 天', ja: '7 日'}, {en: '90 days', fr: '90 jours', es: '90 días', ru: '90 дней', zh: '90 天', ja: '90 日'}, SINCE, SINCE],
-    [{en: 'Full My game and “Why?” to the lead', fr: 'Mon jeu complet et « Pourquoi ? » au chef', es: 'Mi juego completo y «¿Por qué?» al jefe', ru: 'Полная «Моя игра» и «Почему?» руководителю', zh: '完整的“我的游戏”及向主管问“为什么？”', ja: 'マイゲーム全機能とリーダーへの「なぜ？」'}, false, true, true, true],
-    [{en: 'All my games, sorted reviews, competitors', fr: 'Tous mes jeux, avis triés, concurrents', es: 'Todos mis juegos, opiniones ordenadas, competidores', ru: 'Все мои игры, разобранные отзывы, конкуренты', zh: '我的所有游戏、评价分类、竞品', ja: 'すべてのゲーム、整理されたレビュー、競合'}, false, false, true, true],
+    [{en: 'My game: longest period', fr: 'Mon jeu : période la plus longue', es: 'Mi juego: periodo más largo', ru: 'Моя игра: самый длинный период', zh: '我的游戏：最长时间范围', ja: 'マイゲーム：最長の期間'}, D90, D90, SINCE, SINCE],
+    [{en: 'Full My game and “Why?” to the lead', fr: 'Mon jeu complet et « Pourquoi ? » au chef', es: 'Mi juego completo y «¿Por qué?» al jefe', ru: 'Полная «Моя игра» и «Почему?» руководителю', zh: '完整的“我的游戏”及向主管问“为什么？”', ja: 'マイゲーム全機能とリーダーへの「なぜ？」'}, true, true, true, true],
+    [{en: 'All my games, sorted reviews, money earned, competitors', fr: 'Tous mes jeux, avis triés, argent gagné, concurrents', es: 'Todos mis juegos, opiniones ordenadas, dinero ganado, competidores', ru: 'Все мои игры, разобранные отзывы, заработок, конкуренты', zh: '我的所有游戏、评价分类、收入、竞品', ja: 'すべてのゲーム、整理されたレビュー、収益、競合'}, false, false, true, true],
     [{en: 'Shared goals and weekly review', fr: 'Objectifs et bilan de la semaine partagés', es: 'Objetivos y resumen semanal compartidos', ru: 'Общие цели и итоги недели', zh: '共享的目标和每周总结', ja: '共有の目標と週間レビュー'}, false, false, true, true],
-    [{en: 'Offline history, several readers, A/B tests', fr: 'Historique hors ligne, plusieurs lecteurs, tests A/B', es: 'Historial sin conexión, varios lectores, pruebas A/B', ru: 'Офлайн-история, несколько читателей, A/B-тесты', zh: '离线历史、多人查看、A/B 测试', ja: 'オフライン履歴、複数人の閲覧、A/B テスト'}, false, false, false, true],
+    [{en: 'Offline history, several live readers', fr: 'Historique hors ligne, plusieurs lecteurs en temps réel', es: 'Historial sin conexión, varios lectores en tiempo real', ru: 'История без подключения, несколько читателей в реальном времени', zh: '离线历史，多个实时读取者', ja: 'オフライン履歴、複数のリアルタイム読み取り'}, false, false, false, true],
     {en: 'Working together', fr: 'Travailler à plusieurs', es: 'Trabajar en equipo', ru: 'Работа вместе', zh: '多人协作', ja: 'みんなで作る'},
-    [{en: 'Number of PCs', fr: 'Nombre de PC', es: 'Número de PC', ru: 'Количество ПК', zh: '电脑数量', ja: 'PC の台数'}, '1', '1', '3', '10'],
     [{en: 'GitHub team sync, Team Create', fr: 'Synchro d’équipe GitHub, Team Create', es: 'Sincronización del equipo con GitHub, Team Create', ru: 'Синхронизация команды через GitHub, Team Create', zh: 'GitHub 团队同步、Team Create', ja: 'GitHub のチーム同期、Team Create'}, false, false, true, true],
     [{en: 'Phone app: tasks, answers, stats', fr: 'Appli téléphone : tâches, réponses, statistiques', es: 'App para el móvil: tareas, respuestas, estadísticas', ru: 'Приложение для телефона: задачи, ответы, статистика', zh: '手机应用：任务、回复、数据', ja: 'スマホアプリ：タスク、返信、統計'}, false, false, true, true],
     [{en: 'Approved Discord announcements', fr: 'Annonces Discord validées', es: 'Anuncios de Discord aprobados', ru: 'Анонсы в Discord с одобрением', zh: '经审核的 Discord 公告', ja: '承認制の Discord 告知'}, false, false, {en: '1 server', fr: '1 serveur', es: '1 servidor', ru: '1 сервер', zh: '1 个服务器', ja: '1 サーバー'}, UNL],
     {en: 'The rest', fr: 'Le reste', es: 'El resto', ru: 'Остальное', zh: '其他', ja: 'その他'},
+    [{en: 'How long', fr: 'Durée', es: 'Duración', ru: 'Срок', zh: '使用期限', ja: '利用期間'}, {en: '14 days', fr: '14 jours', es: '14 días', ru: '14 дней', zh: '14 天', ja: '14 日'}, NOLIM, NOLIM, NOLIM],
+    [{en: 'Six languages, text size, docked or separate panels', fr: 'Six langues, taille du texte, panneaux ancrés ou détachés', es: 'Seis idiomas, tamaño del texto, paneles acoplados o separados', ru: 'Шесть языков, размер текста, закреплённые или отдельные панели', zh: '六种语言、文字大小、停靠或独立面板', ja: '6 言語、文字サイズ、ドッキング・分離できるパネル'}, true, true, true, true],
+    [{en: 'Main color, background tint, glass, color per project', fr: 'Couleur principale, teinte du fond, verre, couleur par projet', es: 'Color principal, tono del fondo, cristal, color por proyecto', ru: 'Основной цвет, оттенок фона, стекло, цвет проекта', zh: '主色、背景色调、玻璃效果、按项目配色', ja: 'メインカラー、背景の色合い、ガラス、プロジェクトごとの色'}, true, true, true, true],
     [{en: 'One-click updates', fr: 'Mises à jour en un clic', es: 'Actualizaciones con un clic', ru: 'Обновления в один клик', zh: '一键更新', ja: 'ワンクリック更新'}, true, true, true, true],
-    [{en: 'Support', fr: 'Support', es: 'Soporte', ru: 'Поддержка', zh: '支持', ja: 'サポート'}, {en: 'Guide', fr: 'Guide', es: 'Guía', ru: 'Руководство', zh: '指南', ja: 'ガイド'}, EMAIL, EMAIL, {en: 'Priority', fr: 'Prioritaire', es: 'Prioritario', ru: 'Приоритетная', zh: '优先', ja: '優先'}],
+    [{en: 'Support', fr: 'Support', es: 'Soporte', ru: 'Поддержка', zh: '支持', ja: 'サポート'}, EMAIL, EMAIL, EMAIL, {en: 'Priority', fr: 'Prioritaire', es: 'Prioritario', ru: 'Приоритетная', zh: '优先', ja: '優先'}],
     [{en: 'Invoice in the group’s name, early access', fr: 'Facture au nom du groupe, avant-première', es: 'Factura a nombre del grupo, primicias', ru: 'Счёт на имя группы, ранний доступ', zh: '以群组名义开票、抢先体验', ja: 'グループ名義の請求書、先行体験'}, false, false, false, true]];
 
   const T = {
@@ -134,7 +141,7 @@
     dlFree: {en: 'Download for free', fr: 'Télécharger gratuitement', es: 'Descargar gratis', ru: 'Скачать бесплатно', zh: '免费下载', ja: '無料でダウンロード'},
     direct: {en: 'Direct link (3 KB)', fr: 'Lien direct (3 Ko)', es: 'Enlace directo (3 KB)', ru: 'Прямая ссылка (3 КБ)', zh: '直接链接（3 KB）', ja: '直接リンク（3 KB）'}};
 
-  let mode = 'once';
+  let mode = 'monthly';
   const short = p => p.free ? L(T.free) : mode === 'once' ? `${euro(p.once)} ${L(T.once)}` : `${euro(p.monthly)} ${L(T.month)}`;
 
   function priceHTML(p) {
