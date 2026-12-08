@@ -239,7 +239,7 @@ window.GUIDE = [
     "title": "Notificaciones y uso",
     "blocks": [
      [
-      "Ajustes › Notificaciones: elige qué te avisa (preguntas, tareas terminadas, opiniones de jugadores, objetivos…), la tarjeta abajo a la derecha, el sonido. Las notificaciones de más de 3 días se borran solas.",
+      "Ajustes › Notificaciones: elige qué te avisa (preguntas, tareas terminadas, opiniones de jugadores, objetivos…), la tarjeta abajo a la derecha, el sonido. Las notificaciones de más de un día se borran solas.",
       "Los anillos de arriba a la derecha muestran el uso de tu suscripción de Claude y ChatGPT."
      ]
     ]

@@ -239,7 +239,7 @@ window.GUIDE = [
     "title": "Notifications and usage",
     "blocks": [
      [
-      "Settings › Notifications: choose what notifies you (questions, finished tasks, player reviews, goals…), the card at the bottom right, the sound. Notifications older than 3 days clear themselves.",
+      "Settings › Notifications: choose what notifies you (questions, finished tasks, player reviews, goals…), the card at the bottom right, the sound. Notifications older than a day clear themselves.",
       "The rings at the top right show how much of your Claude and ChatGPT subscription you have used."
      ]
     ]

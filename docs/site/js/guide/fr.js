@@ -239,7 +239,7 @@ window.GUIDE = [
     "title": "Notifications et utilisation",
     "blocks": [
      [
-      "Paramètres › Notifications : choisis ce qui te prévient (questions, fins de tâche, avis de joueurs, objectifs…), la carte en bas à droite, le son. Les notifications de plus de 3 jours s’effacent seules.",
+      "Paramètres › Notifications : choisis ce qui te prévient (questions, fins de tâche, avis de joueurs, objectifs…), la carte en bas à droite, le son. Les notifications de plus d’un jour s’effacent seules.",
       "Les anneaux en haut à droite montrent l’utilisation de ton abonnement Claude et ChatGPT."
      ]
     ]
