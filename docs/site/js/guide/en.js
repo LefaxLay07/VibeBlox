@@ -133,7 +133,7 @@ window.GUIDE = [
     "blocks": [
      [
       "Type in the box at the bottom of its Conversation, then Enter (Shift+Enter for a new line).",
-      "Paste an image (Ctrl+V) or drop a file: the agent gets it with your message.",
+      "Paste an image (Ctrl+V), drop a file or click 📎: the agent gets the file with your message (text, Markdown, PDF, image, video, sound, 3D model).",
       "Dictation: hold Ctrl + Space and speak, in any text box (or click the mic). A pill at the bottom of the window shows your voice. While you speak, your words appear in grey italics; they are written for good at each pause, then the whole dictation is checked again at the end to fix misheard words.",
       "When the agent asks multiple-choice questions, the boxes appear in the Conversation: tick and send.",
       "The Terminal button shows its real terminal; Escape or ■ interrupts it."
@@ -337,7 +337,7 @@ window.GUIDE = [
       "Summary, live players, D1/D7/D30 retention, money, devices and countries, reviews.",
       "Goals (shared with teammates) and a weekly review written by the lead.",
       "“Why?” on every number: the lead looks for the cause in the data and the code.",
-      "Home › All my games: all your games side by side."
+      "Home › My games: all your games side by side."
      ]
     ]
    }
@@ -385,7 +385,7 @@ window.GUIDE = [
     "blocks": [
      [
       "An added server announces all your games, including future ones: your Roblox group’s community server.",
-      "Click a game in the server’s card to stop announcing it there, or untick “All my games”.",
+      "Click a game in the server’s card to stop announcing it there, or untick “My games”.",
       "Announcements, Updates, Events channels: guessed from their names, to be checked. “Game-specific channels” if your server has one channel per game.",
       "A game announced on several servers: choose the server in each announcement."
      ]

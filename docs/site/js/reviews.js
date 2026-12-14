@@ -38,7 +38,7 @@
        ja: 'エージェントが Studio で本物のクリックを使ってテストし、その動画をライブラリで見られます。カメラの設定がもう少し増えるとうれしいです。'}},
     {stars: 5,
      role: {en: 'Roblox group · 4 games', fr: 'Groupe Roblox · 4 jeux', es: 'Grupo de Roblox · 4 juegos', ru: 'Группа Roblox · 4 игры', zh: 'Roblox 群组 · 4 款游戏', ja: 'Roblox グループ · 4 ゲーム'},
-     used: {en: 'All my games', fr: 'Tous mes jeux', es: 'Todos mis juegos', ru: 'Все мои игры', zh: '我的所有游戏', ja: 'すべてのゲーム'},
+     used: {en: 'My games', fr: 'Tous mes jeux', es: 'Todos mis juegos', ru: 'Все мои игры', zh: '我的所有游戏', ja: 'すべてのゲーム'},
      text: {en: 'Seeing all our games on one page, with player reviews and a button to ask the lead why a number is dropping: we can’t do without it anymore.',
        fr: 'Voir tous nos jeux sur une seule page, avec les avis des joueurs et un bouton pour demander au chef pourquoi un chiffre baisse : on ne s’en passe plus.',
        es: 'Ver todos nuestros juegos en una sola página, con las opiniones de los jugadores y un botón para preguntarle al jefe por qué baja una cifra: ya no podemos prescindir de ello.',

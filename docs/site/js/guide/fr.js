@@ -133,7 +133,7 @@ window.GUIDE = [
     "blocks": [
      [
       "Écris dans la zone en bas de sa Conversation, puis Entrée (Maj+Entrée pour aller à la ligne).",
-      "Colle une image (Ctrl+V) ou glisse un fichier : l’agent la reçoit avec ton message.",
+      "Colle une image (Ctrl+V), glisse un fichier ou clique sur 📎 : l’agent reçoit le fichier avec ton message (texte, Markdown, PDF, image, vidéo, son, modèle 3D).",
       "Dictée : maintiens Ctrl + Espace et parle, dans n’importe quelle zone de texte (ou clique sur le micro). Une pastille en bas de la fenêtre montre ta voix. Pendant que tu parles, tes mots s’affichent en gris italique ; ils s’écrivent pour de bon à chaque pause, puis toute la dictée est relue à la fin pour corriger les mots mal compris.",
       "Quand l’agent pose des questions à choix, les cases s’affichent dans la Conversation : coche et envoie.",
       "Le bouton Terminal montre son vrai terminal ; Échap ou ■ l’interrompt."
