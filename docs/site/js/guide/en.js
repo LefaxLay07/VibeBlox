@@ -430,10 +430,11 @@ window.GUIDE = [
       "＋ <game> adds a game with a free emoji and a new role named after it; the emoji, name and role can be changed. The preview on the right shows the message as on Discord.",
       "Send to Discord (two clicks) creates the missing roles and adds the reactions. Afterwards, Update on Discord edits the same message; a game taken out loses its reaction.",
       "The roles it creates give no permission: they only let players see that game’s channels.",
-      "An old “Choose your game” question from Discord’s onboarding can be removed from this page."
+      "An old “Choose your game” question from Discord’s onboarding can be removed from this page.",
+      "Discord servers › This PC’s bot says whether the bot is online and sets its status (Online, Idle, Do Not Disturb, Invisible) and the line Discord shows under its name (Playing…, Watching…, or a custom status)."
      ],
      {
-      "warn": "VibeBlox gives the roles while it is open on a PC that has the bot; what happened in the meantime is caught up at the next launch. The bot needs “Add Reactions”, “Read Message History” and “Manage Roles”, and its role must be above the game roles. The page says what is missing, with a link to give the permissions."
+      "warn": "The bot is online while VibeBlox is open on a PC that has the bot: it then gives the roles in about a second. With VibeBlox closed, the bot is offline; what happened in the meantime is caught up at the next launch. The bot needs “Add Reactions”, “Read Message History” and “Manage Roles”, and its role must be above the game roles. The page says what is missing, with a link to give the permissions."
      }
     ]
    },

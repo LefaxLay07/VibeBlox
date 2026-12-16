@@ -430,10 +430,11 @@ window.GUIDE = [
       "＋ <juego> añade un juego con un emoji libre y un nuevo rol con su nombre; el emoji, el nombre y el rol se pueden cambiar. La vista previa de la derecha muestra el mensaje como en Discord.",
       "Enviar a Discord (dos clics) crea los roles que faltan y pone las reacciones. Después, Actualizar en Discord modifica el mismo mensaje; un juego quitado pierde su reacción.",
       "Los roles creados no dan ningún permiso: solo sirven para ver los canales de ese juego.",
-      "Una antigua pregunta «Elegir su juego» de la bienvenida de Discord se quita desde esta página."
+      "Una antigua pregunta «Elegir su juego» de la bienvenida de Discord se quita desde esta página.",
+      "Servidores de Discord › Bot de este PC dice si el bot está en línea y ajusta su estado (En línea, Ausente, No molestar, Invisible) y la línea que Discord muestra bajo su nombre (Jugando a…, Viendo…, o un estado personalizado)."
      ],
      {
-      "warn": "VibeBlox da los roles mientras está abierto en un PC que tiene el bot; lo que pasó mientras tanto se recupera en el siguiente inicio. El bot necesita «Añadir reacciones», «Leer el historial de mensajes» y «Gestionar roles», y su rol debe estar por encima de los roles de los juegos. La página dice lo que falta, con un enlace para dar los permisos."
+      "warn": "El bot está en línea mientras VibeBlox está abierto en un PC que tiene el bot: entonces da los roles en un segundo más o menos. Con VibeBlox cerrado, el bot está desconectado; lo que pasó entretanto se recupera en el siguiente inicio. El bot necesita «Añadir reacciones», «Leer el historial de mensajes» y «Gestionar roles», y su rol debe estar por encima de los roles de los juegos. La página dice lo que falta, con un enlace para dar los permisos."
      }
     ]
    },
