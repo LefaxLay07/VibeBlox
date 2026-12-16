@@ -422,6 +422,21 @@ window.GUIDE = [
     ]
    },
    {
+    "title": "Choisir son jeu (question de Discord)",
+    "blocks": [
+     [
+      "L’onglet « Choisir son jeu » remplit la question « Choose your game » de Discord (Salons et rôles) : chaque joueur choisit ses jeux, Discord lui donne le rôle et lui ouvre les salons de ces jeux.",
+      "＋ <jeu> ajoute une réponse toute prête (nom, phrase du jeu, émoji, nouveau rôle au nom du jeu) ; tout se modifie.",
+      "Mettre à jour sur Discord (deux clics) crée les rôles qui manquent, puis remplace la question sur le serveur. Les autres questions du serveur ne changent pas.",
+      "Une question écrite à la main sur Discord peut être reprise par VibeBlox (Questions du serveur › Reprendre).",
+      "Les rôles créés ne donnent aucune permission : ils servent seulement à voir les salons de ce jeu."
+     ],
+     {
+      "warn": "Il faut un serveur en mode Communauté et un bot avec « Gérer le serveur » et « Gérer les rôles », placé au-dessus des rôles qu’il donne. La page dit ce qui manque, avec un lien pour donner les permissions."
+     }
+    ]
+   },
+   {
     "title": "L’agent Discord",
     "blocks": [
      [

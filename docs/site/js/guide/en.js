@@ -422,6 +422,21 @@ window.GUIDE = [
     ]
    },
    {
+    "title": "Choose your game (Discord question)",
+    "blocks": [
+     [
+      "The “Choose your game” tab fills Discord’s “Choose your game” question (Channels & Roles): each player picks their games, Discord gives them the role and opens those games’ channels.",
+      "＋ <game> adds a ready-made answer (name, the game’s pitch, emoji, a new role named after the game); everything can be edited.",
+      "Update on Discord (two clicks) creates the missing roles, then replaces the question on the server. The server’s other questions don’t change.",
+      "A question written by hand on Discord can be taken over by VibeBlox (Server questions › Take over).",
+      "The roles it creates give no permission: they only let players see that game’s channels."
+     ],
+     {
+      "warn": "You need a server in Community mode and a bot with “Manage Server” and “Manage Roles”, placed above the roles it gives. The page says what is missing, with a link to grant the permissions."
+     }
+    ]
+   },
+   {
     "title": "The Discord agent",
     "blocks": [
      [

@@ -422,6 +422,21 @@ window.GUIDE = [
     ]
    },
    {
+    "title": "Elegir su juego (pregunta de Discord)",
+    "blocks": [
+     [
+      "La pestaña «Elegir su juego» rellena la pregunta «Choose your game» de Discord (Canales y roles): cada jugador elige sus juegos y Discord le da el rol y le abre los canales de esos juegos.",
+      "＋ <juego> añade una respuesta lista (nombre, frase del juego, emoji, nuevo rol con el nombre del juego); todo se puede cambiar.",
+      "Actualizar en Discord (dos clics) crea los roles que faltan y luego reemplaza la pregunta en el servidor. Las demás preguntas del servidor no cambian.",
+      "Una pregunta escrita a mano en Discord puede pasar a VibeBlox (Preguntas del servidor › Retomar).",
+      "Los roles creados no dan ningún permiso: solo sirven para ver los canales de ese juego."
+     ],
+     {
+      "warn": "Hace falta un servidor en modo Comunidad y un bot con «Gestionar servidor» y «Gestionar roles», colocado por encima de los roles que da. La página dice lo que falta, con un enlace para dar los permisos."
+     }
+    ]
+   },
+   {
     "title": "El agente de Discord",
     "blocks": [
      [
