@@ -422,17 +422,18 @@ window.GUIDE = [
     ]
    },
    {
-    "title": "Choose your game (Discord question)",
+    "title": "Choose your game (reaction message)",
     "blocks": [
      [
-      "The “Choose your game” tab fills Discord’s “Choose your game” question (Channels & Roles): each player picks their games, Discord gives them the role and opens those games’ channels.",
-      "＋ <game> adds a ready-made answer (name, the game’s pitch, emoji, a new role named after the game); everything can be edited.",
-      "Update on Discord (two clicks) creates the missing roles, then replaces the question on the server. The server’s other questions don’t change.",
-      "A question written by hand on Discord can be taken over by VibeBlox (Server questions › Take over).",
-      "The roles it creates give no permission: they only let players see that game’s channels."
+      "The “Choose your game” tab sends a message to the channel you pick, in the same frame as an announcement: a title and any text you like.",
+      "Under the message, one reaction per game. A player clicks their game’s reaction: they get the game’s role and see its channels. They remove the reaction: the role goes.",
+      "＋ <game> adds a game with a free emoji and a new role named after it; the emoji, name and role can be changed. The preview on the right shows the message as on Discord.",
+      "Send to Discord (two clicks) creates the missing roles and adds the reactions. Afterwards, Update on Discord edits the same message; a game taken out loses its reaction.",
+      "The roles it creates give no permission: they only let players see that game’s channels.",
+      "An old “Choose your game” question from Discord’s onboarding can be removed from this page."
      ],
      {
-      "warn": "You need a server in Community mode and a bot with “Manage Server” and “Manage Roles”, placed above the roles it gives. The page says what is missing, with a link to grant the permissions."
+      "warn": "VibeBlox gives the roles while it is open on a PC that has the bot; what happened in the meantime is caught up at the next launch. The bot needs “Add Reactions”, “Read Message History” and “Manage Roles”, and its role must be above the game roles. The page says what is missing, with a link to give the permissions."
      }
     ]
    },

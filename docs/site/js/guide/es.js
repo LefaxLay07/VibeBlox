@@ -422,17 +422,18 @@ window.GUIDE = [
     ]
    },
    {
-    "title": "Elegir su juego (pregunta de Discord)",
+    "title": "Elegir su juego (mensaje con reacciones)",
     "blocks": [
      [
-      "La pestaña «Elegir su juego» rellena la pregunta «Choose your game» de Discord (Canales y roles): cada jugador elige sus juegos y Discord le da el rol y le abre los canales de esos juegos.",
-      "＋ <juego> añade una respuesta lista (nombre, frase del juego, emoji, nuevo rol con el nombre del juego); todo se puede cambiar.",
-      "Actualizar en Discord (dos clics) crea los roles que faltan y luego reemplaza la pregunta en el servidor. Las demás preguntas del servidor no cambian.",
-      "Una pregunta escrita a mano en Discord puede pasar a VibeBlox (Preguntas del servidor › Retomar).",
-      "Los roles creados no dan ningún permiso: solo sirven para ver los canales de ese juego."
+      "La pestaña «Elegir su juego» envía un mensaje al canal elegido, en el mismo marco que un anuncio: un título y el texto que quieras.",
+      "Debajo del mensaje, una reacción por juego. Un jugador pulsa la reacción de su juego: recibe el rol del juego y ve sus canales. Quita su reacción: el rol se va.",
+      "＋ <juego> añade un juego con un emoji libre y un nuevo rol con su nombre; el emoji, el nombre y el rol se pueden cambiar. La vista previa de la derecha muestra el mensaje como en Discord.",
+      "Enviar a Discord (dos clics) crea los roles que faltan y pone las reacciones. Después, Actualizar en Discord modifica el mismo mensaje; un juego quitado pierde su reacción.",
+      "Los roles creados no dan ningún permiso: solo sirven para ver los canales de ese juego.",
+      "Una antigua pregunta «Elegir su juego» de la bienvenida de Discord se quita desde esta página."
      ],
      {
-      "warn": "Hace falta un servidor en modo Comunidad y un bot con «Gestionar servidor» y «Gestionar roles», colocado por encima de los roles que da. La página dice lo que falta, con un enlace para dar los permisos."
+      "warn": "VibeBlox da los roles mientras está abierto en un PC que tiene el bot; lo que pasó mientras tanto se recupera en el siguiente inicio. El bot necesita «Añadir reacciones», «Leer el historial de mensajes» y «Gestionar roles», y su rol debe estar por encima de los roles de los juegos. La página dice lo que falta, con un enlace para dar los permisos."
      }
     ]
    },
