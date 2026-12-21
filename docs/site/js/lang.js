@@ -67,8 +67,8 @@
   // The same page in another language (English at the root, the others in their folder).
   const root = lang.code === 'en' ? '' : '../';
   function pageIn(code, keepHash) {
-    const file = location.pathname.split('/').pop() || 'index.html';
-    return root + (code === 'en' ? '' : code + '/') + file + (keepHash === false ? '' : location.hash);
+    const file = (location.pathname.split('/').pop() || '').replace(/^index\.html$/, '');   // the home page is the folder itself
+    return (root + (code === 'en' ? '' : code + '/') + file || './') + (keepHash === false ? '' : location.hash);
   }
   function choose(code) { try { localStorage.setItem('vb-lang', code); } catch (e) { /* private mode */ } }
   function saved() { try { return localStorage.getItem('vb-lang'); } catch (e) { return null; } }

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add('js')</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roblox ゲームの設計方法：アイデア、コアループ、最初の 1 分 | VibeBlox</title>
+<meta name="description" content="コードを書く前に Roblox ゲームを設計する 6 つのステップ。ニッチ探し、一文の企画、コアループ、最初の 1 分、経済バランス。AI があってもなくても使えます。">
+<meta name="theme-color" content="#131210">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="canonical" href="https://lefaxlay07.github.io/VibeBlox/site/ja/game-design.html">
+<link rel="alternate" hreflang="en" href="https://lefaxlay07.github.io/VibeBlox/site/game-design.html">
+<link rel="alternate" hreflang="fr" href="https://lefaxlay07.github.io/VibeBlox/site/fr/game-design.html">
+<link rel="alternate" hreflang="es" href="https://lefaxlay07.github.io/VibeBlox/site/es/game-design.html">
+<link rel="alternate" hreflang="ru" href="https://lefaxlay07.github.io/VibeBlox/site/ru/game-design.html">
+<link rel="alternate" hreflang="zh-CN" href="https://lefaxlay07.github.io/VibeBlox/site/zh/game-design.html">
+<link rel="alternate" hreflang="ja" href="https://lefaxlay07.github.io/VibeBlox/site/ja/game-design.html">
+<link rel="alternate" hreflang="x-default" href="https://lefaxlay07.github.io/VibeBlox/site/game-design.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VibeBlox">
+<meta property="og:title" content="Roblox ゲームの設計方法：アイデア、コアループ、最初の 1 分 | VibeBlox">
+<meta property="og:description" content="コードを書く前に Roblox ゲームを設計する 6 つのステップ。ニッチ探し、一文の企画、コアループ、最初の 1 分、経済バランス。AI があってもなくても使えます。">
+<meta property="og:url" content="https://lefaxlay07.github.io/VibeBlox/site/ja/game-design.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://lefaxlay07.github.io/VibeBlox/site/assets/og/design-ja.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://lefaxlay07.github.io/VibeBlox/site/#org", "name": "VibeBlox", "url": "https://lefaxlay07.github.io/VibeBlox/site/", "logo": "https://lefaxlay07.github.io/VibeBlox/site/assets/icone.png", "sameAs": ["https://github.com/LefaxLay07/VibeBlox"]}, {"@type": "Article", "headline": "Roblox ゲームの設計方法：アイデア、コアループ、最初の 1 分", "description": "コードを書く前に Roblox ゲームを設計する 6 つのステップ。ニッチ探し、一文の企画、コアループ、最初の 1 分、経済バランス。AI があってもなくても使えます。", "url": "https://lefaxlay07.github.io/VibeBlox/site/ja/game-design.html", "inLanguage": "ja", "author": {"@id": "https://lefaxlay07.github.io/VibeBlox/site/#org"}, "publisher": {"@id": "https://lefaxlay07.github.io/VibeBlox/site/#org"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VibeBlox", "item": "https://lefaxlay07.github.io/VibeBlox/site/ja/"}, {"@type": "ListItem", "position": 2, "name": "Roblox ゲームの設計方法：アイデア、コアループ、最初の 1 分", "item": "https://lefaxlay07.github.io/VibeBlox/site/ja/game-design.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "良い Roblox ゲームのアイデアはどう出す？", "acceptedAnswer": {"@type": "Answer", "text": "すでに遊ばれているジャンルから始め、誰もが当たり前と思っているルールをひとつ変えます。なじみのあるジャンルが人を呼び、新しいルールが話題になります。無料の生成ツールは、ジャンル、世界、ひねりを組み合わせてくれます。"}}, {"@type": "Question", "name": "ゲームの設計に Luau の知識は必要？", "acceptedAnswer": {"@type": "Answer", "text": "必要ありません。上の 6 ステップにコードは不要です。作る段階では、あなた、友だち、またはあなたが指示する AI エージェントが Luau を書きます。基礎を知っていると、成果を判断しやすくなります。"}}, {"@type": "Question", "name": "AI にゲーム全体を設計してもらえる？", "acceptedAnswer": {"@type": "Answer", "text": "提案、比較、計算、制作はできるので、大きく時間を節約できます。何が楽しいか、何を残すか、プレイヤーが何を望むかを決めるのはあなたです。VibeBlox 自体は AI を提供せず、すでにお使いの Claude、ChatGPT、ローカル AI と連携します。"}}, {"@type": "Question", "name": "初めての Roblox ゲームはどのくらいの規模にすべき？", "acceptedAnswer": {"@type": "Answer", "text": "完成できる大きさにしましょう。自分で何度も遊びたくなるループとエリアひとつのほうが、誰も見ない巨大マップより学びになります。生成ツールはジャンルごとに適切な最初の版を提案します。"}}]}]}</script>
+<script>(function(){try{var s=localStorage.getItem('vb-lang'),c='ja';if(s&&s!==c&&/^(en|fr|es|ru|zh|ja)$/.test(s)){var f=location.pathname.split('/').pop().replace(/^index\.html$/,'');location.replace('../'+(s==='en'?'':s+'/')+f+location.search+location.hash)}}catch(e){}})()</script>
+</head>
+<body data-page="design">
+<nav class="nav" aria-label="メインナビゲーション">
+  <a class="brand" href="./"><img src="../assets/icone.png" width="32" height="32" alt="">VibeBlox</a>
+  <div class="links"><a href="./" data-k="home">ホーム</a><a href="features.html" data-k="features">機能</a><a href="guide.html" data-k="guide">ガイド</a><a href="pricing.html" data-k="pricing">料金</a><a href="download.html" data-k="download">ダウンロード</a></div>
+  <a class="acct-link" href="account.html" title="アカウント"><span aria-hidden="true">👤</span><span>アカウント</span></a>
+  <a class="btn primary cta" href="download.html">無料で試す</a>
+</nav>
+
+<main id="main">
+
+<header class="page-head">
+  <div class="wrap">
+    <h1>Roblox ゲームの設計方法、<span class="grad">コードを書く前に</span></h1>
+    <p class="lead">多くのゲームは紙の上で負けています。あいまいなアイデア、戻ってくる理由がない、遊ばせずに説明する最初の 1 分。ここでは私たちが使っている 6 ステップの方法を紹介します。紙 1 枚でも、VibeBlox と一緒でも進められます。</p>
+    <div class="actions center">
+      <a class="btn primary big" href="roblox-game-idea-generator.html">ゲームのアイデアを出す</a>
+      <a class="btn big" href="#method">方法を読む</a>
+    </div>
+  </div>
+</header>
+
+<section class="block tight" id="method">
+  <div class="wrap method">
+
+    <article class="mstep" id="niche">
+      <div class="mnum">1</div>
+      <div><h2>アイデアだけでなく、すき間を探す</h2>
+        <p>Roblox のランキングを開き、ジャンルごとに 3 つ質問します。今遊ばれているか。最近のゲームが食い込めたか、それとも昔からのゲームが独占しているか。上位ゲームの不満は何か。プレイヤーがいて、新顔がいて、不満もあるジャンルは、開いたままの扉です。</p></div>
+      <aside><h3>VibeBlox なら</h3><p><b>Roblox のトレンド</b>が公開ランキングを読み、ゲームをニッチごとにまとめ、100 点満点で評価します。理由、リスク、既存ゲームの弱点も示します。</p></aside>
+    </article>
+
+    <article class="mstep" id="pitch">
+      <div class="mnum">2</div>
+      <div><h2>一文で書く</h2>
+        <p>「<em>この場所</em>で<em>これ</em>をする。でも<em>このルール</em>がすべてを変える」。2 文目が必要なら、まだ準備不足です。友だちに読んでみて「それで、どうなるの？」と聞かれたら採用。「いいね」だけなら変えましょう。</p></div>
+      <aside><h3>VibeBlox なら</h3><p>選んだニッチに合わせて、あなた自身の Claude または ChatGPT が<b>オリジナルのゲームを 3 つ</b>提案します。企画、つかみ、ループ、販売できるもの、主なリスク、規模まで。作りたいものを書き添えることもできます。</p></aside>
+    </article>
+
+    <article class="mstep" id="loop">
+      <div class="mnum">3</div>
+      <div><h2>コアループを 3 つの速さで描く</h2>
+        <p>プレイヤーは 30 秒ごとに何をしますか。5 分ごとには？ 毎日は？ どの答えも、目に見えるもので終わる必要があります。アイテム、新しい場所、扉を開く数字。30 秒のループだけで楽しくなければ、どんな成長システムでも救えません。</p>
+        <div class="speeds"><div><b>30 s</b><span>操作</span></div><div><b>5 min</b><span>目標</span></div><div><b>24 h</b><span>戻る理由</span></div></div></div>
+      <aside><h3>VibeBlox なら</h3><p>エージェントはゲームデザインの手順を持っています。ループをプロジェクトのノートに書き、コード、モデル、テストの担当全員が同じノートを読みます。</p></aside>
+    </article>
+
+    <article class="mstep" id="first-minute">
+      <div class="mnum">4</div>
+      <div><h2>最初の 1 分で勝つ</h2>
+        <p>新しいプレイヤーはすぐに決めます。30 秒以内に最初のごほうびを渡し、文章なしで目的を伝え、何も邪魔をしないこと。メニューも長いチュートリアルもなし。そして、初めて見る人が遊ぶ様子を黙って観察しましょう。</p></div>
+      <aside><h3>VibeBlox なら</h3><p>公開後は、<b>マイゲーム</b>で 1 分以内に離れた新規プレイヤーの数と、最後にした行動がわかります。「なぜ？」を押すとリーダーが調べます。</p></aside>
+    </article>
+
+    <article class="mstep" id="economy">
+      <div class="mnum">5</div>
+      <div><h2>経済バランスは紙の上で</h2>
+        <p>稼ぐ方法と使う方法をすべて書き出します。使い道がなければお金の価値は下がり、稼ぎが足りなければ離れてしまいます。まずは <code class="k">価格 = 基本 × 成長率^レベル</code>、成長率は 1.1〜1.5 で。1 時間、5 時間、20 時間後の状態を計算しましょう。</p></div>
+      <aside><h3>VibeBlox なら</h3><p>リーダーにシミュレーションを頼みましょう。Studio で作り始める前に、エージェントがあなたの数値で 1、5、20 時間分を試すスクリプトを書きます。</p></aside>
+    </article>
+
+    <article class="mstep" id="smallest">
+      <div class="mnum">6</div>
+      <div><h2>ループがわかる最小版を作る</h2>
+        <p>エリア 1 つ、ループ 1 つ、目標 1 つ、そしてセーブ。ショップもペットも 2 つ目のマップもなし。プレイヤーに触ってもらい、声を読み、それから次を足します。今日削ったものが、そのままアップデートの一覧になります。</p></div>
+      <aside><h3>VibeBlox なら</h3><p>アイデアはコンセプトノート付きのプロジェクトになります。リーダーが分担し、エージェントが Roblox Studio でコード、モデル、テストを進めます。次にやることは<a href="player-feedback.html">プレイヤーの声</a>が教えてくれます。</p></aside>
+    </article>
+  </div>
+</section>
+
+<section class="block tight">
+  <div class="wrap split">
+    <div>
+      <h2>手に入るもの：コンセプトノート</h2>
+      <p class="lead">50 ページではなく 1 ページ。どんなゲームで、プレイヤーが何をして、まだ作らないものは何かを書きます。VibeBlox でアイデアからプロジェクトを始めると、このノートが自動で作られ、エージェントが最初に読みます。</p>
+      <p><a class="btn" href="roblox-game-idea-generator.html">無料の生成ツールで書いてみる</a></p>
+    </div>
+        <div class="card concept" aria-label="コンセプトノートの例">
+      <h3>夜勤ベーカリー</h3>
+      <dl>
+        <dt>企画</dt><dd>幽霊とパン屋を営む。給料はいらないが、音を立てると逃げてしまう。</dd>
+        <dt>30 s</dt><dd>こねて、焼いて、出す。幽霊を驚かせずに。</dd>
+        <dt>5 min</dt><dd>新しいレシピで、よりレアな幽霊を呼ぶ。</dd>
+        <dt>24 h</dt><dd>真夜中の特別注文。毎晩変わる。</dd>
+        <dt>まだ作らない</dt><dd>トレード、ペット、2 号店。</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="block tight" id="faq">
+  <div class="wrap">
+    <div class="head center"><h2>よくある質問</h2></div>
+    <div class="faq">
+      <details open><summary>良い Roblox ゲームのアイデアはどう出す？</summary>
+        <p>すでに遊ばれているジャンルから始め、誰もが当たり前と思っているルールをひとつ変えます。なじみのあるジャンルが人を呼び、新しいルールが話題になります。無料の生成ツールは、ジャンル、世界、ひねりを組み合わせてくれます。</p></details>
+      <details><summary>ゲームの設計に Luau の知識は必要？</summary>
+        <p>必要ありません。上の 6 ステップにコードは不要です。作る段階では、あなた、友だち、またはあなたが指示する AI エージェントが Luau を書きます。基礎を知っていると、成果を判断しやすくなります。</p></details>
+      <details><summary>AI にゲーム全体を設計してもらえる？</summary>
+        <p>提案、比較、計算、制作はできるので、大きく時間を節約できます。何が楽しいか、何を残すか、プレイヤーが何を望むかを決めるのはあなたです。VibeBlox 自体は AI を提供せず、すでにお使いの Claude、ChatGPT、ローカル AI と連携します。</p></details>
+      <details><summary>初めての Roblox ゲームはどのくらいの規模にすべき？</summary>
+        <p>完成できる大きさにしましょう。自分で何度も遊びたくなるループとエリアひとつのほうが、誰も見ない巨大マップより学びになります。生成ツールはジャンルごとに適切な最初の版を提案します。</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="block tight"><div class="wrap"><div class="cta-band">
+  <h2>そのアイデアを、遊べる形に</h2>
+  <p>VibeBlox は Windows で Roblox Studio と並んで動きます。14 日間の試用にカードは不要です。</p>
+  <div class="actions center"><a class="btn primary big" href="download.html">無料で試す</a><a class="btn big" href="features.html">機能を見る</a></div>
+</div></div></section>
+
+</main>
+<footer><div class="wrap"><div class="foot">
+  <div><a class="brand" href="./" style="margin-bottom:14px"><img src="../assets/icone.png" width="32" height="32" alt="">VibeBlox</a>
+    <p class="muted" style="max-width:320px;font-size:15px">あなたの Roblox ゲームの本部。AI エージェントのチームが、コード・制作・テスト・公開を一緒に進めます。</p>
+    <span class="chip"><span class="ph working"></span> バージョン 1.7.33 · Windows</span></div>
+  <div><h4>ゲームを作る</h4><a href="game-design.html">Roblox ゲームの設計</a><a href="roblox-game-idea-generator.html">ゲームアイデア生成ツール</a><a href="player-feedback.html">プレイヤーの声</a></div>
+  <div><h4>製品</h4><a href="features.html">機能</a><a href="pricing.html">料金</a><a href="download.html">ダウンロード</a><a href="download.html#whatsnew">新機能</a></div>
+  <div><h4>使い方</h4><a href="guide.html">完全ガイド</a><a href="guide-setup.html">プロジェクトの準備</a><a href="guide-agents.html">エージェントの使い方</a><a href="pricing.html#faq">よくある質問</a></div>
+  <div><h4>もっと見る</h4><a href="features.html#hq">3D 本部</a><a href="features.html#studio">Studio でのテスト</a><a href="features.html#mygame">マイゲーム</a><a href="features.html#phone">スマホアプリ</a></div>
+</div>
+<div class="legal-links"><a href="account.html">アカウント</a><a href="terms.html">利用規約</a><a href="sales.html">販売条件</a><a href="privacy.html">プライバシー</a><a href="legal.html">法的表示</a></div>
+<div class="legal"><span>© 2026 VibeBlox. フランス製、ブロックたっぷり。</span>
+  <span>VibeBlox は Roblox Corporation とは提携していません。Roblox および Roblox Studio は Roblox Corporation の商標です。Claude は Anthropic の、Codex と ChatGPT は OpenAI の商標です。</span></div></div></footer>
+
+<script src="../js/lang.js"></script>
+<script src="../js/data.js"></script>
+<script src="../js/site.js"></script>
+</body>
+</html>

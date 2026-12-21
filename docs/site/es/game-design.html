@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add('js')</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cómo diseñar un juego de Roblox: idea, bucle, primer minuto | VibeBlox</title>
+<meta name="description" content="Un método de seis pasos para diseñar un juego de Roblox antes de programar: encontrar un nicho, escribir la idea, crear el bucle, ganar el primer minuto y equilibrar la economía.">
+<meta name="theme-color" content="#131210">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="canonical" href="https://lefaxlay07.github.io/VibeBlox/site/es/game-design.html">
+<link rel="alternate" hreflang="en" href="https://lefaxlay07.github.io/VibeBlox/site/game-design.html">
+<link rel="alternate" hreflang="fr" href="https://lefaxlay07.github.io/VibeBlox/site/fr/game-design.html">
+<link rel="alternate" hreflang="es" href="https://lefaxlay07.github.io/VibeBlox/site/es/game-design.html">
+<link rel="alternate" hreflang="ru" href="https://lefaxlay07.github.io/VibeBlox/site/ru/game-design.html">
+<link rel="alternate" hreflang="zh-CN" href="https://lefaxlay07.github.io/VibeBlox/site/zh/game-design.html">
+<link rel="alternate" hreflang="ja" href="https://lefaxlay07.github.io/VibeBlox/site/ja/game-design.html">
+<link rel="alternate" hreflang="x-default" href="https://lefaxlay07.github.io/VibeBlox/site/game-design.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VibeBlox">
+<meta property="og:title" content="Cómo diseñar un juego de Roblox: idea, bucle, primer minuto | VibeBlox">
+<meta property="og:description" content="Un método de seis pasos para diseñar un juego de Roblox antes de programar: encontrar un nicho, escribir la idea, crear el bucle, ganar el primer minuto y equilibrar la economía.">
+<meta property="og:url" content="https://lefaxlay07.github.io/VibeBlox/site/es/game-design.html">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://lefaxlay07.github.io/VibeBlox/site/assets/og/design-es.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://lefaxlay07.github.io/VibeBlox/site/#org", "name": "VibeBlox", "url": "https://lefaxlay07.github.io/VibeBlox/site/", "logo": "https://lefaxlay07.github.io/VibeBlox/site/assets/icone.png", "sameAs": ["https://github.com/LefaxLay07/VibeBlox"]}, {"@type": "Article", "headline": "Cómo diseñar un juego de Roblox: idea, bucle, primer minuto", "description": "Un método de seis pasos para diseñar un juego de Roblox antes de programar: encontrar un nicho, escribir la idea, crear el bucle, ganar el primer minuto y equilibrar la economía.", "url": "https://lefaxlay07.github.io/VibeBlox/site/es/game-design.html", "inLanguage": "es", "author": {"@id": "https://lefaxlay07.github.io/VibeBlox/site/#org"}, "publisher": {"@id": "https://lefaxlay07.github.io/VibeBlox/site/#org"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VibeBlox", "item": "https://lefaxlay07.github.io/VibeBlox/site/es/"}, {"@type": "ListItem", "position": 2, "name": "Cómo diseñar un juego de Roblox: idea, bucle, primer minuto", "item": "https://lefaxlay07.github.io/VibeBlox/site/es/game-design.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo se me ocurre una buena idea para un juego de Roblox?", "acceptedAnswer": {"@type": "Answer", "text": "Parte de un género que la gente ya juega y cambia una regla que todos dan por hecha. El género conocido atrae y la regla nueva da algo que contar. Nuestro generador gratis combina un género, un mundo y un giro para empezar."}}, {"@type": "Question", "name": "¿Necesito saber Luau para diseñar un juego?", "acceptedAnswer": {"@type": "Answer", "text": "No. Los seis pasos de arriba no necesitan código. Para construir el juego, alguien tiene que escribir Luau: tú, un amigo o agentes de IA que tú diriges. Conocer lo básico ayuda a valorar lo que entregan."}}, {"@type": "Question", "name": "¿Puede una IA diseñar todo mi juego por mí?", "acceptedAnswer": {"@type": "Answer", "text": "Puede proponer, comparar, calcular y construir, y eso ahorra mucho tiempo. La decisión sigue siendo tuya: qué divierte, qué se queda, qué quieren tus jugadores. VibeBlox no incluye ninguna IA: trabaja con el Claude, el ChatGPT o la IA local que ya tienes."}}, {"@type": "Question", "name": "¿Qué tamaño debe tener un primer juego de Roblox?", "acceptedAnswer": {"@type": "Answer", "text": "Lo bastante pequeño para terminarlo. Una zona y un bucle que te guste repetir enseñan más que un mapa enorme que nadie ve. Para cada género, el generador propone una primera versión del tamaño adecuado."}}]}]}</script>
+<script>(function(){try{var s=localStorage.getItem('vb-lang'),c='es';if(s&&s!==c&&/^(en|fr|es|ru|zh|ja)$/.test(s)){var f=location.pathname.split('/').pop().replace(/^index\.html$/,'');location.replace('../'+(s==='en'?'':s+'/')+f+location.search+location.hash)}}catch(e){}})()</script>
+</head>
+<body data-page="design">
+<nav class="nav" aria-label="Navegación principal">
+  <a class="brand" href="./"><img src="../assets/icone.png" width="32" height="32" alt="">VibeBlox</a>
+  <div class="links"><a href="./" data-k="home">Inicio</a><a href="features.html" data-k="features">Funciones</a><a href="guide.html" data-k="guide">Guía</a><a href="pricing.html" data-k="pricing">Precios</a><a href="download.html" data-k="download">Descargar</a></div>
+  <a class="acct-link" href="account.html" title="Cuenta"><span aria-hidden="true">👤</span><span>Cuenta</span></a>
+  <a class="btn primary cta" href="download.html">Pruébalo gratis</a>
+</nav>
+
+<main id="main">
+
+<header class="page-head">
+  <div class="wrap">
+    <h1>Cómo diseñar un juego de Roblox <span class="grad">antes de escribir código</span></h1>
+    <p class="lead">La mayoría de los juegos se pierden sobre el papel: una idea vaga, ningún motivo para volver, un primer minuto que explica en vez de dejar jugar. Este es el método que usamos, en seis pasos. Puedes seguirlo con una hoja o dejar que VibeBlox investigue contigo.</p>
+    <div class="actions center">
+      <a class="btn primary big" href="roblox-game-idea-generator.html">Buscar una idea de juego</a>
+      <a class="btn big" href="#method">Leer el método</a>
+    </div>
+  </div>
+</header>
+
+<section class="block tight" id="method">
+  <div class="wrap method">
+
+    <article class="mstep" id="niche">
+      <div class="mnum">1</div>
+      <div><h2>Busca un hueco, no solo una idea</h2>
+        <p>Abre las clasificaciones de Roblox y hazle tres preguntas a cada género. ¿Se juega ahora mismo? ¿Algún juego reciente ha logrado entrar o lo dominan los de siempre? ¿De qué se quejan los jugadores de los primeros? Un género con jugadores, recién llegados y quejas es una puerta abierta.</p></div>
+      <aside><h3>Con VibeBlox</h3><p><b>Tendencias de Roblox</b> lee las clasificaciones públicas, agrupa los juegos por nichos y puntúa cada uno sobre 100, con los motivos, los riesgos y lo que sus juegos hacen mal.</p></aside>
+    </article>
+
+    <article class="mstep" id="pitch">
+      <div class="mnum">2</div>
+      <div><h2>Escríbelo en una frase</h2>
+        <p>«Haces <em>esto</em>, en <em>este lugar</em>, pero <em>esta regla</em> lo cambia todo». Si hace falta otra frase, la idea no está lista. Léesela a un amigo: si pregunta «¿y luego qué pasa?», quédatela. Si dice «guay», cámbiala.</p></div>
+      <aside><h3>Con VibeBlox</h3><p>Para el nicho que elijas, tu propio Claude o ChatGPT propone <b>tres juegos originales</b>: idea, gancho, bucle, qué se puede vender, el riesgo principal y el tamaño del proyecto. Puedes añadir lo que te apetece hacer.</p></aside>
+    </article>
+
+    <article class="mstep" id="loop">
+      <div class="mnum">3</div>
+      <div><h2>Dibuja el bucle de juego a tres velocidades</h2>
+        <p>¿Qué hace el jugador cada 30 segundos? ¿Cada cinco minutos? ¿Cada día? Cada respuesta debe acabar en algo visible: un objeto, un lugar, un número que abre una puerta. Si el bucle de 30 segundos no divierte por sí solo, ningún sistema de progresión lo salvará.</p>
+        <div class="speeds"><div><b>30 s</b><span>el gesto</span></div><div><b>5 min</b><span>la meta</span></div><div><b>24 h</b><span>el motivo para volver</span></div></div></div>
+      <aside><h3>Con VibeBlox</h3><p>Tus agentes tienen un método de diseño de juegos. Escriben el bucle en las notas del proyecto, y cada agente que programa, modela o prueba lee la misma nota.</p></aside>
+    </article>
+
+    <article class="mstep" id="first-minute">
+      <div class="mnum">4</div>
+      <div><h2>Gana el primer minuto</h2>
+        <p>Un jugador nuevo decide muy rápido. Da una primera recompensa en menos de 30 segundos, deja clara la meta sin textos y no bloquees a nadie: ni menús ni tutoriales largos. Luego mira jugar a alguien que nunca ha visto el juego, sin decir nada.</p></div>
+      <aside><h3>Con VibeBlox</h3><p>Con el juego publicado, <b>Mi juego</b> muestra cuántos jugadores nuevos se van en menos de un minuto y qué fue lo último que hicieron. «¿Por qué?» le envía la pregunta al jefe.</p></aside>
+    </article>
+
+    <article class="mstep" id="economy">
+      <div class="mnum">5</div>
+      <div><h2>Equilibra la economía sobre el papel</h2>
+        <p>Haz una lista de cada forma de ganar y de gastar. Sin gastos, el dinero pierde valor; sin ingresos suficientes, el jugador abandona. Un comienzo sencillo: <code class="k">precio = base × crecimiento^nivel</code>, con un crecimiento entre 1,1 y 1,5. Luego calcula dónde está un jugador tras 1, 5 y 20 horas.</p></div>
+      <aside><h3>Con VibeBlox</h3><p>Pídele al jefe que la simule: un agente escribe un pequeño script que juega 1, 5 y 20 horas con tus números, antes de construir nada en Studio.</p></aside>
+    </article>
+
+    <article class="mstep" id="smallest">
+      <div class="mnum">6</div>
+      <div><h2>Construye la versión más pequeña que muestre el bucle</h2>
+        <p>Una zona, un bucle, una meta y guardado. Sin tienda, sin mascotas, sin segundo mapa. Ponla delante de jugadores, lee lo que dicen y solo entonces añade lo siguiente. Lo que recortas hoy es tu lista de actualizaciones.</p></div>
+      <aside><h3>Con VibeBlox</h3><p>La idea se convierte en un proyecto con su nota de concepto. El jefe la reparte y los agentes programan, modelan y prueban en Roblox Studio. Después, <a href="player-feedback.html">las opiniones de los jugadores</a> te dicen qué toca.</p></aside>
+    </article>
+  </div>
+</section>
+
+<section class="block tight">
+  <div class="wrap split">
+    <div>
+      <h2>Lo que te llevas: una nota de concepto</h2>
+      <p class="lead">Una página, no cincuenta. Dice qué es el juego, qué hace el jugador y qué no vas a construir todavía. Cuando inicias un proyecto desde una idea en VibeBlox, esta nota se escribe sola y es lo primero que leen los agentes.</p>
+      <p><a class="btn" href="roblox-game-idea-generator.html">Rellenar una con el generador gratis</a></p>
+    </div>
+        <div class="card concept" aria-label="Ejemplo de nota de concepto">
+      <h3>Panadería nocturna</h3>
+      <dl>
+        <dt>Idea</dt><dd>Lleva una panadería con fantasmas: trabajan gratis, pero el ruido los espanta.</dd>
+        <dt>30 s</dt><dd>Amasar, hornear y servir sin asustar a los fantasmas.</dd>
+        <dt>5 min</dt><dd>Atraer a un fantasma más raro con una receta nueva.</dd>
+        <dt>24 h</dt><dd>Un pedido especial a medianoche, distinto cada noche.</dd>
+        <dt>Aún no</dt><dd>Intercambios, mascotas, una segunda tienda.</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="block tight" id="faq">
+  <div class="wrap">
+    <div class="head center"><h2>Preguntas frecuentes</h2></div>
+    <div class="faq">
+      <details open><summary>¿Cómo se me ocurre una buena idea para un juego de Roblox?</summary>
+        <p>Parte de un género que la gente ya juega y cambia una regla que todos dan por hecha. El género conocido atrae y la regla nueva da algo que contar. Nuestro generador gratis combina un género, un mundo y un giro para empezar.</p></details>
+      <details><summary>¿Necesito saber Luau para diseñar un juego?</summary>
+        <p>No. Los seis pasos de arriba no necesitan código. Para construir el juego, alguien tiene que escribir Luau: tú, un amigo o agentes de IA que tú diriges. Conocer lo básico ayuda a valorar lo que entregan.</p></details>
+      <details><summary>¿Puede una IA diseñar todo mi juego por mí?</summary>
+        <p>Puede proponer, comparar, calcular y construir, y eso ahorra mucho tiempo. La decisión sigue siendo tuya: qué divierte, qué se queda, qué quieren tus jugadores. VibeBlox no incluye ninguna IA: trabaja con el Claude, el ChatGPT o la IA local que ya tienes.</p></details>
+      <details><summary>¿Qué tamaño debe tener un primer juego de Roblox?</summary>
+        <p>Lo bastante pequeño para terminarlo. Una zona y un bucle que te guste repetir enseñan más que un mapa enorme que nadie ve. Para cada género, el generador propone una primera versión del tamaño adecuado.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="block tight"><div class="wrap"><div class="cta-band">
+  <h2>Tu idea merece una versión jugable</h2>
+  <p>VibeBlox funciona en Windows, junto a Roblox Studio. La prueba de 14 días no pide tarjeta.</p>
+  <div class="actions center"><a class="btn primary big" href="download.html">Pruébalo gratis</a><a class="btn big" href="features.html">Ver las funciones</a></div>
+</div></div></section>
+
+</main>
+<footer><div class="wrap"><div class="foot">
+  <div><a class="brand" href="./" style="margin-bottom:14px"><img src="../assets/icone.png" width="32" height="32" alt="">VibeBlox</a>
+    <p class="muted" style="max-width:320px;font-size:15px">El cuartel general de tu juego de Roblox: un equipo de agentes de IA que programa, construye, prueba y publica contigo.</p>
+    <span class="chip"><span class="ph working"></span> Versión 1.7.33 · Windows</span></div>
+  <div><h4>Crear un juego</h4><a href="game-design.html">Diseñar un juego de Roblox</a><a href="roblox-game-idea-generator.html">Generador de ideas de juego</a><a href="player-feedback.html">Opiniones de los jugadores</a></div>
+  <div><h4>Producto</h4><a href="features.html">Funciones</a><a href="pricing.html">Precios</a><a href="download.html">Descargar</a><a href="download.html#whatsnew">Novedades</a></div>
+  <div><h4>Aprender</h4><a href="guide.html">Guía completa</a><a href="guide-setup.html">Preparar un proyecto</a><a href="guide-agents.html">Trabajar con los agentes</a><a href="pricing.html#faq">Preguntas frecuentes</a></div>
+  <div><h4>Descubrir</h4><a href="features.html#hq">El cuartel 3D</a><a href="features.html#studio">Pruebas en Studio</a><a href="features.html#mygame">Mi juego</a><a href="features.html#phone">App para el móvil</a></div>
+</div>
+<div class="legal-links"><a href="account.html">Cuenta</a><a href="terms.html">Condiciones de uso</a><a href="sales.html">Condiciones de venta</a><a href="privacy.html">Privacidad</a><a href="legal.html">Aviso legal</a></div>
+<div class="legal"><span>© 2026 VibeBlox. Hecho en Francia, con muchos ladrillos.</span>
+  <span>VibeBlox no está afiliado a Roblox Corporation. Roblox y Roblox Studio son marcas de Roblox Corporation. Claude es una marca de Anthropic; Codex y ChatGPT, de OpenAI.</span></div></div></footer>
+
+<script src="../js/lang.js"></script>
+<script src="../js/data.js"></script>
+<script src="../js/site.js"></script>
+</body>
+</html>

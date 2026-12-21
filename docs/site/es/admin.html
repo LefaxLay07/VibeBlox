@@ -10,16 +10,16 @@
 <link rel="icon" href="../assets/favicon.png">
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
 <link rel="stylesheet" href="../css/site.css">
-<link rel="alternate" hreflang="en" href="https://lefaxlay07.github.io/VibeBlox/site/admin.html">
-<link rel="alternate" hreflang="fr" href="https://lefaxlay07.github.io/VibeBlox/site/fr/admin.html">
-<link rel="alternate" hreflang="es" href="https://lefaxlay07.github.io/VibeBlox/site/es/admin.html">
-<link rel="alternate" hreflang="ru" href="https://lefaxlay07.github.io/VibeBlox/site/ru/admin.html">
-<link rel="alternate" hreflang="zh-CN" href="https://lefaxlay07.github.io/VibeBlox/site/zh/admin.html">
-<link rel="alternate" hreflang="ja" href="https://lefaxlay07.github.io/VibeBlox/site/ja/admin.html">
-<link rel="alternate" hreflang="x-default" href="https://lefaxlay07.github.io/VibeBlox/site/admin.html">
-<script>(function(){try{var s=localStorage.getItem('vb-lang'),c='es';if(s&&s!==c&&/^(en|fr|es|ru|zh|ja)$/.test(s)){var f=location.pathname.split('/').pop()||'index.html';location.replace('../'+(s==='en'?'':s+'/')+f+location.search+location.hash)}}catch(e){}})()</script>
+<script>(function(){try{var s=localStorage.getItem('vb-lang'),c='es';if(s&&s!==c&&/^(en|fr|es|ru|zh|ja)$/.test(s)){var f=location.pathname.split('/').pop().replace(/^index\.html$/,'');location.replace('../'+(s==='en'?'':s+'/')+f+location.search+location.hash)}}catch(e){}})()</script>
 </head>
 <body data-page="admin">
+<nav class="nav" aria-label="Navegación principal">
+  <a class="brand" href="./"><img src="../assets/icone.png" width="32" height="32" alt="">VibeBlox</a>
+  <div class="links"><a href="./" data-k="home">Inicio</a><a href="game-design.html" data-k="design">Diseñar</a><a href="features.html" data-k="features">Funciones</a><a href="guide.html" data-k="guide">Guía</a><a href="pricing.html" data-k="pricing">Precios</a><a href="download.html" data-k="download">Descargar</a></div>
+  <a class="acct-link" href="account.html" title="Cuenta"><span aria-hidden="true">👤</span><span>Cuenta</span></a>
+  <a class="btn primary cta" href="download.html">Pruébalo gratis</a>
+</nav>
+
 <main id="main">
 
 <header class="page-head">
@@ -35,6 +35,19 @@
 </section>
 
 </main>
+<footer><div class="wrap"><div class="foot">
+  <div><a class="brand" href="./" style="margin-bottom:14px"><img src="../assets/icone.png" width="32" height="32" alt="">VibeBlox</a>
+    <p class="muted" style="max-width:320px;font-size:15px">El cuartel general de tu juego de Roblox: un equipo de agentes de IA que programa, construye, prueba y publica contigo.</p>
+    <span class="chip"><span class="ph working"></span> Versión 1.7.33 · Windows</span></div>
+  <div><h4>Crear un juego</h4><a href="game-design.html">Diseñar un juego de Roblox</a><a href="roblox-game-idea-generator.html">Generador de ideas de juego</a><a href="player-feedback.html">Opiniones de los jugadores</a></div>
+  <div><h4>Producto</h4><a href="features.html">Funciones</a><a href="pricing.html">Precios</a><a href="download.html">Descargar</a><a href="download.html#whatsnew">Novedades</a></div>
+  <div><h4>Aprender</h4><a href="guide.html">Guía completa</a><a href="guide-setup.html">Preparar un proyecto</a><a href="guide-agents.html">Trabajar con los agentes</a><a href="pricing.html#faq">Preguntas frecuentes</a></div>
+  <div><h4>Descubrir</h4><a href="features.html#hq">El cuartel 3D</a><a href="features.html#studio">Pruebas en Studio</a><a href="features.html#mygame">Mi juego</a><a href="features.html#phone">App para el móvil</a></div>
+</div>
+<div class="legal-links"><a href="account.html">Cuenta</a><a href="terms.html">Condiciones de uso</a><a href="sales.html">Condiciones de venta</a><a href="privacy.html">Privacidad</a><a href="legal.html">Aviso legal</a></div>
+<div class="legal"><span>© 2026 VibeBlox. Hecho en Francia, con muchos ladrillos.</span>
+  <span>VibeBlox no está afiliado a Roblox Corporation. Roblox y Roblox Studio son marcas de Roblox Corporation. Claude es una marca de Anthropic; Codex y ChatGPT, de OpenAI.</span></div></div></footer>
+
 <script src="../js/lang.js"></script>
 <script src="../js/data.js"></script>
 <script src="../js/account-config.js"></script>
