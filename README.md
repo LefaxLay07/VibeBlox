@@ -1,6 +1,6 @@
 # VibeBlox: design and build your Roblox game with AI agents
 
-**[Website](https://lefaxlay07.github.io/VibeBlox/site/)** · **[Free Roblox game idea generator](https://lefaxlay07.github.io/VibeBlox/site/roblox-game-idea-generator.html)** · **[Guide](https://lefaxlay07.github.io/VibeBlox/site/guide.html)** · [Français](https://lefaxlay07.github.io/VibeBlox/site/fr/) · [Español](https://lefaxlay07.github.io/VibeBlox/site/es/) · [Русский](https://lefaxlay07.github.io/VibeBlox/site/ru/) · [中文](https://lefaxlay07.github.io/VibeBlox/site/zh/) · [日本語](https://lefaxlay07.github.io/VibeBlox/site/ja/)
+**[Website](https://vibeblox.fr/)** · **[Free Roblox game idea generator](https://vibeblox.fr/roblox-game-idea-generator.html)** · **[Guide](https://vibeblox.fr/guide.html)** · [Français](https://vibeblox.fr/fr/) · [Español](https://vibeblox.fr/es/) · [Русский](https://vibeblox.fr/ru/) · [中文](https://vibeblox.fr/zh/) · [日本語](https://vibeblox.fr/ja/)
 
 VibeBlox is a Windows app for Roblox developers. It helps you decide what to make, then builds it with you in Roblox Studio.
 
@@ -20,7 +20,7 @@ No administrator rights needed. To update, use the button in Settings, or run th
 
 ## En français
 
-VibeBlox t’aide à trouver une idée de jeu Roblox, à la concevoir, puis à la construire avec une équipe d’agents IA. [Le site en français](https://lefaxlay07.github.io/VibeBlox/site/fr/) · [Concevoir un jeu Roblox](https://lefaxlay07.github.io/VibeBlox/site/fr/game-design.html) · [Guide](https://lefaxlay07.github.io/VibeBlox/site/fr/guide.html)
+VibeBlox t’aide à trouver une idée de jeu Roblox, à la concevoir, puis à la construire avec une équipe d’agents IA. [Le site en français](https://vibeblox.fr/fr/) · [Concevoir un jeu Roblox](https://vibeblox.fr/fr/game-design.html) · [Guide](https://vibeblox.fr/fr/guide.html)
 
 Installation : télécharge [VibeBlox-Installer.cmd](https://github.com/LefaxLay07/VibeBlox/releases/latest/download/VibeBlox-Installer.cmd) et double-clique dessus. Si Windows affiche un avertissement : **Informations complémentaires**, puis **Exécuter quand même**. Pour désinstaller : Paramètres de Windows › Applications › VibeBlox.
 
